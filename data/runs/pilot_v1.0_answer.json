@@ -1,0 +1,2663 @@
+{
+  "status": "partial",
+  "question": "كيف تحسب مكافأة نهاية الخدمة للعامل غير الخاضع لقانون الضمان الاجتماعي؟",
+  "answer": "إذا كان العامل غير خاضع لأحكام قانون الضمان الاجتماعي وانتهت خدمته لأي سبب، فيحق له مكافأة نهاية الخدمة. [1]\nتُحسب المكافأة بمعدل أجر شهر عن كل سنة من الخدمة الفعلية، وتُمنح عن كسر السنة مكافأة نسبية، ويكون الحساب على أساس آخر أجر تقاضاه العامل خلال مدة استخدامه. [1]\nإذا كان الأجر كله أو بعضه محسوباً على أساس العمولة أو القطعة، فيُعتمد المتوسط الشهري لما تقاضاه العامل فعلاً خلال الاثني عشر شهراً السابقة لانتهاء خدمته؛ وإذا لم تبلغ خدمته هذه المدة، فيُعتمد المتوسط الشهري لمجموع خدمته. [1]\nعند حساب المكافأة، تُعد الفواصل بين عمل وآخر التي لا يزيد أي منها على ستين يوماً مدة استخدام متصلة. [1]\nإذا كان العامل خاضعاً لأنظمة خاصة بالمؤسسة تتعلق بصندوق ادخار أو توفير أو تقاعد أو صندوق مماثل، فيحق له، بالإضافة إلى مكافأة نهاية الخدمة، جميع الاستحقاقات الممنوحة بموجب تلك الأنظمة عند انتهاء الخدمة. [2]",
+  "applicability": "undetermined",
+  "retrieval_warnings": [
+    "تشير بعض المسارات إلى مصادر لا يتوفر نصها في قاعدة المعرفة.",
+    "توقّف بعض الاستكشاف عند ميزانية البحث المحددة."
+  ],
+  "limitations": [
+    "لا تتوافر مدة الخدمة الفعلية، أو آخر أجر تقاضاه العامل، أو بيانات العمولة/القطعة اللازمة لحساب المبلغ المحدد.",
+    "لا تتوافر معلومات عن فواصل العمل لمعرفة ما إذا كانت فواصل لا يزيد أي منها على 60 يوماً وتُحسب مدة استخدام متصلة.",
+    "إذا كان العامل مشمولاً بنظام ادخار أو توفير أو تقاعد خاص، فالنص المعروض لا يبين أحكام ذلك النظام أو استحقاقاته المحددة.",
+    "المجموعة جزئية ولا تثبت اكتمال الأحكام أو سريانها حالياً.",
+    "لا تتوافر مدة الخدمة الفعلية أو بيانات الأجر اللازمة لحساب مبلغ محدد، ولا معلومات عمّا إذا كان الأجر محسوباً كلياً أو جزئياً على أساس العمولة أو القطعة.",
+    "لا تتوافر معلومات عن فواصل العمل لتحديد ما إذا كانت أي منها لا تزيد على ستين يوماً.",
+    "لا يبين النص المعروض أحكام أنظمة الصناديق الخاصة أو الاستحقاقات المحددة بموجبها.",
+    "النص المعروض لا يثبت اكتمال الأحكام أو سريانها حالياً.",
+    "لا تتوافر معلومات كافية لتحديد ما إذا كان القانون المشار إليه ينطبق على العامل المعني، أو ما إذا كان العامل خاضعاً فعلاً لأنظمة الصناديق الخاصة المذكورة في المادة 33."
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "issue_id": "I1",
+      "text": "إذا كان العامل غير خاضع لأحكام قانون الضمان الاجتماعي وانتهت خدمته لأي سبب، فيحق له مكافأة نهاية الخدمة.",
+      "citations": [
+        1
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "issue_id": "I1",
+      "text": "تُحسب المكافأة بمعدل أجر شهر عن كل سنة من الخدمة الفعلية، وتُمنح عن كسر السنة مكافأة نسبية، ويكون الحساب على أساس آخر أجر تقاضاه العامل خلال مدة استخدامه.",
+      "citations": [
+        1
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "issue_id": "I1",
+      "text": "إذا كان الأجر كله أو بعضه محسوباً على أساس العمولة أو القطعة، فيُعتمد المتوسط الشهري لما تقاضاه العامل فعلاً خلال الاثني عشر شهراً السابقة لانتهاء خدمته؛ وإذا لم تبلغ خدمته هذه المدة، فيُعتمد المتوسط الشهري لمجموع خدمته.",
+      "citations": [
+        1
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "issue_id": "I1",
+      "text": "عند حساب المكافأة، تُعد الفواصل بين عمل وآخر التي لا يزيد أي منها على ستين يوماً مدة استخدام متصلة.",
+      "citations": [
+        1
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "issue_id": "I1",
+      "text": "إذا كان العامل خاضعاً لأنظمة خاصة بالمؤسسة تتعلق بصندوق ادخار أو توفير أو تقاعد أو صندوق مماثل، فيحق له، بالإضافة إلى مكافأة نهاية الخدمة، جميع الاستحقاقات الممنوحة بموجب تلك الأنظمة عند انتهاء الخدمة.",
+      "citations": [
+        2
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation": 1,
+      "evidence_id": "f3832ae4563657b63cd4606d222faaae05d9675a6957aa07f73222a656051453",
+      "source_uri": "https://example.org/kg/source/main/article/32",
+      "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 32",
+      "source_text_index": 0,
+      "start": 0,
+      "end": 615,
+      "quotes": [
+        "يحق للعامل غير الخاضع لأحكام قانون الضمان الاجتماعي وتنتهي خدمته لأي سبب من الأسباب الحصول على مكافأة نهاية الخدمة",
+        "بمعدل أجر شهر عن كل سنة من خدمته الفعلية ويعطى عن كسور السنة مكافأة نسبية وتحتسب المكافأة على أساس آخر أجر تقاضاه خلال مدة استخدامه",
+        "أما إذا كان الأجر كله أو بعضه يحسب على اساس العمولة أو القطعة فيعتمد لحساب المكافأة المتوسط الشهري لما تقاضاه العامل ًفعلا خلال الاثني عشر ًشهرا السابقة لانتهاء خدمته وإذا لم تبلغ خدمته هذا الحد فالمتوسط الشهري لمجموع خدمته",
+        "وتعتبر الفواصل التي تقع بين عمل وأخر لا يزيد أي منها على ستين ًيوما كأنها مدة استخدام متصلة عند حساب. المكافأة"
+      ],
+      "paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+          "node_uri": "https://example.org/kg/source/main/article/32",
+          "score": 0.85,
+          "steps": [
+            {
+              "edge_id": "bdfadf0d5fc8cfe4e33e5f899829c3ec392694cf49692e63356ef0bd1816650b",
+              "subject": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/32",
+              "direction": "forward",
+              "kind": "evidence_link",
+              "relevance": 1.0
+            }
+          ],
+          "visited": [
+            "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+            "https://example.org/kg/source/main/article/32"
+          ],
+          "dependency": false
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/32/concept/benefit",
+          "node_uri": "https://example.org/kg/source/main/article/32",
+          "score": 0.8232232862903225,
+          "steps": [
+            {
+              "edge_id": "4cec3e24a447d0b0a8b83ea80b57fecafaad33765ca9f92d6fd587a9c4c57d58",
+              "subject": "https://example.org/kg/source/main/article/32/concept/benefit",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/32",
+              "direction": "forward",
+              "kind": "evidence_link",
+              "relevance": 1.0
+            }
+          ],
+          "visited": [
+            "https://example.org/kg/source/main/article/32/concept/benefit",
+            "https://example.org/kg/source/main/article/32"
+          ],
+          "dependency": false
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/32/concept/eligibility",
+          "node_uri": "https://example.org/kg/source/main/article/32",
+          "score": 0.8039242788461538,
+          "steps": [
+            {
+              "edge_id": "4e3141fcef7c0374382b4788e8a78f76692b72b81224a33e90435560dcaa3ac3",
+              "subject": "https://example.org/kg/source/main/article/32/concept/eligibility",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/32",
+              "direction": "forward",
+              "kind": "evidence_link",
+              "relevance": 1.0
+            }
+          ],
+          "visited": [
+            "https://example.org/kg/source/main/article/32/concept/eligibility",
+            "https://example.org/kg/source/main/article/32"
+          ],
+          "dependency": false
+        }
+      ]
+    },
+    {
+      "citation": 2,
+      "evidence_id": "0a2f32ca90ce5f675af76c269ebf8f37e7386eb26547c0d08ed5cb95ee90398b",
+      "source_uri": "https://example.org/kg/source/main/article/33",
+      "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 33",
+      "source_text_index": 0,
+      "start": 0,
+      "end": 1016,
+      "quotes": [
+        "بالاضافة إلى مكافأة نهاية الخدمة يحق للعامل الخاضع لأنظمة خاصة للمؤسسة التي يعمل فيها تتعلق بصناديق الإدخار أو التوفير أو التقاعد أو أي صندوق أخر مماثل الحصول على جميع الاستحقاقات الممنوحة له بموجب هذه الأنظمة في حالة انتهاء. الخدمة"
+      ],
+      "paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+          "node_uri": "https://example.org/kg/source/main/article/33",
+          "score": 0.8169913151364764,
+          "steps": [
+            {
+              "edge_id": "200b8e382cfff09a20d9132261d63fab5f30ca37705a7df40bd3cad5b1c1a060",
+              "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/33",
+              "direction": "forward",
+              "kind": "evidence_link",
+              "relevance": 1.0
+            }
+          ],
+          "visited": [
+            "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "https://example.org/kg/source/main/article/33"
+          ],
+          "dependency": false
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+          "node_uri": "https://example.org/kg/source/main/article/33",
+          "score": 0.6944426178660049,
+          "steps": [
+            {
+              "edge_id": "06ad6fc509b9d847ea7ec5d8ed1ee0625fdf9125f4e806e9f798156df5e2bdcf",
+              "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link",
+              "relevance": 1.0
+            },
+            {
+              "edge_id": "6aeb244484228a1b3411ce16b6d2d5029f6646d9f273a40e6bc7d50144b6490f",
+              "subject": "https://example.org/kg/source/main/article/33",
+              "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+              "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+              "direction": "reverse",
+              "kind": "source_parent",
+              "relevance": 1.0
+            }
+          ],
+          "visited": [
+            "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "https://example.org/kg/source/main/article/33/paragraph/a",
+            "https://example.org/kg/source/main/article/33"
+          ],
+          "dependency": false
+        }
+      ]
+    }
+  ],
+  "rejected_claims": [],
+  "retrieval": {
+    "question": "كيف تحسب مكافأة نهاية الخدمة للعامل غير الخاضع لقانون الضمان الاجتماعي؟",
+    "plan": {
+      "language": "العربية",
+      "atomic_issues": [
+        {
+          "issue": "كيفية حساب مكافأة نهاية الخدمة للعامل غير الخاضع لقانون الضمان الاجتماعي",
+          "semantic_query": "ما القواعد القانونية التي تحدد استحقاق مكافأة نهاية الخدمة وكيفية حسابها للعامل غير الخاضع لقانون الضمان الاجتماعي، بما في ذلك مدة الخدمة والأجر المعتمد وطريقة الحساب وأي شروط أو استثناءات أو ترتيبات ادخار ذات صلة؟",
+          "lexical_query": "«مكافأة نهاية الخدمة»؛ «العامل غير الخاضع لقانون الضمان الاجتماعي»؛ احتساب المكافأة؛ مدة الخدمة؛ الأجر؛ الاستحقاق؛ شروط؛ استثناءات؛ ترتيبات الادخار",
+          "legal_intent": "استخراج الأحكام القانونية ذات الصلة باستحقاق مكافأة نهاية الخدمة وحسابها، والتحقق مما إذا كانت تنطبق على العامل الموصوف، مع تحديد الشروط والاستثناءات أو الأحكام البديلة ذات الصلة.",
+          "provided_facts": [
+            "السؤال عن مكافأة نهاية الخدمة.",
+            "العامل موصوف بأنه غير خاضع لقانون الضمان الاجتماعي.",
+            "سياق المعرفة المتاح هو قانون العمل الأردني المقدم ضمن مجموعة تجريبية جزئية."
+          ],
+          "constraints": [
+            "لا تتضمن المعطيات مدة الخدمة أو الأجر أو سبب انتهاء العمل أو تفاصيل علاقة العمل.",
+            "لا يُفترض تحقق أي شرط للاستحقاق أو انطباق استثناء؛ يجب التحقق من النصوص ذات الصلة.",
+            "المجموعة جزئية ولا تثبت اكتمال التغطية أو سريان الأحكام حاليًا."
+          ],
+          "required_evidence": [
+            "النصوص التي تنظم مكافأة نهاية الخدمة، بما فيها شروط الاستحقاق وأساس الحساب ومقداره.",
+            "أي تعريفات أو أحكام تحدد نطاق انطباق النص على العامل وعلاقة العمل.",
+            "الأحكام التي تبين أثر عدم الخضوع لقانون الضمان الاجتماعي على الاستحقاق أو الحساب.",
+            "أي أحكام أو استثناءات أو ترتيبات ادخار ذات صلة قد تؤثر في استحقاق المكافأة أو طريقة حسابها."
+          ]
+        }
+      ]
+    },
+    "selection": {
+      "selected_evidence_ids": [
+        "E1",
+        "E4"
+      ],
+      "issues": [
+        {
+          "issue_id": "I1",
+          "evidence_ids": [
+            "E1",
+            "E4"
+          ],
+          "missing": [
+            "لا تتوافر مدة الخدمة الفعلية، أو آخر أجر تقاضاه العامل، أو بيانات العمولة/القطعة اللازمة لحساب المبلغ المحدد.",
+            "لا تتوافر معلومات عن فواصل العمل لمعرفة ما إذا كانت فواصل لا يزيد أي منها على 60 يوماً وتُحسب مدة استخدام متصلة.",
+            "إذا كان العامل مشمولاً بنظام ادخار أو توفير أو تقاعد خاص، فالنص المعروض لا يبين أحكام ذلك النظام أو استحقاقاته المحددة.",
+            "المجموعة جزئية ولا تثبت اكتمال الأحكام أو سريانها حالياً."
+          ]
+        }
+      ]
+    },
+    "ranked_candidate_count": 80,
+    "shortlist_tokens": 8354,
+    "selected": [
+      {
+        "alias": "E1",
+        "evidence": {
+          "id": "f3832ae4563657b63cd4606d222faaae05d9675a6957aa07f73222a656051453",
+          "source_uri": "https://example.org/kg/source/main/article/32",
+          "text": "مكافاة نهاية الخدمة\nالمادة (32: )\nيحق للعامل غير الخاضع لأحكام قانون الضمان الاجتماعي وتنتهي خدمته لأي سبب من الأسباب الحصول على مكافأة نهاية الخدمة\nبمعدل أجر شهر عن كل سنة من خدمته الفعلية ويعطى عن كسور السنة مكافأة نسبية وتحتسب المكافأة على أساس آخر أجر تقاضاه\nخلال مدة استخدامه أما إذا كان الأجر كله أو بعضه يحسب على اساس العمولة أو القطعة فيعتمد لحساب المكافأة المتوسط الشهري\nلما تقاضاه العامل ًفعلا خلال الاثني عشر ًشهرا السابقة لانتهاء خدمته وإذا لم تبلغ خدمته هذا الحد فالمتوسط الشهري لمجموع\nخدمته وتعتبر الفواصل التي تقع بين عمل وأخر لا يزيد أي منها على ستين ًيوما كأنها مدة استخدام متصلة عند حساب. المكافأة",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 615,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 32",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 32",
+          "identifiers": [
+            "32"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+            "node_uri": "https://example.org/kg/source/main/article/32",
+            "score": 0.85,
+            "steps": [
+              {
+                "edge_id": "bdfadf0d5fc8cfe4e33e5f899829c3ec392694cf49692e63356ef0bd1816650b",
+                "subject": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/32",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+              "https://example.org/kg/source/main/article/32"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/32/concept/benefit",
+            "node_uri": "https://example.org/kg/source/main/article/32",
+            "score": 0.8232232862903225,
+            "steps": [
+              {
+                "edge_id": "4cec3e24a447d0b0a8b83ea80b57fecafaad33765ca9f92d6fd587a9c4c57d58",
+                "subject": "https://example.org/kg/source/main/article/32/concept/benefit",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/32",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/32/concept/benefit",
+              "https://example.org/kg/source/main/article/32"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/32/concept/eligibility",
+            "node_uri": "https://example.org/kg/source/main/article/32",
+            "score": 0.8039242788461538,
+            "steps": [
+              {
+                "edge_id": "4e3141fcef7c0374382b4788e8a78f76692b72b81224a33e90435560dcaa3ac3",
+                "subject": "https://example.org/kg/source/main/article/32/concept/eligibility",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/32",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/32/concept/eligibility",
+              "https://example.org/kg/source/main/article/32"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.04918032786885246,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.85
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "actor",
+          "condition",
+          "consequence",
+          "right"
+        ]
+      },
+      {
+        "alias": "E4",
+        "evidence": {
+          "id": "0a2f32ca90ce5f675af76c269ebf8f37e7386eb26547c0d08ed5cb95ee90398b",
+          "source_uri": "https://example.org/kg/source/main/article/33",
+          "text": "انظمة صناديق الادخار او التوفير او التقاعد\nالمادة (33: )\n-أ بالاضافة إلى مكافأة نهاية الخدمة يحق للعامل الخاضع لأنظمة خاصة للمؤسسة التي يعمل فيها تتعلق بصناديق الإدخار أو التوفير\nأو التقاعد أو أي صندوق أخر مماثل الحصول على جميع الاستحقاقات الممنوحة له بموجب هذه الأنظمة في حالة انتهاء. الخدمة\n-ب تعتمد الأنظمة الخاصة بالصناديق المنصوص عليها في الفقرة) ( أ من هذه المادة من قبل. الوزير\nج. يجوز ان ينص نظام اي من الصناديق المنصوص عليها في الفقرة (أ) من هذه المادة على ان يكون استثمار امواله كليا او جزئيا\nفي اسهم او حصص الشركة التي اسس فيها ذلك. الصندوق\nد. يكون للصناديق المنصوص عليها في الفقرة (أ) من هذه المادة شخصية اعتبارية مستقلة ويجب ان يتضمن نظام اي منها على\nالامور المتعلقة بادارة الصندوق بما في ذلك ما: يلي\n1. وجود هيئة عامة للصندوق تتالف من جميع العاملين الاعضاء في الصندوق تجتمع مرة واحدة على الاقل سنويا لاقرار حسابات\nالصندوق ومناقشة الامور الادارية والمالية وانتخاب اعضاء في لجنة ادارة الصندوق من بين. اعضائها\n2. ادارة اموال الصندوق واستثماراته من اللجنة المنتخبة المنصوص عليها في البند (1) من هذه. الفقرة",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 1016,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 33",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 33",
+          "identifiers": [
+            "33"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "node_uri": "https://example.org/kg/source/main/article/33",
+            "score": 0.8169913151364764,
+            "steps": [
+              {
+                "edge_id": "200b8e382cfff09a20d9132261d63fab5f30ca37705a7df40bd3cad5b1c1a060",
+                "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/33",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "https://example.org/kg/source/main/article/33"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "node_uri": "https://example.org/kg/source/main/article/33",
+            "score": 0.6944426178660049,
+            "steps": [
+              {
+                "edge_id": "06ad6fc509b9d847ea7ec5d8ed1ee0625fdf9125f4e806e9f798156df5e2bdcf",
+                "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "6aeb244484228a1b3411ce16b6d2d5029f6646d9f273a40e6bc7d50144b6490f",
+                "subject": "https://example.org/kg/source/main/article/33",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "https://example.org/kg/source/main/article/33/paragraph/a",
+              "https://example.org/kg/source/main/article/33"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.046649531024531024,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.8169913151364764
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "right"
+        ]
+      }
+    ],
+    "diagnostics": {
+      "issues": {
+        "I1": {
+          "vector_candidates": [
+            "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+            "https://example.org/kg/source/main/article/32/concept/benefit",
+            "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+            "https://example.org/kg/source/main/article/32/concept/eligibility",
+            "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "https://example.org/kg/source/main/article/86/concept/scope",
+            "https://example.org/kg/concept/beneficiary",
+            "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+            "https://example.org/kg/source/main/article/89/concept/additional-compensation",
+            "https://example.org/kg/source/main/article/95/concept/protection",
+            "https://example.org/kg/source/main/article/88/concept/pay-disease-compensation",
+            "https://example.org/kg/source/main/article/31/concept/prior-notification",
+            "https://example.org/kg/source/main/article/92/concept/assessment-request",
+            "https://example.org/kg/source/main/article/31/concept/return-right",
+            "https://example.org/kg/source/main/article/96/concept/distribution",
+            "https://example.org/kg/source/main/article/96/concept/death-condition",
+            "https://example.org/kg/source/main/article/87/concept/transport-cost",
+            "https://example.org/kg/concept/worker",
+            "https://example.org/kg/concept/employer",
+            "https://example.org/kg/source/main/article/88/concept/disease-condition",
+            "https://example.org/kg/source/main/article/4/concept/waiver-condition",
+            "https://example.org/kg/source/main/article/91/concept/wage-basis",
+            "https://example.org/kg/concept/wage",
+            "https://example.org/kg/source/main/article/90/concept/death-total-condition",
+            "https://example.org/kg/source/main/article/93/concept/limitation",
+            "https://example.org/kg/source/main/article/94/concept/preserved-payment",
+            "https://example.org/kg/source/main/article/92/concept/disputed-assessment",
+            "https://example.org/kg/source/main/article/90/concept/permanent-partial-compensation",
+            "https://example.org/kg/source/main/article/90/concept/death-total-compensation",
+            "https://example.org/kg/source/main/article/94/concept/forfeiture",
+            "https://example.org/kg/source/main/article/31/concept/appeal-decision",
+            "https://example.org/kg/source/main/article/87/concept/violation",
+            "https://example.org/kg/source/main/article/87/concept/transport",
+            "https://example.org/kg/source/main/article/92/concept/lump-sum-payment",
+            "https://example.org/kg/source/main/article/4/concept/nullity",
+            "https://example.org/kg/source/main/article/6/concept/sworn-declaration",
+            "https://example.org/kg/source/main/article/3/concept/scope",
+            "https://example.org/kg/source/main/article/88/concept/liability",
+            "https://example.org/kg/source/main/article/4/concept/better-rights",
+            "https://example.org/kg/source/main/article/87/concept/fine"
+          ],
+          "bm25_candidates": [
+            "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+            "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+            "https://example.org/kg/source/main/article/32/concept/benefit",
+            "https://example.org/kg/source/main/article/32/concept/eligibility",
+            "https://example.org/kg/concept/beneficiary",
+            "https://example.org/kg/source/main/article/86/concept/scope",
+            "https://example.org/kg/concept/worker",
+            "https://example.org/kg/source/main/article/91/concept/wage-basis",
+            "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+            "https://example.org/kg/source/main/article/88/concept/disease-condition",
+            "https://example.org/kg/source/main/article/90/concept/allowance-65",
+            "https://example.org/kg/concept/collective-labor-agreement",
+            "https://example.org/kg/concept/wage",
+            "https://example.org/kg/source/main/article/31/concept/return-right",
+            "https://example.org/kg/concept/temporary-work",
+            "https://example.org/kg/source/main/article/90/concept/allowance-75",
+            "https://example.org/kg/concept/casual-work",
+            "https://example.org/kg/concept/employment-contract",
+            "https://example.org/kg/concept/work",
+            "https://example.org/kg/source/main/article/96/concept/death-condition",
+            "https://example.org/kg/concept/work-injury",
+            "https://example.org/kg/concept/perform-work",
+            "https://example.org/kg/source/main/article/4/concept/waiver-condition",
+            "https://example.org/kg/source/main/article/95/concept/protection",
+            "https://example.org/kg/source/main/article/96/concept/distribution",
+            "https://example.org/kg/source/main/article/92/concept/assessment-request",
+            "https://example.org/kg/source/main/article/90/concept/temporary-outside-condition",
+            "https://example.org/kg/source/main/article/90/concept/temporary-center-condition",
+            "https://example.org/kg/source/main/article/4/concept/nullity",
+            "https://example.org/kg/source/main/article/90/concept/death-total-condition",
+            "https://example.org/kg/source/main/article/31/concept/recommendation",
+            "https://example.org/kg/source/main/article/4/concept/better-rights",
+            "https://example.org/kg/source/main/article/87/concept/ministry-notification",
+            "https://example.org/kg/source/scope_0003/concept/note-3a-condition",
+            "https://example.org/kg/source/main/article/31/concept/prior-notification",
+            "https://example.org/kg/source/scope_0002/concept/36",
+            "https://example.org/kg/concept/employers-union",
+            "https://example.org/kg/concept/trade-union",
+            "https://example.org/kg/source/scope_0002/concept/32"
+          ],
+          "seed_scores": {
+            "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right": 1.0,
+            "https://example.org/kg/source/main/article/32/concept/benefit": 0.9684979838709676,
+            "https://example.org/kg/source/main/article/92/concept/cumulative-benefits": 0.9682539682539681,
+            "https://example.org/kg/source/main/article/33/concept/fund-entitlements": 0.961166253101737,
+            "https://example.org/kg/source/main/article/32/concept/eligibility": 0.9457932692307692,
+            "https://example.org/kg/concept/beneficiary": 0.9173450927182271,
+            "https://example.org/kg/source/main/article/86/concept/scope": 0.9173450927182271,
+            "https://example.org/kg/source/main/article/31/concept/leave-suspended-work": 0.8842436974789916,
+            "https://example.org/kg/concept/worker": 0.8395550527903468,
+            "https://example.org/kg/source/main/article/31/concept/return-right": 0.8188288288288289,
+            "https://example.org/kg/source/main/article/91/concept/wage-basis": 0.8139802050194415,
+            "https://example.org/kg/source/main/article/88/concept/disease-condition": 0.8108274647887324
+          },
+          "fused_scores": {
+            "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right": 0.03278688524590164,
+            "https://example.org/kg/source/main/article/32/concept/benefit": 0.031754032258064516,
+            "https://example.org/kg/source/main/article/92/concept/cumulative-benefits": 0.031746031746031744,
+            "https://example.org/kg/source/main/article/32/concept/eligibility": 0.031009615384615385,
+            "https://example.org/kg/source/main/article/33/concept/fund-entitlements": 0.0315136476426799,
+            "https://example.org/kg/source/main/article/86/concept/scope": 0.03007688828584351,
+            "https://example.org/kg/concept/beneficiary": 0.03007688828584351,
+            "https://example.org/kg/source/main/article/31/concept/leave-suspended-work": 0.028991596638655463,
+            "https://example.org/kg/source/main/article/89/concept/additional-compensation": 0.014492753623188406,
+            "https://example.org/kg/source/main/article/95/concept/protection": 0.026050420168067225,
+            "https://example.org/kg/source/main/article/88/concept/pay-disease-compensation": 0.014084507042253521,
+            "https://example.org/kg/source/main/article/31/concept/prior-notification": 0.024305555555555552,
+            "https://example.org/kg/source/main/article/92/concept/assessment-request": 0.02519288301054952,
+            "https://example.org/kg/source/main/article/31/concept/return-right": 0.02684684684684685,
+            "https://example.org/kg/source/main/article/96/concept/distribution": 0.024961240310077522,
+            "https://example.org/kg/source/main/article/96/concept/death-condition": 0.025503573749187783,
+            "https://example.org/kg/source/main/article/87/concept/transport-cost": 0.012987012987012988,
+            "https://example.org/kg/concept/worker": 0.027526395173453996,
+            "https://example.org/kg/concept/employer": 0.012658227848101266,
+            "https://example.org/kg/source/main/article/88/concept/disease-condition": 0.02658450704225352,
+            "https://example.org/kg/source/main/article/4/concept/waiver-condition": 0.024250440917107582,
+            "https://example.org/kg/source/main/article/91/concept/wage-basis": 0.026687875574407917,
+            "https://example.org/kg/concept/wage": 0.025561706284597852,
+            "https://example.org/kg/source/main/article/90/concept/death-total-condition": 0.022893772893772896,
+            "https://example.org/kg/source/main/article/93/concept/limitation": 0.011764705882352941,
+            "https://example.org/kg/source/main/article/94/concept/preserved-payment": 0.011627906976744186,
+            "https://example.org/kg/source/main/article/92/concept/disputed-assessment": 0.011494252873563218,
+            "https://example.org/kg/source/main/article/90/concept/permanent-partial-compensation": 0.011363636363636364,
+            "https://example.org/kg/source/main/article/90/concept/death-total-compensation": 0.011235955056179775,
+            "https://example.org/kg/source/main/article/94/concept/forfeiture": 0.011111111111111112,
+            "https://example.org/kg/source/main/article/31/concept/appeal-decision": 0.01098901098901099,
+            "https://example.org/kg/source/main/article/87/concept/violation": 0.010869565217391304,
+            "https://example.org/kg/source/main/article/87/concept/transport": 0.010752688172043012,
+            "https://example.org/kg/source/main/article/92/concept/lump-sum-payment": 0.010638297872340425,
+            "https://example.org/kg/source/main/article/4/concept/nullity": 0.021637426900584796,
+            "https://example.org/kg/source/main/article/6/concept/sworn-declaration": 0.010416666666666666,
+            "https://example.org/kg/source/main/article/3/concept/scope": 0.010309278350515464,
+            "https://example.org/kg/source/main/article/88/concept/liability": 0.01020408163265306,
+            "https://example.org/kg/source/main/article/4/concept/better-rights": 0.020853698273053112,
+            "https://example.org/kg/source/main/article/87/concept/fine": 0.01,
+            "https://example.org/kg/source/main/article/90/concept/allowance-65": 0.013888888888888888,
+            "https://example.org/kg/concept/collective-labor-agreement": 0.0136986301369863,
+            "https://example.org/kg/concept/temporary-work": 0.013157894736842105,
+            "https://example.org/kg/source/main/article/90/concept/allowance-75": 0.012987012987012988,
+            "https://example.org/kg/concept/casual-work": 0.01282051282051282,
+            "https://example.org/kg/concept/employment-contract": 0.012658227848101266,
+            "https://example.org/kg/concept/work": 0.0125,
+            "https://example.org/kg/concept/work-injury": 0.012195121951219513,
+            "https://example.org/kg/concept/perform-work": 0.012048192771084338,
+            "https://example.org/kg/source/main/article/90/concept/temporary-outside-condition": 0.011363636363636364,
+            "https://example.org/kg/source/main/article/90/concept/temporary-center-condition": 0.011235955056179775,
+            "https://example.org/kg/source/main/article/31/concept/recommendation": 0.010869565217391304,
+            "https://example.org/kg/source/main/article/87/concept/ministry-notification": 0.010638297872340425,
+            "https://example.org/kg/source/scope_0003/concept/note-3a-condition": 0.010526315789473684,
+            "https://example.org/kg/source/scope_0002/concept/36": 0.010309278350515464,
+            "https://example.org/kg/concept/employers-union": 0.01020408163265306,
+            "https://example.org/kg/concept/trade-union": 0.010101010101010102,
+            "https://example.org/kg/source/scope_0002/concept/32": 0.01
+          },
+          "examined_semantic_edges": 157,
+          "traversal_budget_exhausted": false,
+          "reached_concepts": 25,
+          "dependency_paths": 3,
+          "dependency_budget_exhausted": false,
+          "source_states_expanded": 300,
+          "source_budget_exhausted": true,
+          "missing_reference_sources": [
+            "https://example.org/kg/source/main/article/43",
+            "https://example.org/kg/source/main/article/56",
+            "https://example.org/kg/source/social-security-law"
+          ],
+          "graph_reached_evidence": 80
+        }
+      },
+      "llm_calls": [
+        {
+          "stage": "adaptive_legal_query",
+          "latency_seconds": 4.7712,
+          "input_tokens": 419,
+          "output_tokens": 628
+        },
+        {
+          "stage": "legal_evidence_selection",
+          "latency_seconds": 2.448,
+          "input_tokens": 4998,
+          "output_tokens": 440
+        },
+        {
+          "stage": "grounded_legal_claims",
+          "latency_seconds": 6.9575,
+          "input_tokens": 1317,
+          "output_tokens": 2048
+        },
+        {
+          "stage": "legal_claim_verification",
+          "latency_seconds": 3.7277,
+          "input_tokens": 1619,
+          "output_tokens": 881
+        }
+      ],
+      "embedding_input_tokens": 475,
+      "latency_seconds": 18.8942
+    },
+    "candidate_pool": [
+      {
+        "alias": "E1",
+        "evidence": {
+          "id": "f3832ae4563657b63cd4606d222faaae05d9675a6957aa07f73222a656051453",
+          "source_uri": "https://example.org/kg/source/main/article/32",
+          "text": "مكافاة نهاية الخدمة\nالمادة (32: )\nيحق للعامل غير الخاضع لأحكام قانون الضمان الاجتماعي وتنتهي خدمته لأي سبب من الأسباب الحصول على مكافأة نهاية الخدمة\nبمعدل أجر شهر عن كل سنة من خدمته الفعلية ويعطى عن كسور السنة مكافأة نسبية وتحتسب المكافأة على أساس آخر أجر تقاضاه\nخلال مدة استخدامه أما إذا كان الأجر كله أو بعضه يحسب على اساس العمولة أو القطعة فيعتمد لحساب المكافأة المتوسط الشهري\nلما تقاضاه العامل ًفعلا خلال الاثني عشر ًشهرا السابقة لانتهاء خدمته وإذا لم تبلغ خدمته هذا الحد فالمتوسط الشهري لمجموع\nخدمته وتعتبر الفواصل التي تقع بين عمل وأخر لا يزيد أي منها على ستين ًيوما كأنها مدة استخدام متصلة عند حساب. المكافأة",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 615,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 32",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 32",
+          "identifiers": [
+            "32"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+            "node_uri": "https://example.org/kg/source/main/article/32",
+            "score": 0.85,
+            "steps": [
+              {
+                "edge_id": "bdfadf0d5fc8cfe4e33e5f899829c3ec392694cf49692e63356ef0bd1816650b",
+                "subject": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/32",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+              "https://example.org/kg/source/main/article/32"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/32/concept/benefit",
+            "node_uri": "https://example.org/kg/source/main/article/32",
+            "score": 0.8232232862903225,
+            "steps": [
+              {
+                "edge_id": "4cec3e24a447d0b0a8b83ea80b57fecafaad33765ca9f92d6fd587a9c4c57d58",
+                "subject": "https://example.org/kg/source/main/article/32/concept/benefit",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/32",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/32/concept/benefit",
+              "https://example.org/kg/source/main/article/32"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/32/concept/eligibility",
+            "node_uri": "https://example.org/kg/source/main/article/32",
+            "score": 0.8039242788461538,
+            "steps": [
+              {
+                "edge_id": "4e3141fcef7c0374382b4788e8a78f76692b72b81224a33e90435560dcaa3ac3",
+                "subject": "https://example.org/kg/source/main/article/32/concept/eligibility",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/32",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/32/concept/eligibility",
+              "https://example.org/kg/source/main/article/32"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.04918032786885246,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.85
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "actor",
+          "condition",
+          "consequence",
+          "right"
+        ]
+      },
+      {
+        "alias": "E2",
+        "evidence": {
+          "id": "6a02070221f5f872bb6bc04f4bb1fdfff8251495f859fb718699588e1596e5c3",
+          "source_uri": "https://example.org/kg/source/main/article/33/paragraph/a",
+          "text": "-أ بالاضافة إلى مكافأة نهاية الخدمة يحق للعامل الخاضع لأنظمة خاصة للمؤسسة التي يعمل فيها تتعلق بصناديق الإدخار أو التوفير\nأو التقاعد أو أي صندوق أخر مماثل الحصول على جميع الاستحقاقات الممنوحة له بموجب هذه الأنظمة في حالة انتهاء. الخدمة",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 235,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 33 > Paragraph / فقرة أ",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 33 > Paragraph / فقرة أ",
+          "identifiers": [
+            "أ"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "node_uri": "https://example.org/kg/source/main/article/33/paragraph/a",
+            "score": 0.8169913151364764,
+            "steps": [
+              {
+                "edge_id": "06ad6fc509b9d847ea7ec5d8ed1ee0625fdf9125f4e806e9f798156df5e2bdcf",
+                "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "https://example.org/kg/source/main/article/33/paragraph/a"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "node_uri": "https://example.org/kg/source/main/article/33/paragraph/a",
+            "score": 0.6944426178660049,
+            "steps": [
+              {
+                "edge_id": "200b8e382cfff09a20d9132261d63fab5f30ca37705a7df40bd3cad5b1c1a060",
+                "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/33",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "6aeb244484228a1b3411ce16b6d2d5029f6646d9f273a40e6bc7d50144b6490f",
+                "subject": "https://example.org/kg/source/main/article/33",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "https://example.org/kg/source/main/article/33",
+              "https://example.org/kg/source/main/article/33/paragraph/a"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "node_uri": "https://example.org/kg/source/main/article/33/paragraph/a",
+            "score": 0.5902762251861041,
+            "steps": [
+              {
+                "edge_id": "200b8e382cfff09a20d9132261d63fab5f30ca37705a7df40bd3cad5b1c1a060",
+                "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/33",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "545c8fbd8a2475ac8adffdbbbd712225cf74050abab750e6e8c90dfd40199529",
+                "subject": "https://example.org/kg/source/main/article/33",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/33/paragraph/b",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "8d9346a395b7e6ea140e0fea385d0ba9f4ce47ae27f83e8b7840290e61042708",
+                "subject": "https://example.org/kg/source/main/article/33/paragraph/b",
+                "predicate": "http://example.org/jordan-labor-law#referencesSource",
+                "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+                "direction": "forward",
+                "kind": "source_reference",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "https://example.org/kg/source/main/article/33",
+              "https://example.org/kg/source/main/article/33/paragraph/b",
+              "https://example.org/kg/source/main/article/33/paragraph/a"
+            ],
+            "dependency": true
+          }
+        ],
+        "score": 0.04788306451612903,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.8169913151364764
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "right"
+        ]
+      },
+      {
+        "alias": "E3",
+        "evidence": {
+          "id": "f7e91fe37d8325b1d86eac3c79675a4c81f97524abb2dc58a5a4fbc52a51b409",
+          "source_uri": "https://example.org/kg/source/main/article/92/paragraph/b",
+          "text": "-ب لا يحول دفع التعويض المنصوص عليه في هذا القانون دون حصول العامل او المستحقين عنه على مكافأة نهاية الخدمة اذا\nتوافرت شروط. استحقاقها",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 134,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 92 > Paragraph / فقرة ب",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 92 > Paragraph / فقرة ب",
+          "identifiers": [
+            "ب"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+            "node_uri": "https://example.org/kg/source/main/article/92/paragraph/b",
+            "score": 0.8230158730158729,
+            "steps": [
+              {
+                "edge_id": "a214e3daf687f1b79782eae5d237f6bbbfa124700eddafbb7e08d2fd1d0d836b",
+                "subject": "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/92/paragraph/b",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+              "https://example.org/kg/source/main/article/92/paragraph/b"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.04787506400409626,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.8230158730158729
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "rule"
+        ]
+      },
+      {
+        "alias": "E4",
+        "evidence": {
+          "id": "0a2f32ca90ce5f675af76c269ebf8f37e7386eb26547c0d08ed5cb95ee90398b",
+          "source_uri": "https://example.org/kg/source/main/article/33",
+          "text": "انظمة صناديق الادخار او التوفير او التقاعد\nالمادة (33: )\n-أ بالاضافة إلى مكافأة نهاية الخدمة يحق للعامل الخاضع لأنظمة خاصة للمؤسسة التي يعمل فيها تتعلق بصناديق الإدخار أو التوفير\nأو التقاعد أو أي صندوق أخر مماثل الحصول على جميع الاستحقاقات الممنوحة له بموجب هذه الأنظمة في حالة انتهاء. الخدمة\n-ب تعتمد الأنظمة الخاصة بالصناديق المنصوص عليها في الفقرة) ( أ من هذه المادة من قبل. الوزير\nج. يجوز ان ينص نظام اي من الصناديق المنصوص عليها في الفقرة (أ) من هذه المادة على ان يكون استثمار امواله كليا او جزئيا\nفي اسهم او حصص الشركة التي اسس فيها ذلك. الصندوق\nد. يكون للصناديق المنصوص عليها في الفقرة (أ) من هذه المادة شخصية اعتبارية مستقلة ويجب ان يتضمن نظام اي منها على\nالامور المتعلقة بادارة الصندوق بما في ذلك ما: يلي\n1. وجود هيئة عامة للصندوق تتالف من جميع العاملين الاعضاء في الصندوق تجتمع مرة واحدة على الاقل سنويا لاقرار حسابات\nالصندوق ومناقشة الامور الادارية والمالية وانتخاب اعضاء في لجنة ادارة الصندوق من بين. اعضائها\n2. ادارة اموال الصندوق واستثماراته من اللجنة المنتخبة المنصوص عليها في البند (1) من هذه. الفقرة",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 1016,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 33",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 33",
+          "identifiers": [
+            "33"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "node_uri": "https://example.org/kg/source/main/article/33",
+            "score": 0.8169913151364764,
+            "steps": [
+              {
+                "edge_id": "200b8e382cfff09a20d9132261d63fab5f30ca37705a7df40bd3cad5b1c1a060",
+                "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/33",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "https://example.org/kg/source/main/article/33"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+            "node_uri": "https://example.org/kg/source/main/article/33",
+            "score": 0.6944426178660049,
+            "steps": [
+              {
+                "edge_id": "06ad6fc509b9d847ea7ec5d8ed1ee0625fdf9125f4e806e9f798156df5e2bdcf",
+                "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "6aeb244484228a1b3411ce16b6d2d5029f6646d9f273a40e6bc7d50144b6490f",
+                "subject": "https://example.org/kg/source/main/article/33",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "https://example.org/kg/source/main/article/33/paragraph/a",
+              "https://example.org/kg/source/main/article/33"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.046649531024531024,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.8169913151364764
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "right"
+        ]
+      },
+      {
+        "alias": "E5",
+        "evidence": {
+          "id": "c6016e647863126cfaf26c7fedaa3b98cd92b902f5514f99c0bba3e814142ac7",
+          "source_uri": "https://example.org/kg/source/main/article/2",
+          "text": "مل أو بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل أثناء ذهابه لمباشرة\nعمله أو عودته. منه\n: المستحق المنتفع أو المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول. به\n: النقابة تنظيم مهني عمالي يشكل وفق أحكام هذا. القانون\nالهيئة: الادارية الهيئة الادارية. للنقابة\nالنزاع العمالي: الجماعي كل خلاف ينشا بين النقابة من جهة وبين صاحب عمل او نقابة اصحاب العمل من جهة اخرى حول\nتطبيق عقد عمل جماعي او تفسيره او يتعلق بظروف العمل وشروطه.\nاللجنة: الثلاثية اللجنة الثلاثية لشؤون العمل المشكلة بمقتضى احكام المادة (43) من هذا. القانون\nالعمل: المرن كل جهد فكري أو جسماني يبذله العامل لقاء أجر ضمن أحد أشكال عقد العمل المرن المحدد وفق نظام يصدر لهذه\nالغاية.\nالتمييز في: الأجور عدم المساواة بين العمال في الأجر عن كل عمل ذي قيمة متساوية دون أي تمييز قائم على الجنس.\nالعمل: الجزئي العمل الذي تقتضي طبيعة انجازه ساعات عمل لا تصل لعدد ساعات العمل المنصوص عليها في المادة (56) من\nهذا. القانون",
+          "source_text_index": 0,
+          "start": 1733,
+          "end": 2629,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2",
+          "identifiers": [
+            "2"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.779743328810493,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.7136217948717948,
+            "steps": [
+              {
+                "edge_id": "fa41b8f8526f2f7fd7605f234aced697da9449af345590fed7383be33f7575d4",
+                "subject": "https://example.org/kg/concept/worker",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "1f99008225653e7b2d8c4f4afe76d40f9eda02409dd0d1dc9c4d083d53f1078e",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "32c4d88654d473742e7c09339d2c492cb8aca8d23631e4f4c74261fcd0d55161",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.045235361653272105,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.779743328810493
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "actor",
+          "definition",
+          "right"
+        ]
+      },
+      {
+        "alias": "E6",
+        "evidence": {
+          "id": "ea7b0432e7f0bfd07d7c083294e929a37c6a1fc3536eb18ad0384bc72495e54a",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+          "text": ": المستحق المنتفع أو المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول. به",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 98,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/beneficiary",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/beneficiary",
+          "identifiers": [],
+          "legal_roles": [
+            "definition"
+          ],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+            "score": 0.779743328810493,
+            "steps": [
+              {
+                "edge_id": "1f99008225653e7b2d8c4f4afe76d40f9eda02409dd0d1dc9c4d083d53f1078e",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+            "score": 0.779743328810493,
+            "steps": [
+              {
+                "edge_id": "f8507dbeb793dc7faccd16c4d951b90631ece36a58ff8531b6ebea0124b5069e",
+                "subject": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#defines",
+                "object": "https://example.org/kg/concept/beneficiary",
+                "direction": "reverse",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "32c4d88654d473742e7c09339d2c492cb8aca8d23631e4f4c74261fcd0d55161",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.04355602764144263,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.779743328810493
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "actor",
+          "definition"
+        ]
+      },
+      {
+        "alias": "E7",
+        "evidence": {
+          "id": "ebdf9076eac453bd9632e15fa50e0f713b817b6e76625b4a5caa0752240eb818",
+          "source_uri": "https://example.org/kg/source/main/article/2",
+          "text": "و نقابة أصحاب العمل من جهه ومجموعة عمال\nأو النقابة من جهة. أخرى\nعقد: العمل اتفاق شفهي أوكتابي صريح أو ضمني يتعهد العامل بمقتضاه ان يعمل لدى صاحب العمل وتحت اشرافه أو ادارته\nمقابل. أجر ويكون عقد العمل لمدة محدودة أو غير محدودة أو لعمل معين أو غير. معين\n: الأجر كل ما يستحقه العامل لقاء عمله نقدا أو عينا ًمضافا إليه سائر الاستحقاقات الأخرى أيا كان نوعها إذا نص القانون أو عقد\nالعمل أو النظام الداخلي أو استقر التعامل على دفعها باستثناء الأجور المستحقة عن العمل. الاضافي\n: الحدث كل شخص ذكرا كان او انثى بلغ السابعة من عمره ولم يتم الثامنة. عشرة\n: المؤسسة الجهة التي تقدم خدمات أو تعمل في انتاج السلع أو. توزيعها\nالمرجع: الطبي الطبيب المعتمد أو اللجنة الطبية المعتمدة من. الوزير\nالمرض: المهني الاصابة بأحد الأمراض الصناعية المبينة في الجدول رقم (1) أو الاصابة بأي من الاصابات المهنية المبينة في\nالجدول رقم (2) الملحقين بهذا. القانون\nاصابة: العمل اصابة العامل نتيجة حادث أثناء تأدية العمل أو بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل أثناء ذهابه لمباشرة\nعمله أو عودته. منه\n: المستحق المنتفع أو ",
+          "source_text_index": 0,
+          "start": 851,
+          "end": 1844,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2",
+          "identifiers": [
+            "2"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.779743328810493,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.7136217948717948,
+            "steps": [
+              {
+                "edge_id": "fa41b8f8526f2f7fd7605f234aced697da9449af345590fed7383be33f7575d4",
+                "subject": "https://example.org/kg/concept/worker",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "1f99008225653e7b2d8c4f4afe76d40f9eda02409dd0d1dc9c4d083d53f1078e",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "32c4d88654d473742e7c09339d2c492cb8aca8d23631e4f4c74261fcd0d55161",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.043502633799770284,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.779743328810493
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "actor",
+          "definition",
+          "right"
+        ]
+      },
+      {
+        "alias": "E8",
+        "evidence": {
+          "id": "82a0fab846e443a369a575c9c7f3850879952bedba065a1fa8f2f64a673eaf8e",
+          "source_uri": "https://example.org/kg/source/main/article/2",
+          "text": "المادة (2: )\nيكون للكلمات والعبارات التالية حيثما وردت في هذا القانون المعاني المخصصة لها أدناه ما لم تدل القرينة على غير: ذلك\n: الوزارة وزارة. العمل\n: الوزير وزير. العمل\nالأمين: العام الأمين العام. للوزارة\nصاحب: العمل كل شخص طبيعي او معنوي يستخدم بأي صفة كانت شخصا او اكثر مقابل. أجر\nنقابة اصحاب: العمل الهيئة التي تمثل اصحاب. العمل\n: العامل كل شخص ًذكرا كان أو أنثى يؤدي عملا لقاء أجر ويكون تابعا لصاحب العمل وتحت إمرته ويشمل ذلك الأحداث ومن كان\nقيد التجربة أو. التأهيل\n: العمل كل جهد فكري أو جسماني يبذله العامل لقاء أجر سواء كان بشكل دائم أو عرضي أو مؤقت أو. موسمي\nالعمل: العرضي العمل الذي تستدعيه ضرورات طارئة ولا تزيد مدة انجازه على ثلاثة. اشهر\nالعمل: المؤقت العمل الذي تقتضي طبيعة انجازه مدة. محدودة\nالعمل: الموسمي العمل في مواسم محدودة من كل سنة ولا تزيد مدته على ستة. أشهر\nعقد العمل: الجماعي اتفاق خطي تنظم بمقتضاه شروط العمل بين صاحب العمل أو نقابة أصحاب العمل من جهه ومجموعة عمال\nأو النقابة من جهة. أخرى\nعقد: العمل اتفاق شفهي أوكتابي صريح أو ضمني ",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 958,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2",
+          "identifiers": [
+            "2"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.779743328810493,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.7136217948717948,
+            "steps": [
+              {
+                "edge_id": "fa41b8f8526f2f7fd7605f234aced697da9449af345590fed7383be33f7575d4",
+                "subject": "https://example.org/kg/concept/worker",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "1f99008225653e7b2d8c4f4afe76d40f9eda02409dd0d1dc9c4d083d53f1078e",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "32c4d88654d473742e7c09339d2c492cb8aca8d23631e4f4c74261fcd0d55161",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary",
+              "https://example.org/kg/source/main/article/2"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.043370911017969846,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.779743328810493
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "actor",
+          "definition",
+          "right"
+        ]
+      },
+      {
+        "alias": "E9",
+        "evidence": {
+          "id": "ad42d9548fa99f672465fb8fc91d7e9d44be20bdcd370033bb73d357f18bde0a",
+          "source_uri": "https://example.org/kg/source/main/article/92",
+          "text": "تقدير التعويض\nالمادة (92: )\n-أ يتم تقدير التعويض الواجب دفعه بمقتضى هذا القانون بناء على طلب صاحب العمل او العامل او المستحقين، عنه وفي حالة عدم\nالاتفاق على التعويض يقدره الامين العام باعتباره المفوض بتقدير التعويض، ويكون خصما في الدعاوى المتعلقة، به وللوزير تعيين\nمفوضين آخرين من موظفي الوزارة لممارسة صلاحيات المفوض في اي منطقة في، المملكة ويدفع التعويض دفعة واحدة خلال\nثلاثين يوما من تاريخ تبليغ قرار المفوض بتقديره الى ذوي. العلاقة\n-ب لا يحول دفع التعويض المنصوص عليه في هذا القانون دون حصول العامل او المستحقين عنه على مكافأة نهاية الخدمة اذا\nتوافرت شروط. استحقاقها\n-ج لا تسمع اي دعوى امام اي محكمة تتعلق بالتعويض المنصوص عليه في هذا القانون اذا كان الطلب قد قدم بشأنه إلى المفوض\nوكان لا زال قيد النظر. لديه",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 712,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 92",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 92",
+          "identifiers": [
+            "92"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+            "node_uri": "https://example.org/kg/source/main/article/92",
+            "score": 0.6995634920634919,
+            "steps": [
+              {
+                "edge_id": "a214e3daf687f1b79782eae5d237f6bbbfa124700eddafbb7e08d2fd1d0d836b",
+                "subject": "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/92/paragraph/b",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "3b61fd84e29c17e56c464ca29fe2df67b0b6d10a9102cb02a90819cc3e0c23b7",
+                "subject": "https://example.org/kg/source/main/article/92",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/92/paragraph/b",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+              "https://example.org/kg/source/main/article/92/paragraph/b",
+              "https://example.org/kg/source/main/article/92"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/92",
+            "score": 0.48832064262784225,
+            "steps": [
+              {
+                "edge_id": "ab8295cdafb979a7ac2d2e4780e00871dc370e02744c351565f177d3f7208ffa",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#hasRight",
+                "object": "https://example.org/kg/source/main/article/92/concept/assessment-request",
+                "direction": "forward",
+                "kind": "semantic",
+                "relevance": 0.7367743364424966
+              },
+              {
+                "edge_id": "8934df3c979b66d4095bf683c34ff6bc15cce92f6815f2c981cf18ed51a574f8",
+                "subject": "https://example.org/kg/source/main/article/92/concept/assessment-request",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/92",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/92/concept/assessment-request",
+              "https://example.org/kg/source/main/article/92"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.04298263594038242,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.6995634920634919
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "actor",
+          "right",
+          "rule"
+        ]
+      },
+      {
+        "alias": "E10",
+        "evidence": {
+          "id": "3a8c6530aedcbdf29f1bf74a1add3bc91ca2e0d64a87d27fade74ed8802929b9",
+          "source_uri": "https://example.org/kg/source/main/article/31/paragraph/f",
+          "text": "-و يحق للعامل الذي علق عقد عمله وفقا للفقرة) ( أ من هذه المادة أن يترك العمل دون اشعار مع احتفاظه بحقوقه القانونية عن\nانتهاء. الخدمة",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 132,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 31 > Paragraph / فقرة و",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 31 > Paragraph / فقرة و",
+          "identifiers": [
+            "و"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+            "node_uri": "https://example.org/kg/source/main/article/31/paragraph/f",
+            "score": 0.7516071428571428,
+            "steps": [
+              {
+                "edge_id": "0d081eb99a1c08dd533e8bb488e49a940472c907c3d0bc9380af0f48933fe0cd",
+                "subject": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/31/paragraph/f",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+              "https://example.org/kg/source/main/article/31/paragraph/f"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+            "node_uri": "https://example.org/kg/source/main/article/31/paragraph/f",
+            "score": 0.6388660714285713,
+            "steps": [
+              {
+                "edge_id": "fe28d8ec70db3174b614c417b196f325a78ee771c312382c1adb0a7d1b83699e",
+                "subject": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/31",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "0d907f132cb9c759d9195a068b0713b979edc29c38804764082774cd9fef467b",
+                "subject": "https://example.org/kg/source/main/article/31",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/31/paragraph/f",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+              "https://example.org/kg/source/main/article/31",
+              "https://example.org/kg/source/main/article/31/paragraph/f"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/return-right",
+            "node_uri": "https://example.org/kg/source/main/article/31/paragraph/f",
+            "score": 0.5916038288288289,
+            "steps": [
+              {
+                "edge_id": "65935c5bfd843b30f869b5e131d31f0214543df0bcd83ba898a6aea99982fbe9",
+                "subject": "https://example.org/kg/source/main/article/31/concept/return-right",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/31",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "0d907f132cb9c759d9195a068b0713b979edc29c38804764082774cd9fef467b",
+                "subject": "https://example.org/kg/source/main/article/31",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/31/paragraph/f",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/return-right",
+              "https://example.org/kg/source/main/article/31",
+              "https://example.org/kg/source/main/article/31/paragraph/f"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.04253001986276635,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.7516071428571428
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "right"
+        ]
+      },
+      {
+        "alias": "E11",
+        "evidence": {
+          "id": "085295acf8b7932152f375a4de14e9b4e06010382ad19300327a3794a194b67e",
+          "source_uri": "https://example.org/kg/source/main/article/31",
+          "text": "انهاء عقد عمل غير المحدد المدة - .أ تقليص حجم العمل ب. توصية اللجنة ج. قرار الوزير د. الطعن بقرار الوزير ه حق العمال\nبالعودة للعمل و. ترك العمل دون اشعار مع احتفاظه بحقوقه\nالمادة (31: )\n. أ اذا اقتضت ظروف صاحب العمل الاقتصادية او الفنية تقليص حجم العمل او استبدال نظام انتاج باخر او التوقف نهائيا عن العمل\nمما قد يترتب عليه انهاء عقود عمل غير محدودة المدة او تعليقها كلها او، بعضها فعليه تبليغ الوزير خطيا معززا بالاسباب المبررة\nبذلك قبل اتخاذ أي إجراء بهذا. الخصوص\nب. يشكل الوزير لجنة من اطراف الانتاج الثلاثة للتحقق من سلامة اجراءات صاحب العمل وتقديم توصياتها بشانها الى الوزير\nخلال مدة لا تتجاوز خمسة عشر يوما من تاريخ تقديم. التبليغ\nج. يصدر الوزير قراره بشان، التوصية خلال سبعة ايام من تاريخ رفعها بالموافقة على اجراءات صاحب العمل او اعادة النظر\n. فيها\nد. لاي متضرر من قرار الوزير الذي يصدر بمقتضى الفقرة (ج) من هذه المادة ان يتقدم خلال عشرة ايام من تاريخ تبليغه هذا\nالقرار بالطعن فيه لدى محكمة الاستئناف المختصة التي تنظر في الطعن تدقيقا وتصدر قرارها فيه في مدة اقصاها شهر من تاريخ\nتسجيل الطعن في قلم. ",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 1007,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 31",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 31",
+          "identifiers": [
+            "31"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+            "node_uri": "https://example.org/kg/source/main/article/31",
+            "score": 0.7516071428571428,
+            "steps": [
+              {
+                "edge_id": "fe28d8ec70db3174b614c417b196f325a78ee771c312382c1adb0a7d1b83699e",
+                "subject": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/31",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+              "https://example.org/kg/source/main/article/31"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/return-right",
+            "node_uri": "https://example.org/kg/source/main/article/31",
+            "score": 0.6960045045045046,
+            "steps": [
+              {
+                "edge_id": "65935c5bfd843b30f869b5e131d31f0214543df0bcd83ba898a6aea99982fbe9",
+                "subject": "https://example.org/kg/source/main/article/31/concept/return-right",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/31",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/return-right",
+              "https://example.org/kg/source/main/article/31"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+            "node_uri": "https://example.org/kg/source/main/article/31",
+            "score": 0.6388660714285713,
+            "steps": [
+              {
+                "edge_id": "0d081eb99a1c08dd533e8bb488e49a940472c907c3d0bc9380af0f48933fe0cd",
+                "subject": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/31/paragraph/f",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "0d907f132cb9c759d9195a068b0713b979edc29c38804764082774cd9fef467b",
+                "subject": "https://example.org/kg/source/main/article/31",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/31/paragraph/f",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+              "https://example.org/kg/source/main/article/31/paragraph/f",
+              "https://example.org/kg/source/main/article/31"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.0419047619047619,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.7516071428571428
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "right"
+        ]
+      },
+      {
+        "alias": "E12",
+        "evidence": {
+          "id": "d47f93bf515196899069b6081f11f01988fee6a87ee2d5eec23e0cf537ebc1bc",
+          "source_uri": "https://example.org/kg/source/main/article/31",
+          "text": "ى محكمة الاستئناف المختصة التي تنظر في الطعن تدقيقا وتصدر قرارها فيه في مدة اقصاها شهر من تاريخ\nتسجيل الطعن في قلم. المحكمة\n-ه يتمتع العمال الذين أنهيت خدماتهم وفقا للفقرة، ( أ) ب من هذه المادة بالعودة إلى العمل خلال سنة من تاريخ تركهم العمل إذا\nعاد العمل إلى طبيعته وأمكن استخدامهم لدى صاحب. العمل\n-و يحق للعامل الذي علق عقد عمله وفقا للفقرة) ( أ من هذه المادة أن يترك العمل دون اشعار مع احتفاظه بحقوقه القانونية عن\nانتهاء. الخدمة",
+          "source_text_index": 0,
+          "start": 891,
+          "end": 1322,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 31",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 31",
+          "identifiers": [
+            "31"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+            "node_uri": "https://example.org/kg/source/main/article/31",
+            "score": 0.7516071428571428,
+            "steps": [
+              {
+                "edge_id": "fe28d8ec70db3174b614c417b196f325a78ee771c312382c1adb0a7d1b83699e",
+                "subject": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/31",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+              "https://example.org/kg/source/main/article/31"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/return-right",
+            "node_uri": "https://example.org/kg/source/main/article/31",
+            "score": 0.6960045045045046,
+            "steps": [
+              {
+                "edge_id": "65935c5bfd843b30f869b5e131d31f0214543df0bcd83ba898a6aea99982fbe9",
+                "subject": "https://example.org/kg/source/main/article/31/concept/return-right",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/31",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/return-right",
+              "https://example.org/kg/source/main/article/31"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+            "node_uri": "https://example.org/kg/source/main/article/31",
+            "score": 0.6388660714285713,
+            "steps": [
+              {
+                "edge_id": "0d081eb99a1c08dd533e8bb488e49a940472c907c3d0bc9380af0f48933fe0cd",
+                "subject": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/31/paragraph/f",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "0d907f132cb9c759d9195a068b0713b979edc29c38804764082774cd9fef467b",
+                "subject": "https://example.org/kg/source/main/article/31",
+                "predicate": "http://example.org/jordan-labor-law#hasParagraph",
+                "object": "https://example.org/kg/source/main/article/31/paragraph/f",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+              "https://example.org/kg/source/main/article/31/paragraph/f",
+              "https://example.org/kg/source/main/article/31"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.04189515602559081,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.7516071428571428
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "right"
+        ]
+      },
+      {
+        "alias": "E13",
+        "evidence": {
+          "id": "80f997aea4319c82655f341ae2c2eb9c67b2510eab3cca84c16bff317c2ab319",
+          "source_uri": "https://example.org/kg/source/main/article/91",
+          "text": "حساب التعويض\nالمادة (91: )\nيحسب التعويض المنصوص عليه في هذا القانون على اساس الاجر الاخير الذي يتقاضاه العامل اما اذا كان العامل عاملا بالقطعة\nفيحسب على اساس متوسط الاجر خلال الاشهر الستة الاخيرة من. عمله",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 204,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 91",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 91",
+          "identifiers": [
+            "91"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/91/concept/wage-basis",
+            "node_uri": "https://example.org/kg/source/main/article/91",
+            "score": 0.6918831742665252,
+            "steps": [
+              {
+                "edge_id": "1d97e0799d0b0f54c8e245f2becfd99926e27cdfa2ca182f6b3895439bc47f2d",
+                "subject": "https://example.org/kg/source/main/article/91/concept/wage-basis",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/91",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/91/concept/wage-basis",
+              "https://example.org/kg/source/main/article/91"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.04164982448675673,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.6918831742665252
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "rule"
+        ]
+      },
+      {
+        "alias": "E14",
+        "evidence": {
+          "id": "2dbd01ac30a7c2b47cd290b53a1242dd16c91e826f17b972f32d0ad2d28ea2a4",
+          "source_uri": "https://example.org/kg/source/main/article/86",
+          "text": "تطبيق اصابات العمل\nالمادة (86: )\nتطبق احكام هذا الفصل المتعلقة باصابات العمل وامراض المهنة على العمال الذين لا تسري عليهم احكام قانون الضمان الاجتماعي\nالمعمول. به",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 162,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 86",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 86",
+          "identifiers": [
+            "86"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/source/main/article/86/concept/scope",
+            "node_uri": "https://example.org/kg/source/main/article/86",
+            "score": 0.779743328810493,
+            "steps": [
+              {
+                "edge_id": "04875687137edd80e77e680671a3286393271b7c36a57a5226865b2c38994277",
+                "subject": "https://example.org/kg/source/main/article/86/concept/scope",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/86",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/source/main/article/86/concept/scope",
+              "https://example.org/kg/source/main/article/86"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.040403684797277475,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.779743328810493
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "rule"
+        ]
+      },
+      {
+        "alias": "E15",
+        "evidence": {
+          "id": "c8607453d52e82aa16acea1efbc05647eabf9cd655812b610ed564a52470eeeb",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/wage",
+          "text": ": الأجر كل ما يستحقه العامل لقاء عمله نقدا أو عينا ًمضافا إليه سائر الاستحقاقات الأخرى أيا كان نوعها إذا نص القانون أو عقد\nالعمل أو النظام الداخلي أو استقر التعامل على دفعها باستثناء الأجور المستحقة عن العمل. الاضافي",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 216,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/wage",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/wage",
+          "identifiers": [],
+          "legal_roles": [
+            "definition"
+          ],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/wage",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "f2d8ded940220ab7f5d30b57b3ca4821ca062ebc0762b73f132494a87470cd17",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/wage",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/wage"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/wage",
+            "score": 0.6065785256410255,
+            "steps": [
+              {
+                "edge_id": "fa41b8f8526f2f7fd7605f234aced697da9449af345590fed7383be33f7575d4",
+                "subject": "https://example.org/kg/concept/worker",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "f2d8ded940220ab7f5d30b57b3ca4821ca062ebc0762b73f132494a87470cd17",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/wage",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/wage"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/wage",
+            "score": 0.5633645550655811,
+            "steps": [
+              {
+                "edge_id": "1f99008225653e7b2d8c4f4afe76d40f9eda02409dd0d1dc9c4d083d53f1078e",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "32c4d88654d473742e7c09339d2c492cb8aca8d23631e4f4c74261fcd0d55161",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "f2d8ded940220ab7f5d30b57b3ca4821ca062ebc0762b73f132494a87470cd17",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/wage",
+                "direction": "forward",
+                "kind": "legal_context",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/wage"
+            ],
+            "dependency": true
+          }
+        ],
+        "score": 0.03684677828513445,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.6627818294889191
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "actor",
+          "definition"
+        ]
+      },
+      {
+        "alias": "E16",
+        "evidence": {
+          "id": "bf6aec05da23a334bcede3ca38d0dd26798058b328946413e5beb8e8ac5eeb51",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/employment-contract",
+          "text": "عقد: العمل اتفاق شفهي أوكتابي صريح أو ضمني يتعهد العامل بمقتضاه ان يعمل لدى صاحب العمل وتحت اشرافه أو ادارته\nمقابل. أجر ويكون عقد العمل لمدة محدودة أو غير محدودة أو لعمل معين أو غير. معين",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 187,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/employment-contract",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/employment-contract",
+          "identifiers": [],
+          "legal_roles": [
+            "definition"
+          ],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/employment-contract",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "e9cb8d1366aedc607330c3415aeeb1097716a7b011a0890c40ee9327ec360350",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/employment-contract",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/employment-contract"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/employment-contract",
+            "score": 0.6065785256410255,
+            "steps": [
+              {
+                "edge_id": "fa41b8f8526f2f7fd7605f234aced697da9449af345590fed7383be33f7575d4",
+                "subject": "https://example.org/kg/concept/worker",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "e9cb8d1366aedc607330c3415aeeb1097716a7b011a0890c40ee9327ec360350",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/employment-contract",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/employment-contract"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/employment-contract",
+            "score": 0.5633645550655811,
+            "steps": [
+              {
+                "edge_id": "1f99008225653e7b2d8c4f4afe76d40f9eda02409dd0d1dc9c4d083d53f1078e",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "32c4d88654d473742e7c09339d2c492cb8aca8d23631e4f4c74261fcd0d55161",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "e9cb8d1366aedc607330c3415aeeb1097716a7b011a0890c40ee9327ec360350",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/employment-contract",
+                "direction": "forward",
+                "kind": "legal_context",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/employment-contract"
+            ],
+            "dependency": true
+          }
+        ],
+        "score": 0.03365134994807892,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.6627818294889191
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "actor",
+          "definition"
+        ]
+      },
+      {
+        "alias": "E17",
+        "evidence": {
+          "id": "6123446e4f9c1862b036d6b9473980ae167c16f0292cd8e12dbceb224b551913",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/worker",
+          "text": ": العامل كل شخص ًذكرا كان أو أنثى يؤدي عملا لقاء أجر ويكون تابعا لصاحب العمل وتحت إمرته ويشمل ذلك الأحداث ومن كان\nقيد التجربة أو. التأهيل",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 137,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/worker",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/worker",
+          "identifiers": [],
+          "legal_roles": [
+            "definition"
+          ],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/worker",
+            "score": 0.7136217948717948,
+            "steps": [
+              {
+                "edge_id": "a7edcc86d973f022275b43ffcd18feeb88181896fedc1a9e51b40fb5e301e279",
+                "subject": "https://example.org/kg/concept/worker",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/worker",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2/definition/worker"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/worker",
+            "score": 0.7136217948717948,
+            "steps": [
+              {
+                "edge_id": "b14061ae1a063342ec4281f8ea9b49ff52c47503dbd260787052114726eda58f",
+                "subject": "https://example.org/kg/source/main/article/2/definition/worker",
+                "predicate": "http://example.org/jordan-labor-law#defines",
+                "object": "https://example.org/kg/concept/worker",
+                "direction": "reverse",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2/definition/worker"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/worker",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "79a2c1f65db70d42b8a24dc62b19bccf1952013ad5914a2d011c808a09bea536",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/worker",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/worker"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.03352621634388285,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.7136217948717948
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "actor",
+          "definition",
+          "right"
+        ]
+      },
+      {
+        "alias": "E18",
+        "evidence": {
+          "id": "1c403a0e3c7c014c26029f00ce157bf3b7f9a6646c83f10d41c9fe54ee9a32f0",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/work-injury",
+          "text": "اصابة: العمل اصابة العامل نتيجة حادث أثناء تأدية العمل أو بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل أثناء ذهابه لمباشرة\nعمله أو عودته. منه",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 141,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/work-injury",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/work-injury",
+          "identifiers": [],
+          "legal_roles": [
+            "definition"
+          ],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/work-injury",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "af7d158968e155e1c98af1d1b7a6bd2fde10de4284482ab7e04e82b434330023",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/work-injury",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/work-injury"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/work-injury",
+            "score": 0.6065785256410255,
+            "steps": [
+              {
+                "edge_id": "fa41b8f8526f2f7fd7605f234aced697da9449af345590fed7383be33f7575d4",
+                "subject": "https://example.org/kg/concept/worker",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "af7d158968e155e1c98af1d1b7a6bd2fde10de4284482ab7e04e82b434330023",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/work-injury",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/work-injury"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/work-injury",
+            "score": 0.5633645550655811,
+            "steps": [
+              {
+                "edge_id": "1f99008225653e7b2d8c4f4afe76d40f9eda02409dd0d1dc9c4d083d53f1078e",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "32c4d88654d473742e7c09339d2c492cb8aca8d23631e4f4c74261fcd0d55161",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "af7d158968e155e1c98af1d1b7a6bd2fde10de4284482ab7e04e82b434330023",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/work-injury",
+                "direction": "forward",
+                "kind": "legal_context",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/work-injury"
+            ],
+            "dependency": true
+          }
+        ],
+        "score": 0.033029332344999204,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.6627818294889191
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "actor",
+          "definition"
+        ]
+      },
+      {
+        "alias": "E19",
+        "evidence": {
+          "id": "27f02276a620b6adf93e0a6ca8901e04ffeec078b4fcc1c24683ab6d6be4f363",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/temporary-work",
+          "text": "العمل: المؤقت العمل الذي تقتضي طبيعة انجازه مدة. محدودة",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 55,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/temporary-work",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 2 > Definition / تعريف https://example.org/kg/source/main/article/2/definition/temporary-work",
+          "identifiers": [],
+          "legal_roles": [
+            "definition"
+          ],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/temporary-work",
+            "score": 0.6627818294889191,
+            "steps": [
+              {
+                "edge_id": "b95983d8d96bed1113bc7f45820c4b6c3255619a137b5970caf484ce33098c54",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "51d04cde62a980bb1b1347831aba0125e17e3a992a64aab554c75b2a1917bdba",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/temporary-work",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/temporary-work"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/worker",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/temporary-work",
+            "score": 0.6065785256410255,
+            "steps": [
+              {
+                "edge_id": "fa41b8f8526f2f7fd7605f234aced697da9449af345590fed7383be33f7575d4",
+                "subject": "https://example.org/kg/concept/worker",
+                "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+                "object": "https://example.org/kg/source/main/article/2",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "51d04cde62a980bb1b1347831aba0125e17e3a992a64aab554c75b2a1917bdba",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/temporary-work",
+                "direction": "forward",
+                "kind": "source_child",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/worker",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/temporary-work"
+            ],
+            "dependency": false
+          },
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/2/definition/temporary-work",
+            "score": 0.5633645550655811,
+            "steps": [
+              {
+                "edge_id": "1f99008225653e7b2d8c4f4afe76d40f9eda02409dd0d1dc9c4d083d53f1078e",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "32c4d88654d473742e7c09339d2c492cb8aca8d23631e4f4c74261fcd0d55161",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/beneficiary",
+                "direction": "reverse",
+                "kind": "source_parent",
+                "relevance": 1.0
+              },
+              {
+                "edge_id": "51d04cde62a980bb1b1347831aba0125e17e3a992a64aab554c75b2a1917bdba",
+                "subject": "https://example.org/kg/source/main/article/2",
+                "predicate": "http://example.org/jordan-labor-law#hasDefinition",
+                "object": "https://example.org/kg/source/main/article/2/definition/temporary-work",
+                "direction": "forward",
+                "kind": "legal_context",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/2/definition/beneficiary",
+              "https://example.org/kg/source/main/article/2",
+              "https://example.org/kg/source/main/article/2/definition/temporary-work"
+            ],
+            "dependency": true
+          }
+        ],
+        "score": 0.03265624784612126,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.6627818294889191
+        },
+        "legal_dependency": true,
+        "legal_roles": [
+          "actor",
+          "definition"
+        ]
+      },
+      {
+        "alias": "E20",
+        "evidence": {
+          "id": "fb3f21595fc7871d0e74b1c769f4b0c567a81621e754a31ed3bf4af42e2d11e0",
+          "source_uri": "https://example.org/kg/source/main/article/92/paragraph/a",
+          "text": "-أ يتم تقدير التعويض الواجب دفعه بمقتضى هذا القانون بناء على طلب صاحب العمل او العامل او المستحقين، عنه وفي حالة عدم\nالاتفاق على التعويض يقدره الامين العام باعتباره المفوض بتقدير التعويض، ويكون خصما في الدعاوى المتعلقة، به وللوزير تعيين\nمفوضين آخرين من موظفي الوزارة لممارسة صلاحيات المفوض في اي منطقة في، المملكة ويدفع التعويض دفعة واحدة خلال\nثلاثين يوما من تاريخ تبليغ قرار المفوض بتقديره الى ذوي. العلاقة",
+          "source_text_index": 0,
+          "start": 0,
+          "end": 407,
+          "locator": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 92 > Paragraph / فقرة أ",
+          "context": "Law / قانون قانون العمل لسنة 1996 > Article / مادة 92 > Paragraph / فقرة أ",
+          "identifiers": [
+            "أ"
+          ],
+          "legal_roles": [],
+          "source_metadata": []
+        },
+        "paths": [
+          {
+            "seed_uri": "https://example.org/kg/concept/beneficiary",
+            "node_uri": "https://example.org/kg/source/main/article/92/paragraph/a",
+            "score": 0.48832064262784225,
+            "steps": [
+              {
+                "edge_id": "ab8295cdafb979a7ac2d2e4780e00871dc370e02744c351565f177d3f7208ffa",
+                "subject": "https://example.org/kg/concept/beneficiary",
+                "predicate": "http://example.org/jordan-labor-law#hasRight",
+                "object": "https://example.org/kg/source/main/article/92/concept/assessment-request",
+                "direction": "forward",
+                "kind": "semantic",
+                "relevance": 0.7367743364424966
+              },
+              {
+                "edge_id": "d632538b12ebf619dffcc825c6e833cdf8d79654eabdb86b64f7f9879608b978",
+                "subject": "https://example.org/kg/source/main/article/92/concept/assessment-request",
+                "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+                "object": "https://example.org/kg/source/main/article/92/paragraph/a",
+                "direction": "forward",
+                "kind": "evidence_link",
+                "relevance": 1.0
+              }
+            ],
+            "visited": [
+              "https://example.org/kg/concept/beneficiary",
+              "https://example.org/kg/source/main/article/92/concept/assessment-request",
+              "https://example.org/kg/source/main/article/92/paragraph/a"
+            ],
+            "dependency": false
+          }
+        ],
+        "score": 0.03250579632602105,
+        "issue_ids": [
+          "I1"
+        ],
+        "graph_scores": {
+          "I1": 0.48832064262784225
+        },
+        "legal_dependency": false,
+        "legal_roles": [
+          "actor",
+          "right"
+        ]
+      }
+    ]
+  }
+}

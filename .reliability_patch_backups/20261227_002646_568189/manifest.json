@@ -1,0 +1,92 @@
+[
+  {
+    "name": ".env.example",
+    "before": "65b05829b5f5c865bac2d778b0db21d96865c57ea66b2e16b261abe1ee669fc1",
+    "after": "bd6060721b610e09117461c7d5926c37260c8ddbe44a1ac5803d97d1acf83650"
+  },
+  {
+    "name": "app/config.py",
+    "before": "a42082d72f0d97ddba9c2746d722029edcd63c05264e0d03a4dd7508051910bb",
+    "after": "3f2e35b02971e0a895c4967845010ce2c35f75501e2249b1610e23c82c5c5d57"
+  },
+  {
+    "name": "app/generation/answer_generator.py",
+    "before": "cdcb4d05009b8f3f196ac8d354af82419e6c17e52762f4ec9d8efe20dabf0c01",
+    "after": "3f74b7f2ba266c4c9b8bdce01dffc67b86c46b1cf4a0fd9fcaf45e6731adf0c0"
+  },
+  {
+    "name": "app/generation/answer_repair.py",
+    "before": null,
+    "after": "5f5de837fa9fc0407d41d407f962c4f1fa6d50daf672834fe07c0f771542b2bd"
+  },
+  {
+    "name": "app/generation/citation_verifier.py",
+    "before": "dffb56a6b47298789c1ca2e95b5d0e9bb786cd0ab6070efbce1d047e0ba0b9af",
+    "after": "e9fd8195dd4dbddcad307c04f6554f02ee6c49ab471a33efe64710849050e17c"
+  },
+  {
+    "name": "app/generation/quote_matching.py",
+    "before": null,
+    "after": "6f90072c753364069cb806edd62d2fca1ba1d86ac74108dcaffad479bdb2006e"
+  },
+  {
+    "name": "app/pipeline.py",
+    "before": "ed1f0b417f3b77fd43437c1913afaa5a5bfdfdf516be32bec39b427fa4829dda",
+    "after": "a57df8d2c6fcc11c54a5df2fb5bafdeff47e3aa7a33c78b922f000b1dad4e1e9"
+  },
+  {
+    "name": "app/retrieval/dependency_expansion.py",
+    "before": "fba1a11017fde8160db455020b761b84237c0dd72d4a3e9e2d100121613cc300",
+    "after": "080989a5ea597e1057156baa680aec2f5bd5a0c92db858911d4be8bed3c654f5"
+  },
+  {
+    "name": "app/retrieval/evidence_ranking.py",
+    "before": "843bf817910ae7817695b3cbcf19b27d1b2c9ddfa9afac916433e1c3ead07bff",
+    "after": "fdffe5b133d886af54957af77ddd94ba6cc7d9d5e900f1c5ec11a2a4f8da86f2"
+  },
+  {
+    "name": "app/retrieval/graph_traversal.py",
+    "before": "dc07097ce5c08c4175d655a860f611c17723106e07792eb5b7d892000baefdd1",
+    "after": "af2b2b30a85a2c30c1e4b359b11c5eb08e29c3326403260bc12c1a554b719502"
+  },
+  {
+    "name": "docs/reliability_patch.md",
+    "before": null,
+    "after": "ab7239a0e324d830e3e54df5b65d0c223453f44a3a1f8f09a9594fd9fe6f3640"
+  },
+  {
+    "name": "evaluation/fact_judge.py",
+    "before": null,
+    "after": "61884ba304fba09a74aa9a7776783f3e2904f83ab89b88459ed5abf257f91dac"
+  },
+  {
+    "name": "evaluation/provenance.py",
+    "before": null,
+    "after": "fd53a528506006aa4b9467aa6699e43e27e4a825625d349d0a4f936ac41599f8"
+  },
+  {
+    "name": "evaluation/rejudge.py",
+    "before": null,
+    "after": "1b858a18a1f5c184e5f0cc6a8cf847c53cbae67a3b46b601ab3dda0ec7f20227"
+  },
+  {
+    "name": "evaluation/run.py",
+    "before": "8950e7ae9f7e6271c3b70f65f9932e5e3d0b5b7bdc5635ce879692578cde4f5a",
+    "after": "f43877e3c71efb03b7e6283b27e7c87e6c00478957c50de47d8aa0eabc68e2c5"
+  },
+  {
+    "name": "evaluation/text_baselines.py",
+    "before": "8b40f7480ed82b67953654b35d51e6aa9f49ae2c0d0a3203fa2bd115be7ef7d0",
+    "after": "71f76b2b8b695575b33c3391306ad69e672444a76d97bb390986e81771fb295b"
+  },
+  {
+    "name": "scripts/ask.py",
+    "before": "269aa89ffde1dd78246f720c86dbe9c191fcaaad63079b8ecac628f1a070e38d",
+    "after": "ca6699d2c1fec2f50a07588d6760ba61cf7275e7aa436cecf495e2f3d11092b7"
+  },
+  {
+    "name": "tests/test_reliability_patch.py",
+    "before": null,
+    "after": "9ccec7048d7306b0bbdc367848abcf582313ffb33ebbd6669859119b2f9cd52a"
+  }
+]

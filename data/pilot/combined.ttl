@@ -1,0 +1,4011 @@
+@base <https://example.org/kg/> .
+@prefix : <http://example.org/jordan-labor-law#> .
+@prefix article: <https://example.org/kg/source/main/article/> .
+@prefix concept: <https://example.org/kg/concept/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schedule: <https://example.org/kg/source/main/schedule/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix source: <https://example.org/kg/source/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/jordan-labor-law> a owl:Ontology ;
+    rdfs:label "أنطولوجيا قانون العمل الأردني ذات الطبقتين"@ar,
+        "Jordanian Labor Law Two-Layer Ontology"@en ;
+    rdfs:comment "أنطولوجيا من طبقتين لقانون العمل الأردني: طبقة المصدر القانوني وطبقة المفاهيم القانونية الدلالية التي تشمل مفاهيم مجال العمل والمفاهيم التشريعية، مع علاقات استدلال وربط صريحة بينهما."@ar,
+        "A two-layer ontology for Jordanian labor law: a legal-source layer and a semantic legal-concept layer containing labor-domain and statutory concepts, with explicit evidence bridges between them."@en .
+
+:ArbitraryDismissal a owl:Class ;
+    rdfs:label "فصل تعسفي"@ar,
+        "Arbitrary Dismissal"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:AssignAgreedWork a owl:Class ;
+    rdfs:label "إسناد العمل المتفق عليه"@ar,
+        "Assign Agreed Work"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:AssignmentOfDifferentWork a owl:Class ;
+    rdfs:label "تكليف بعمل مختلف"@ar,
+        "Assignment of Different Work"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:Compensation a owl:Class ;
+    rdfs:label "تعويض"@ar,
+        "Compensation"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:ContractFormation a owl:Class ;
+    rdfs:label "إبرام العقد"@ar,
+        "Contract Formation"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:ContractIsFixedTerm a owl:Class ;
+    rdfs:label "العقد محدد المدة"@ar,
+        "Contract Is Fixed Term"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:ContractIsIndefiniteTerm a owl:Class ;
+    rdfs:label "العقد غير محدد المدة"@ar,
+        "Contract Is Indefinite Term"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:DelayExceedsSevenDays a owl:Class ;
+    rdfs:label "تجاوز التأخير سبعة أيام"@ar,
+        "Delay Exceeds Seven Days"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:DisciplinaryAction a owl:Class ;
+    rdfs:label "إجراء تأديبي"@ar,
+        "Disciplinary Action"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:DisclosureOfEmployerSecrets a owl:Class ;
+    rdfs:label "إفشاء أسرار صاحب العمل"@ar,
+        "Disclosure of Employer Secrets"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:Dismissal a owl:Class ;
+    rdfs:label "فصل"@ar,
+        "Dismissal"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:DismissalWithoutLawfulGround a owl:Class ;
+    rdfs:label "فصل دون سبب مشروع"@ar,
+        "Dismissal Without Lawful Ground"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:EmployerLiability a owl:Class ;
+    rdfs:label "مسؤولية صاحب العمل"@ar,
+        "Employer Liability"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:EndOfServiceBenefit a owl:Class ;
+    rdfs:label "مكافأة نهاية الخدمة"@ar,
+        "End of Service Benefit"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:EndOfServiceBenefitRight a owl:Class ;
+    rdfs:label "حق مكافأة نهاية الخدمة"@ar,
+        "End of Service Benefit Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:Establishment a owl:Class ;
+    rdfs:label "منشأة"@ar,
+        "Establishment"@en ;
+    rdfs:subClassOf :LegalActor .
+
+:FixedTermContract a owl:Class ;
+    rdfs:label "عقد محدد المدة"@ar,
+        "Fixed-Term Contract"@en ;
+    rdfs:subClassOf :EmploymentContract .
+
+:FollowLawfulInstructions a owl:Class ;
+    rdfs:label "اتباع التعليمات المشروعة"@ar,
+        "Follow Lawful Instructions"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:IndefiniteTermContract a owl:Class ;
+    rdfs:label "عقد غير محدد المدة"@ar,
+        "Indefinite-Term Contract"@en ;
+    rdfs:subClassOf :EmploymentContract .
+
+:LeaveRequest a owl:Class ;
+    rdfs:label "طلب إجازة"@ar,
+        "Leave Request"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:LeaveRight a owl:Class ;
+    rdfs:label "حق الإجازة"@ar,
+        "Leave Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:LegalClaim a owl:Class ;
+    rdfs:label "مطالبة قانونية"@ar,
+        "Legal Claim"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:LitigationRight a owl:Class ;
+    rdfs:label "حق التقاضي"@ar,
+        "Litigation Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:MedicalExamination a owl:Class ;
+    rdfs:label "فحص طبي"@ar,
+        "Medical Examination"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:NaturalPerson a owl:Class ;
+    rdfs:label "شخص طبيعي"@ar,
+        "Natural Person"@en ;
+    rdfs:subClassOf :LegalActor .
+
+:NonProvisionOfAgreedWork a owl:Class ;
+    rdfs:label "عدم توفير العمل المتفق عليه"@ar,
+        "Non-Provision of Agreed Work"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:OralContract a owl:Class ;
+    rdfs:label "عقد شفوي"@ar,
+        "Oral Contract"@en ;
+    rdfs:subClassOf :EmploymentContract .
+
+:PayWages a owl:Class ;
+    rdfs:label "دفع الأجور"@ar,
+        "Pay Wages"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:PerformWork a owl:Class ;
+    rdfs:label "أداء العمل"@ar,
+        "Perform Work"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:PreserveConfidentiality a owl:Class ;
+    rdfs:label "حفظ السرية"@ar,
+        "Preserve Confidentiality"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:ProvideSafeWorkEnvironment a owl:Class ;
+    rdfs:label "توفير بيئة عمل آمنة"@ar,
+        "Provide Safe Work Environment"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:SafeWorkEnvironmentRight a owl:Class ;
+    rdfs:label "حق بيئة العمل الآمنة"@ar,
+        "Safe Work Environment Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:SickLeaveRight a owl:Class ;
+    rdfs:label "حق الإجازة المرضية"@ar,
+        "Sick Leave Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:SocialSecurityRelatedRight a owl:Class ;
+    rdfs:label "حق متعلق بالضمان الاجتماعي"@ar,
+        "Social Security Related Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:StatutoryConcept a owl:Class ;
+    rdfs:label "مفهوم تشريعي"@ar,
+        "Statutory Concept"@en ;
+    rdfs:subClassOf :LegalConcept .
+
+:TerminationOfContract a owl:Class ;
+    rdfs:label "إنهاء العقد"@ar,
+        "Termination of Contract"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:WageDelay a owl:Class ;
+    rdfs:label "تأخر دفع الأجور"@ar,
+        "Wage Delay"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:WagePayment a owl:Class ;
+    rdfs:label "دفع الأجر"@ar,
+        "Wage Payment"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:WageRight a owl:Class ;
+    rdfs:label "حق الأجر"@ar,
+        "Wage Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:WeeklyRestRight a owl:Class ;
+    rdfs:label "حق العطلة الأسبوعية"@ar,
+        "Weekly Rest Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:WorkInjury a owl:Class ;
+    rdfs:label "إصابة عمل"@ar,
+        "Work Injury"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:WorkNegligence a owl:Class ;
+    rdfs:label "إهمال في العمل"@ar,
+        "Work Negligence"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:WorkerNotCoveredBySocialSecurity a owl:Class ;
+    rdfs:label "عامل غير مشمول بالضمان الاجتماعي"@ar,
+        "Worker Not Covered by Social Security"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:WrittenContract a owl:Class ;
+    rdfs:label "عقد خطي"@ar,
+        "Written Contract"@en ;
+    rdfs:subClassOf :EmploymentContract .
+
+:amendedBy a owl:ObjectProperty ;
+    rdfs:label "معدل بموجب"@ar,
+        "amended by"@en ;
+    rdfs:domain :Law ;
+    rdfs:range :Amendment .
+
+:basedOnEvent a owl:ObjectProperty ;
+    rdfs:label "مبني على حدث"@ar,
+        "based on event"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalEvent .
+
+:breachesObligation a owl:ObjectProperty ;
+    rdfs:label "يخرق التزامًا"@ar,
+        "breaches obligation"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalObligation .
+
+:committedBy a owl:ObjectProperty ;
+    rdfs:label "مرتكب من قبل"@ar,
+        "committed by"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalActor .
+
+:definedIn a owl:ObjectProperty ;
+    rdfs:label "معرّف في"@ar,
+        "defined in"@en ;
+    rdfs:domain :LaborDomainConcept ;
+    rdfs:range :Definition .
+
+:defines a owl:ObjectProperty ;
+    rdfs:label "يعرّف"@ar,
+        "defines"@en ;
+    rdfs:domain :Definition ;
+    rdfs:range :LaborDomainConcept .
+
+:hasArticle a owl:ObjectProperty ;
+    rdfs:label "له مادة"@ar,
+        "has article"@en ;
+    rdfs:domain :Law ;
+    rdfs:range :Article .
+
+:hasCondition a owl:ObjectProperty ;
+    rdfs:label "له شرط"@ar,
+        "has condition"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalCondition .
+
+:hasDefinition a owl:ObjectProperty ;
+    rdfs:label "له تعريف"@ar,
+        "has definition"@en ;
+    rdfs:domain :Article ;
+    rdfs:range :Definition .
+
+:hasEmployer a owl:ObjectProperty ;
+    rdfs:label "له صاحب عمل"@ar,
+        "has employer"@en ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range :Employer .
+
+:hasObligation a owl:ObjectProperty ;
+    rdfs:label "عليه التزام"@ar,
+        "has obligation"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :LegalObligation .
+
+:hasParagraph a owl:ObjectProperty ;
+    rdfs:label "له فقرة"@ar,
+        "has paragraph"@en ;
+    rdfs:domain :Article ;
+    rdfs:range :Paragraph .
+
+:hasRight a owl:ObjectProperty ;
+    rdfs:label "له حق"@ar,
+        "has right"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :LegalRight .
+
+:hasWorker a owl:ObjectProperty ;
+    rdfs:label "له عامل"@ar,
+        "has worker"@en ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range :Worker .
+
+:isPartyTo a owl:ObjectProperty ;
+    rdfs:label "طرف في"@ar,
+        "is party to"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :EmploymentContract .
+
+:regulatedBy a owl:ObjectProperty ;
+    rdfs:label "منظم بموجب"@ar,
+        "regulated by"@en ;
+    rdfs:domain :LaborDomainConcept ;
+    rdfs:range :Article .
+
+:regulates a owl:ObjectProperty ;
+    rdfs:label "ينظم"@ar,
+        "regulates"@en ;
+    rdfs:domain :Article ;
+    rdfs:range :LaborDomainConcept .
+
+:resultsIn a owl:ObjectProperty ;
+    rdfs:label "يترتب عليه"@ar,
+        "results in"@en ;
+    rdfs:domain :LaborDomainConcept ;
+    rdfs:range :LegalConsequence .
+
+:sufferedBy a owl:ObjectProperty ;
+    rdfs:label "متضرر منه"@ar,
+        "suffered by"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalActor .
+
+:supportedByArticle a owl:ObjectProperty ;
+    rdfs:label "مدعوم بالمادة"@ar,
+        "supported by article"@en ;
+    rdfs:domain :LaborDomainConcept ;
+    rdfs:range :Article .
+
+:violatesRight a owl:ObjectProperty ;
+    rdfs:label "ينتهك حقًا"@ar,
+        "violates right"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalRight .
+
+:Amendment a owl:Class ;
+    rdfs:label "تعديل"@ar,
+        "Amendment"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:Employer a owl:Class ;
+    rdfs:label "صاحب عمل"@ar,
+        "Employer"@en ;
+    rdfs:subClassOf :LegalActor .
+
+:EmploymentRelation a owl:Class ;
+    rdfs:label "علاقة عمل"@ar,
+        "Employment Relation"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:Paragraph a owl:Class ;
+    rdfs:label "فقرة"@ar,
+        "Paragraph"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:Worker a owl:Class ;
+    rdfs:label "عامل"@ar,
+        "Worker"@en ;
+    rdfs:subClassOf :LegalActor .
+
+:Law a owl:Class ;
+    rdfs:label "قانون"@ar,
+        "Law"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:LegalConcept a owl:Class ;
+    rdfs:label "مفهوم قانوني"@ar,
+        "Legal Concept"@en .
+
+:Definition a owl:Class ;
+    rdfs:label "تعريف"@ar,
+        "Definition"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:LegalSource a owl:Class ;
+    rdfs:label "مصدر قانوني"@ar,
+        "Legal Source"@en .
+
+:Article a owl:Class ;
+    rdfs:label "مادة"@ar,
+        "Article"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:LegalCondition a owl:Class ;
+    rdfs:label "شرط قانوني"@ar,
+        "Legal Condition"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:EmploymentContract a owl:Class ;
+    rdfs:label "عقد عمل"@ar,
+        "Employment Contract"@en ;
+    rdfs:subClassOf :EmploymentRelation .
+
+:LegalConsequence a owl:Class ;
+    rdfs:label "أثر قانوني"@ar,
+        "Legal Consequence"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalEvent a owl:Class ;
+    rdfs:label "حدث قانوني"@ar,
+        "Legal Event"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalObligation a owl:Class ;
+    rdfs:label "التزام قانوني"@ar,
+        "Legal Obligation"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalActor a owl:Class ;
+    rdfs:label "فاعل قانوني"@ar,
+        "Legal Actor"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalRight a owl:Class ;
+    rdfs:label "حق قانوني"@ar,
+        "Legal Right"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalViolation a owl:Class ;
+    rdfs:label "مخالفة قانونية"@ar,
+        "Legal Violation"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LaborDomainConcept a owl:Class ;
+    rdfs:label "مفهوم من مجال العمل"@ar,
+        "Labor Domain Concept"@en ;
+    rdfs:subClassOf :LegalConcept .
+
+
+
+# V4.0.0: source-level table extension of V2. Schema only.
+# Original V2 definitions above are preserved without modification.
+
+<http://example.org/jordan-labor-law>
+    owl:versionInfo "4.0.0 - V2 with simple schedule sources" ;
+    rdfs:comment "توسعة V2 لتمثيل الجداول وأقسامها وبنودها وملاحظاتها كمصادر قانونية، مع النص الأصلي والإحالات وربط الأدلة. لا تتضمن بيانات قانونية معبأة أو محرك شروط أو حساب أنصبة."@ar .
+
+:Schedule a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "جدول ملحق"@ar, "Schedule"@en ;
+    rdfs:comment "نوع عام للجدول؛ رقمه وعنوانه ومحتواه بيانات عند بناء الجراف."@ar .
+
+:ScheduleSection a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "قسم جدول"@ar, "Schedule Section"@en ;
+    rdfs:comment "قسم أو عنوان بنيوي داخل جدول، مع إمكان تعشيق الأقسام."@ar .
+
+:ScheduleEntry a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "بند أو حالة في جدول"@ar, "Schedule Entry"@en ;
+    rdfs:comment "بند أو صف أو حالة، وقد يحتوي بنوداً فرعية. يحفظ النص والأرقام مع سياق عناوين الأعمدة، دون إلزام بتفكيكها إلى قياسات أو شروط مستقلة."@ar .
+
+:ScheduleNote a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "ملاحظة جدول"@ar, "Schedule Note"@en ;
+    rdfs:comment "ملاحظة بنصها الكامل؛ لا يشترط تحويل مضمونها إلى قاعدة حسابية. ارتباطها بمصدرها يحدد موضعها البنيوي، وليس بالضرورة كامل نطاق انطباقها القانوني."@ar .
+
+:hasSchedule a owl:ObjectProperty ;
+    rdfs:domain :Law ;
+    rdfs:range :Schedule ;
+    rdfs:label "له جدول ملحق"@ar, "Has Schedule"@en .
+
+:hasScheduleSection a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Schedule :ScheduleSection ) ] ;
+    rdfs:range :ScheduleSection ;
+    rdfs:label "له قسم جدول"@ar, "Has Schedule Section"@en .
+
+:hasScheduleEntry a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Schedule :ScheduleSection ) ] ;
+    rdfs:range :ScheduleEntry ;
+    rdfs:label "له بند جدول"@ar, "Has Schedule Entry"@en .
+
+:hasSubEntry a owl:ObjectProperty ;
+    rdfs:domain :ScheduleEntry ;
+    rdfs:range :ScheduleEntry ;
+    rdfs:label "له بند فرعي"@ar, "Has Subentry"@en .
+
+:hasScheduleNote a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Schedule :ScheduleSection :ScheduleEntry ) ] ;
+    rdfs:range :ScheduleNote ;
+    rdfs:label "له ملاحظة جدول"@ar, "Has Schedule Note"@en .
+
+:referencesSource a owl:ObjectProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range :LegalSource ;
+    rdfs:label "يحيل إلى مصدر قانوني"@ar, "References Source"@en ;
+    rdfs:comment "إحالة صريحة من مصدر إلى آخر: مادة أو فقرة إلى جدول، أو ملاحظة إلى حالة. لا تعني الاحتواء أو انتقال الحكم، وليست علاقة متعدية. إذا تعذر حسم مقصد الإحالة تراجع قبل تأكيد الرابط."@ar .
+
+:supportedBySource a owl:ObjectProperty ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :LegalSource ;
+    rdfs:label "مدعوم بمصدر قانوني"@ar, "Supported By Source"@en ;
+    rdfs:comment "جسر أدلة بسيط من المفهوم القانوني إلى المادة أو الفقرة أو بند الجدول أو الملاحظة. لا يفرض تفكيك كل مصدر إلى مفاهيم."@ar .
+
+# Additive bridge only: original supportedByArticle domain/range remain intact.
+:supportedByArticle rdfs:subPropertyOf :supportedBySource .
+
+:sourceIdentifier a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:string ;
+    rdfs:label "معرف المصدر المحلي"@ar, "Local Source Identifier"@en ;
+    rdfs:comment "رقم أو رمز المصدر داخل مصدره الأب؛ تساوي الأرقام لا يعني تطابق النودات. لا يستخدم كمفتاح عالمي."@ar .
+
+:sourceText a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range rdf:langString ;
+    rdfs:label "النص الأصلي"@ar, "Original Source Text"@en ;
+    rdfs:comment "النص الكامل للوحدة المصدرية باللغة المناسبة، دون إحلال الملخص مكانه. يجب حفظ ارتباط أرقام الجدول بعناوين الأعمدة وعدم إسقاط سياقها أثناء الاستخراج."@ar .
+
+:sourcePage a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "صفحة المصدر في PDF"@ar, "PDF Source Page"@en ;
+    rdfs:comment "ترقيم صفحات PDF ابتداء من 1؛ يمكن تكرار الخاصية للمصدر الممتد على عدة صفحات."@ar .
+
+:sourceOrder a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "الترتيب داخل المصدر الأب"@ar, "Order Within Parent Source"@en .
+
+source:main a :Law ;
+    rdfs:label "قانون العمل لسنة 1996"@ar ;
+    :hasArticle article:1,
+        article:2,
+        article:3,
+        article:31,
+        article:32,
+        article:33,
+        article:4,
+        article:43,
+        article:5,
+        article:56,
+        article:6,
+        article:86,
+        article:87,
+        article:88,
+        article:89,
+        article:90,
+        article:91,
+        article:92,
+        article:93,
+        article:94,
+        article:95,
+        article:96 ;
+    :hasSchedule schedule:1,
+        schedule:2,
+        schedule:3 .
+
+article:1 a :Article ;
+    :sourceIdentifier "1" ;
+    :sourceText """المادة (1: )
+يسمى هذا القانون (قانون العمل لسنة 1996) ويعمل به بعد مرور ستين يوما على تاريخ نشره في الجريدة الرسمية."""@ar .
+
+article:2 a :Article ;
+    :sourceIdentifier "2" ;
+    :sourceText """المادة (2: )
+يكون للكلمات والعبارات التالية حيثما وردت في هذا القانون المعاني المخصصة لها أدناه ما لم تدل القرينة على غير: ذلك
+: الوزارة وزارة. العمل
+: الوزير وزير. العمل
+الأمين: العام الأمين العام. للوزارة
+صاحب: العمل كل شخص طبيعي او معنوي يستخدم بأي صفة كانت شخصا او اكثر مقابل. أجر
+نقابة اصحاب: العمل الهيئة التي تمثل اصحاب. العمل
+: العامل كل شخص ًذكرا كان أو أنثى يؤدي عملا لقاء أجر ويكون تابعا لصاحب العمل وتحت إمرته ويشمل ذلك الأحداث ومن كان
+قيد التجربة أو. التأهيل
+: العمل كل جهد فكري أو جسماني يبذله العامل لقاء أجر سواء كان بشكل دائم أو عرضي أو مؤقت أو. موسمي
+العمل: العرضي العمل الذي تستدعيه ضرورات طارئة ولا تزيد مدة انجازه على ثلاثة. اشهر
+العمل: المؤقت العمل الذي تقتضي طبيعة انجازه مدة. محدودة
+العمل: الموسمي العمل في مواسم محدودة من كل سنة ولا تزيد مدته على ستة. أشهر
+عقد العمل: الجماعي اتفاق خطي تنظم بمقتضاه شروط العمل بين صاحب العمل أو نقابة أصحاب العمل من جهه ومجموعة عمال
+أو النقابة من جهة. أخرى
+عقد: العمل اتفاق شفهي أوكتابي صريح أو ضمني يتعهد العامل بمقتضاه ان يعمل لدى صاحب العمل وتحت اشرافه أو ادارته
+مقابل. أجر ويكون عقد العمل لمدة محدودة أو غير محدودة أو لعمل معين أو غير. معين
+: الأجر كل ما يستحقه العامل لقاء عمله نقدا أو عينا ًمضافا إليه سائر الاستحقاقات الأخرى أيا كان نوعها إذا نص القانون أو عقد
+العمل أو النظام الداخلي أو استقر التعامل على دفعها باستثناء الأجور المستحقة عن العمل. الاضافي
+: الحدث كل شخص ذكرا كان او انثى بلغ السابعة من عمره ولم يتم الثامنة. عشرة
+: المؤسسة الجهة التي تقدم خدمات أو تعمل في انتاج السلع أو. توزيعها
+المرجع: الطبي الطبيب المعتمد أو اللجنة الطبية المعتمدة من. الوزير
+المرض: المهني الاصابة بأحد الأمراض الصناعية المبينة في الجدول رقم (1) أو الاصابة بأي من الاصابات المهنية المبينة في
+الجدول رقم (2) الملحقين بهذا. القانون
+اصابة: العمل اصابة العامل نتيجة حادث أثناء تأدية العمل أو بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل أثناء ذهابه لمباشرة
+عمله أو عودته. منه
+: المستحق المنتفع أو المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول. به
+: النقابة تنظيم مهني عمالي يشكل وفق أحكام هذا. القانون
+الهيئة: الادارية الهيئة الادارية. للنقابة
+النزاع العمالي: الجماعي كل خلاف ينشا بين النقابة من جهة وبين صاحب عمل او نقابة اصحاب العمل من جهة اخرى حول
+تطبيق عقد عمل جماعي او تفسيره او يتعلق بظروف العمل وشروطه.
+اللجنة: الثلاثية اللجنة الثلاثية لشؤون العمل المشكلة بمقتضى احكام المادة (43) من هذا. القانون
+العمل: المرن كل جهد فكري أو جسماني يبذله العامل لقاء أجر ضمن أحد أشكال عقد العمل المرن المحدد وفق نظام يصدر لهذه
+الغاية.
+التمييز في: الأجور عدم المساواة بين العمال في الأجر عن كل عمل ذي قيمة متساوية دون أي تمييز قائم على الجنس.
+العمل: الجزئي العمل الذي تقتضي طبيعة انجازه ساعات عمل لا تصل لعدد ساعات العمل المنصوص عليها في المادة (56) من
+هذا. القانون"""@ar ;
+    :hasDefinition <source/main/article/2/definition/administrative-body>,
+        <source/main/article/2/definition/beneficiary>,
+        <source/main/article/2/definition/casual-work>,
+        <source/main/article/2/definition/collective-agreement>,
+        <source/main/article/2/definition/collective-dispute>,
+        <source/main/article/2/definition/employer>,
+        <source/main/article/2/definition/employers-union>,
+        <source/main/article/2/definition/employment-contract>,
+        <source/main/article/2/definition/establishment>,
+        <source/main/article/2/definition/flexible-work>,
+        <source/main/article/2/definition/juvenile>,
+        <source/main/article/2/definition/medical-authority>,
+        <source/main/article/2/definition/minister>,
+        <source/main/article/2/definition/ministry>,
+        <source/main/article/2/definition/occupational-disease>,
+        <source/main/article/2/definition/part-time-work>,
+        <source/main/article/2/definition/seasonal-work>,
+        <source/main/article/2/definition/secretary-general>,
+        <source/main/article/2/definition/temporary-work>,
+        <source/main/article/2/definition/tripartite-committee>,
+        <source/main/article/2/definition/union>,
+        <source/main/article/2/definition/wage-discrimination>,
+        <source/main/article/2/definition/wage>,
+        <source/main/article/2/definition/work-injury>,
+        <source/main/article/2/definition/work>,
+        <source/main/article/2/definition/worker> ;
+    :referencesSource article:43,
+        article:56,
+        schedule:1,
+        schedule:2,
+        source:social-security-law .
+
+article:3 a :Article ;
+    :sourceIdentifier "3" ;
+    :sourceText """المادة (3: )
+. أ مع مراعاة احكام الفقرة (ب) من هذه المادة ، تطبق احكام هذا القانون على جميع العمال واصحاب العمل باستثناء الموظفين
+العامين وموظفي. البلديات
+ب. تحدد الاحكام التي يخضع اليها عمال الزراعة والعاملون في المنازل وطهاتها وبستانييها ومن في حكمهم بمقتضى نظام يصدر
+لهذه الغاية على ان يتضمن هذا النظام تنظيم عقود عملهم واوقات العمل والراحة والتفتيش واي امور اخرى تتعلق. باستخدامهم"""@ar ;
+    :hasParagraph <source/main/article/3/paragraph/a>,
+        <source/main/article/3/paragraph/b> .
+
+article:4 a :Article ;
+    :sourceIdentifier "4" ;
+    :sourceText """المادة (4: )
+-أ لا تؤثر أحكام هذا القانون على أي حق من الحقوق التي يمنحها للعامل أي قانون آخر أو عقد عمل أو اتفاق أو قرار إذا كان أي
+منها يرتب للعامل حقوقا أفضل من الحقوق المقررة له بموجب أحكام هذا. القانون
+-ب يعتبر باطلا كل شرط في عقد أو اتفاق سواء أبرم قبل هذا القانون أو بعده يتنازل بموجبه أي عامل عن أي حق من الحقوق التي
+يمنحها أياه هذا. القانون"""@ar ;
+    :hasParagraph <source/main/article/4/paragraph/a>,
+        <source/main/article/4/paragraph/b> .
+
+article:5 a :Article ;
+    :sourceIdentifier "5" ;
+    :sourceText """المادة (5: )
+تتولى الوزارة القيام بمهام التفتيش تطبيقا لأحكام هذا. القانون"""@ar .
+
+article:6 a :Article ;
+    :sourceIdentifier "6" ;
+    :sourceText """المادة (6: )
+يترتب على كل من يتولى مهام التفتيش أن يوقع تصريحا مشفوعا بالقسم بأن يؤدي عمله بأمانة واخلاص وأن لا يفشي الأسرار التي
+يطلع عليها بحكم. عمله"""@ar .
+
+article:31 a :Article ;
+    :sourceIdentifier "31" ;
+    :sourceText """انهاء عقد عمل غير المحدد المدة - .أ تقليص حجم العمل ب. توصية اللجنة ج. قرار الوزير د. الطعن بقرار الوزير ه حق العمال
+بالعودة للعمل و. ترك العمل دون اشعار مع احتفاظه بحقوقه
+المادة (31: )
+. أ اذا اقتضت ظروف صاحب العمل الاقتصادية او الفنية تقليص حجم العمل او استبدال نظام انتاج باخر او التوقف نهائيا عن العمل
+مما قد يترتب عليه انهاء عقود عمل غير محدودة المدة او تعليقها كلها او، بعضها فعليه تبليغ الوزير خطيا معززا بالاسباب المبررة
+بذلك قبل اتخاذ أي إجراء بهذا. الخصوص
+ب. يشكل الوزير لجنة من اطراف الانتاج الثلاثة للتحقق من سلامة اجراءات صاحب العمل وتقديم توصياتها بشانها الى الوزير
+خلال مدة لا تتجاوز خمسة عشر يوما من تاريخ تقديم. التبليغ
+ج. يصدر الوزير قراره بشان، التوصية خلال سبعة ايام من تاريخ رفعها بالموافقة على اجراءات صاحب العمل او اعادة النظر
+. فيها
+د. لاي متضرر من قرار الوزير الذي يصدر بمقتضى الفقرة (ج) من هذه المادة ان يتقدم خلال عشرة ايام من تاريخ تبليغه هذا
+القرار بالطعن فيه لدى محكمة الاستئناف المختصة التي تنظر في الطعن تدقيقا وتصدر قرارها فيه في مدة اقصاها شهر من تاريخ
+تسجيل الطعن في قلم. المحكمة
+-ه يتمتع العمال الذين أنهيت خدماتهم وفقا للفقرة، ( أ) ب من هذه المادة بالعودة إلى العمل خلال سنة من تاريخ تركهم العمل إذا
+عاد العمل إلى طبيعته وأمكن استخدامهم لدى صاحب. العمل
+-و يحق للعامل الذي علق عقد عمله وفقا للفقرة) ( أ من هذه المادة أن يترك العمل دون اشعار مع احتفاظه بحقوقه القانونية عن
+انتهاء. الخدمة"""@ar ;
+    :hasParagraph <source/main/article/31/paragraph/a>,
+        <source/main/article/31/paragraph/b>,
+        <source/main/article/31/paragraph/c>,
+        <source/main/article/31/paragraph/d>,
+        <source/main/article/31/paragraph/e>,
+        <source/main/article/31/paragraph/f> .
+
+article:32 a :Article ;
+    :sourceIdentifier "32" ;
+    :sourceText """مكافاة نهاية الخدمة
+المادة (32: )
+يحق للعامل غير الخاضع لأحكام قانون الضمان الاجتماعي وتنتهي خدمته لأي سبب من الأسباب الحصول على مكافأة نهاية الخدمة
+بمعدل أجر شهر عن كل سنة من خدمته الفعلية ويعطى عن كسور السنة مكافأة نسبية وتحتسب المكافأة على أساس آخر أجر تقاضاه
+خلال مدة استخدامه أما إذا كان الأجر كله أو بعضه يحسب على اساس العمولة أو القطعة فيعتمد لحساب المكافأة المتوسط الشهري
+لما تقاضاه العامل ًفعلا خلال الاثني عشر ًشهرا السابقة لانتهاء خدمته وإذا لم تبلغ خدمته هذا الحد فالمتوسط الشهري لمجموع
+خدمته وتعتبر الفواصل التي تقع بين عمل وأخر لا يزيد أي منها على ستين ًيوما كأنها مدة استخدام متصلة عند حساب. المكافأة"""@ar ;
+    :referencesSource source:social-security-law .
+
+article:33 a :Article ;
+    :sourceIdentifier "33" ;
+    :sourceText """انظمة صناديق الادخار او التوفير او التقاعد
+المادة (33: )
+-أ بالاضافة إلى مكافأة نهاية الخدمة يحق للعامل الخاضع لأنظمة خاصة للمؤسسة التي يعمل فيها تتعلق بصناديق الإدخار أو التوفير
+أو التقاعد أو أي صندوق أخر مماثل الحصول على جميع الاستحقاقات الممنوحة له بموجب هذه الأنظمة في حالة انتهاء. الخدمة
+-ب تعتمد الأنظمة الخاصة بالصناديق المنصوص عليها في الفقرة) ( أ من هذه المادة من قبل. الوزير
+ج. يجوز ان ينص نظام اي من الصناديق المنصوص عليها في الفقرة (أ) من هذه المادة على ان يكون استثمار امواله كليا او جزئيا
+في اسهم او حصص الشركة التي اسس فيها ذلك. الصندوق
+د. يكون للصناديق المنصوص عليها في الفقرة (أ) من هذه المادة شخصية اعتبارية مستقلة ويجب ان يتضمن نظام اي منها على
+الامور المتعلقة بادارة الصندوق بما في ذلك ما: يلي
+1. وجود هيئة عامة للصندوق تتالف من جميع العاملين الاعضاء في الصندوق تجتمع مرة واحدة على الاقل سنويا لاقرار حسابات
+الصندوق ومناقشة الامور الادارية والمالية وانتخاب اعضاء في لجنة ادارة الصندوق من بين. اعضائها
+2. ادارة اموال الصندوق واستثماراته من اللجنة المنتخبة المنصوص عليها في البند (1) من هذه. الفقرة"""@ar ;
+    :hasParagraph <source/main/article/33/paragraph/a>,
+        <source/main/article/33/paragraph/b>,
+        <source/main/article/33/paragraph/c>,
+        <source/main/article/33/paragraph/d> .
+
+article:43 a :Article ;
+    :sourceIdentifier "43" .
+
+article:56 a :Article ;
+    :sourceIdentifier "56" .
+
+article:86 a :Article ;
+    :sourceIdentifier "86" ;
+    :sourceText """تطبيق اصابات العمل
+المادة (86: )
+تطبق احكام هذا الفصل المتعلقة باصابات العمل وامراض المهنة على العمال الذين لا تسري عليهم احكام قانون الضمان الاجتماعي
+المعمول. به"""@ar ;
+    :referencesSource source:social-security-law .
+
+article:87 a :Article ;
+    :sourceIdentifier "87" ;
+    :sourceText """تبليغ الاصابات
+المادة (87: )
+-أ اذا اصيب عامل باصابة عمل ادت الى وفاته او الحقت به ضررا جسمانيا حال دون استمراره في العمل فعلى صاحب العمل نقل
+المصاب الى مستشفى او اي مركز طبي وتبليغ الجهات الامنية المختصة بالحادث وان يرسل اشعارا الى الوزارة بذلك خلال مدة لا
+تزيد على (48) ساعة من وقوع.الحادث ويتحمل صاحب العمل نفقات نقل المصاب الى المستشفى أو المركز الطبي. لمعالجته
+-ب يعاقب صاحب العمل او مدير المؤسسة او من يمثلها في حالة مخالفته لاحكام الفقرة) ( أ من هذه المادة بغرامة لاتقل عن مائة
+ولا تزيد على خمسمائة دينار عن كل مخالفة وتضاعف العقوبة في حالة. التكرار"""@ar ;
+    :hasParagraph <source/main/article/87/paragraph/a>,
+        <source/main/article/87/paragraph/b> .
+
+article:88 a :Article ;
+    :sourceIdentifier "88" ;
+    :sourceText """مسؤولية صاحب العمل عن دفع التعويض
+المادة (88: )
+يكون صاحب العمل مسؤولا عن دفع التعويض المنصوص عليه في هذا القانون للعامل الذي يصاب بمرض من امراض المهنة
+ناشيء عن عمله وذلك بالاستناد الى تقرير من المرجع. الطبي"""@ar .
+
+article:89 a :Article ;
+    :sourceIdentifier "89" ;
+    :sourceText """التعويض عن الاصابة الناشئة عن خطا صاحب العمل
+المادة (89: )
+مع مراعاة ما ورد في اي قانون او تشريع آخر لا يحق للمصاب أو للمستحق عنه مطالبة صاحب العمل بأي تعويضات غير واردة
+في هذا القانون وذلك فيما يتعلق باصابات العمل الا اذا كانت الاصابة ناشئة عن خطأ صاحب. العمل"""@ar .
+
+article:90 a :Article ;
+    :sourceIdentifier "90" ;
+    :sourceText """تعويض عن الوفاة والعجز
+المادة (90: )
+-أ اذا نشأ عن اصابة العمل وفاة العامل او عجزه الكلي فيستحق على صاحب العمل تعويض يساوي اجر الف ومئتي يوم عمل على
+ان لا يتجاوز التعويض خمسة الاف دينار ولا يقل عن الفي. دينار
+-ب اذا نشأ عن اصابة العمل عجز مؤقت للعامل فيستحق بدلا يوميا يعادل (75) % من معدل اجره اليومي اعتبارا من اليوم الذي
+وقعت فيه الاصابة وذلك اثناء مدة المعالجة التي تحدد بناء على تقرير من المرجع الطبي اذا كانت معالجته خارج المستشفى
+ويخفض ذلك البدل إلى (65) % من ذلك الاجر اذا كان المصاب يعالج لدى احد مراكز العلاج. المعتمدة
+-ج اذا نتج عن اصابة العمل عجز جزئي دائم بناء على تقرير من المرجع الطبي فيدفع للعامل تعويض على اساس نسبة ذلك العجز
+الى التعويض المقرر للعجز الكلي بموجب الجدول رقم (2) الملحق بهذا. القانون
+-د اذا نتج عن اصابة العمل الواحدة اكثر من ضرر جسماني واحد فيستحق العامل المصاب التعويض عن كل ضرر من هذه
+الاضرار وفقا للأسس المنصوص عليها في هذا القانون على ان لا يتجاوز مجموع المبلغ الواجب دفعه في هذه الحالة مقدار
+التعويض الواجب دفعه في حالة العجز. الكلي"""@ar ;
+    :hasParagraph <source/main/article/90/paragraph/a>,
+        <source/main/article/90/paragraph/b>,
+        <source/main/article/90/paragraph/c>,
+        <source/main/article/90/paragraph/d> .
+
+article:91 a :Article ;
+    :sourceIdentifier "91" ;
+    :sourceText """حساب التعويض
+المادة (91: )
+يحسب التعويض المنصوص عليه في هذا القانون على اساس الاجر الاخير الذي يتقاضاه العامل اما اذا كان العامل عاملا بالقطعة
+فيحسب على اساس متوسط الاجر خلال الاشهر الستة الاخيرة من. عمله"""@ar .
+
+article:92 a :Article ;
+    :sourceIdentifier "92" ;
+    :sourceText """تقدير التعويض
+المادة (92: )
+-أ يتم تقدير التعويض الواجب دفعه بمقتضى هذا القانون بناء على طلب صاحب العمل او العامل او المستحقين، عنه وفي حالة عدم
+الاتفاق على التعويض يقدره الامين العام باعتباره المفوض بتقدير التعويض، ويكون خصما في الدعاوى المتعلقة، به وللوزير تعيين
+مفوضين آخرين من موظفي الوزارة لممارسة صلاحيات المفوض في اي منطقة في، المملكة ويدفع التعويض دفعة واحدة خلال
+ثلاثين يوما من تاريخ تبليغ قرار المفوض بتقديره الى ذوي. العلاقة
+-ب لا يحول دفع التعويض المنصوص عليه في هذا القانون دون حصول العامل او المستحقين عنه على مكافأة نهاية الخدمة اذا
+توافرت شروط. استحقاقها
+-ج لا تسمع اي دعوى امام اي محكمة تتعلق بالتعويض المنصوص عليه في هذا القانون اذا كان الطلب قد قدم بشأنه إلى المفوض
+وكان لا زال قيد النظر. لديه"""@ar ;
+    :hasParagraph <source/main/article/92/paragraph/a>,
+        <source/main/article/92/paragraph/b>,
+        <source/main/article/92/paragraph/c> .
+
+article:93 a :Article ;
+    :sourceIdentifier "93" ;
+    :sourceText """تقادم المطالبة بالتعويض
+المادة (93: )
+لا يقبل الطلب بالتعويض عن اي اصابة عمل مالم يقدم الى المفوض خلال سنتين من تاريخ وقوعها او من تاريخ وفاة العامل
+المصاب على انه يجوز للمفوض قبول الطلب بعد مرور سنتين من تاريخ وقوع الاصابة او الوفاة اذا كان التأخر في تقديمه ناشئا
+عن عذر مشروع بما في ذلك عدم الاستقرار النهائي لنتائج. الاصابة"""@ar .
+
+article:94 a :Article ;
+    :sourceIdentifier "94" ;
+    :sourceText """سقوط الحق بالتعويض
+المادة (94: )
+-أ مع مراعاة ما نص عليه في الفقرة) ( ب من هذه المادة يسقط حق المصاب في البدل اليومي والتعويض النقدي على ان تثبت
+بنتيجة التحقيق الذي تجريه الجهات المختصة بعد سماع اقوال صاحب العمل او من يمثله واقوال المصاب عندما تسمح حالته
+الصحية بذلك في أي من الحالات التالية:
+1 - اذا نشأت الاصابة عن فعل متعمد او عن خطأ او اهمال جسيمين من. المصاب
+2 - اذا كانت الاصابة ناتجة عن تأثير الخمر أو المخدرات أو المؤثرات. العقلية
+3 - اذا خالف المصاب التعليمات المقررة بشأن علاجه من الاصابة أو بشأن الوقاية والامن الصناعي المعلن عنها والواجب اتباعها
+وكان لهذه المخالفة اثر في وقوع. الاصابة
+-ب لا تنطبق احكام الفقرة) ( أ من هذه المادة على اي حالة من حالات الاصابة ومنها الحالات المنصوص عليها في تلك الفقرة اذا
+نشأت عنها وفاة المصاب أو اصيب بعجز دائم بسببها لا تقل نسبته عن (30) % ويصرف للمصاب فيها أو المستحقين عنه البدل
+اليومي أو التعويض النقدي حسب مقتضى. الحال"""@ar ;
+    :hasParagraph <source/main/article/94/paragraph/a>,
+        <source/main/article/94/paragraph/b> .
+
+article:95 a :Article ;
+    :sourceIdentifier "95" ;
+    :sourceText """الحجز على التعويض
+المادة (95: )
+لا يجوز في اي حالة من الحالات رهن التعويض الواجب دفعه بمقتضى احكام هذا القانون او الحجز عليه الا لدين النفقة وفيما لا
+يتجاوز ثلث مبلغ التعويض كما لا يجوز احالته إلى اى شخص آخر غير العامل او المستحقين عنه او الادعاء بتقاص التعويض
+المستحق بعد وفاة. العامل"""@ar .
+
+article:96 a :Article ;
+    :sourceIdentifier "96" ;
+    :sourceText """توزيع التعويض
+المادة (96: )
+مع مراعاة احكام المادة (95) من هذا القانون يوزع التعويض في حالة وفاة العامل على المستحقين عنه ًوفقا للانصبة المعينة في
+الجدول رقم (3) الملحق بهذا. القانون"""@ar ;
+    :referencesSource article:95,
+        schedule:3 .
+
+schedule:1 a :Schedule ;
+    rdfs:label "جدول قائمة الامراض الصناعية التي يترتب عليها تعويض الملحق بقانون العمل رقم 1 لسنة 1996"@ar ;
+    :sourceIdentifier "1" ;
+    :sourceText """جدول قائمة الامراض الصناعية التي يترتب عليها تعويض الملحق بقانون العمل رقم 1 لسنة 1996
+
+المادة 1
+
+المنشور على الصفحة 1220 من عدد الجريدة الرسمية رقم 4113 بتاريخ 16/4/1996
+
+Row:
+Source row identifier: 1.
+وصف العملية: معالجة الصوف او الشعر او الجلود الخام وجميع الاعمال التي تستدعي الاتصال بالحيوانات المصابة بهذا المرض.
+وصف المرض: مرض الجمرة الخبيثة (انثراكس) (Anthrax)
+Unlabeled column 3: 1.
+
+Row:
+Source row identifier: 2.
+وصف العملية: معالجة الزرنيخ او مستحضراته او مركباته.
+وصف المرض: التسمم بالزرنيخ او ملحقاته
+Unlabeled column 3: 2.
+
+Row:
+Source row identifier: 3.
+وصف العملية: معالجة او تصنيع الاسبست او المواد التي تحتوي عليه.
+وصف المرض: التسمم بالاسبست
+Unlabeled column 3: 3.
+
+Row:
+Source row identifier: 4. أ
+وصف العملية: معالجة البنزين او أي من مشتقاته او القيام باية عملية من عمليات صنعها او تنطوي على استعمالها.
+وصف المرض: التسمم بالبنزين ومشتقاته (Benezene)
+Unlabeled column 3: 4. أ
+
+Row:
+Source row identifier: ب
+وصف العملية: ومعالجة النتروبنزين او امينو البنزين او مشتقاتهما او القيام باية عملية من عمليات صنعهما او تنطوي على استعمالهما مع ملحقاتهما.
+وصف المرض: (التسمم بنايترو البنزين او بارا امينيو البنزين او مشتقاتهما. (ترايئترولين - اثلين وغيرها او ملحقاتهما Nitro Benze Para amino
+Unlabeled column 3: ب
+
+Row:
+Source row identifier: 5.
+وصف العملية: اية عملية تنطوي على استعمال كربون البايسلفايد او مستحضراته او مركباته.
+وصف المرض: التسمم بكربون البابسلفايد او ملحقاته
+Unlabeled column 3: 5.
+
+Row:
+Source row identifier: 6.
+وصف العملية: [empty cell]
+وصف المرض: اصابة عيون عمال الزجاج بالماء الازرق
+Unlabeled column 3: 6.
+
+Row:
+Source row identifier: 7.
+وصف العملية: اية عملية تنطوي عادة على التعرض للاشعة المنبعثة من المعدن المصهور او المحمى لدرجة الاحمرار في اثناء صنع الحديد او الفولاذ بما في ذلك اعادة تحمية الحديد او الفولاذ وبرمه
+وصف المرض: اصابة العيون بالماء الازرق نتيجة للتعرض لاشعة المعدن المصهور او المحمى لدرجة الاحمرار.
+Unlabeled column 3: 7.
+
+Row:
+Source row identifier: 8.
+وصف العملية: اية عملية تنطوي على استعمال حامض الكروميك او البايكرمنيت او الامونيوم (النشادر) او البوتاسيوم او الصوديوم او مستحضراتها.
+وصف المرض: التقرح بالكروم او ملحقاته.
+Unlabeled column 3: 8.
+
+Row:
+Source row identifier: 9
+وصف العملية: اية عملية تجري في الهواء المضغوط.
+وصف المرض: مرض الهواء المضغوط (Caisson Disease)
+Unlabeled column 3: 9
+
+Row:
+Source row identifier: 10.
+وصف العملية: اية عملية ينتج عنها غبار او سوائل تسبب التهاب الجلد وتاكرمه.
+وصف المرض: مرض التهاب الجلد الناشئ عن الغبار او السوائل التي تستخدم في الصناعة (Dermalosis).
+Unlabeled column 3: 10.
+
+Row:
+Source row identifier: 11.
+وصف العملية: معالجة او استعمال الزفت او القار او القطران او الحجز او الزيت المعدني او البرافين او أي منتوج مركب من اية مادة من هذه المواد او راسب من رواسبها.
+وصف المرض: أ. السرطان الظهاري او تقرح الجلد عن الزفت او القار او القطران او الحجر او الزيت المعدني او البرافين او أي منتوج مركب من اية مادة من هذه المواد او راسب من رواسبها.
+ب. تقرح قرنية العين الخارجي الناشئ عن الزفت او القار او القطران او الحجر او الزيت المعدني او البرافين او أي منتوج مركب من اية مادة من هذه المواد او رواسبها.
+Unlabeled column 3: 11.
+
+Row:
+Source row identifier: 12.
+وصف العملية: اية عملية تنطوي على استعمال الفلورين او مستحضراته او مركباته.
+وصف المرض: التسمم بالفلورين.
+Unlabeled column 3: 12.
+
+Row:
+Source row identifier: 13.
+وصف العملية: العناية باي حيوان من فصيلة الخيل مصاب بمرض السقاوة ومعالجة جثة ذلك الحيوان.
+وصف المرض: مرض السقاوة (الرعام (Glanders)
+Unlabeled column 3: 13.
+
+Row:
+Source row identifier: 14.
+وصف العملية: معالجة الرصاص او مستحضراته او مركباته.
+وصف المرض: التسمم بالرصاص او ملحقاته.
+Unlabeled column 3: 14.
+
+Row:
+Source row identifier: 15.
+وصف العملية: اية عملية تنطوي على استعمال الزئبق او مستحضراته او
+مركباته.
+وصف المرض: التسمم بالزئبق.
+Unlabeled column 3: 15.
+
+Row:
+Source row identifier: 16.
+وصف العملية: معالجة المنغنيز او المواد التي تحتوي على المنغنيز.
+وصف المرض: التسمم بالمنغنيز
+Unlabeled column 3: 16.
+
+Row:
+Source row identifier: 17.
+وصف العملية: اية عملية تنطوي على استعمال الفسفور او مستحضراته او
+مركباته.
+وصف المرض: التسمم بالفسفور او ملحقاته
+Unlabeled column 3: 17.
+
+Row:
+Source row identifier: 18.
+وصف العملية: اية عملية يستنشق فيها ثاني اكسيد السيليكا.
+وصف المرض: تشرب الرئة (سيليكوسز Silicosis)
+Unlabeled column 3: 18.
+
+Row:
+Source row identifier: 19.
+وصف العملية: استعمال الالات التلغرافية.
+وصف المرض: تشنج عمال التلغراف.
+Unlabeled column 3: 19.
+
+Row:
+Source row identifier: 2.
+وصف العملية: اية عملية تجري في سياق صنع التراكلوريثين او الدايكلورثيلين
+او والدايكلورايد الاثلين وتنطوي على استعمال أي منها.
+وصف المرض: التسمم بترايكلوريثين او دايكلوريثلين او دايكلورايد
+الاثلين او ملحقاتها.
+Trichiorahene Dicgiorde Eihviene
+((Trichorethylend
+Unlabeled column 3: 2.
+
+Row:
+Source row identifier: 21.
+وصف العملية: استعمال او تداول الانتيموان او مركباته.
+وصف المرض: التسمم بالانتيموان ومضاعفاته.
+Unlabeled column 3: 21.
+
+Row:
+Source row identifier: 22.
+وصف العملية: استعمال او تداول الكبريت.
+وصف المرض: التسمم بالكبريت.
+Unlabeled column 3: 22.
+
+Row:
+Source row identifier: 23.
+وصف العملية: تحضير او استعمال او تداول النيكل او مركباته.
+وصف المرض: التاثر بالنيكل او ما ينشا عنه من مضاعفات وقروح.
+Unlabeled column 3: 23.
+
+Row:
+Source row identifier: 24.
+وصف العملية: كل عمل يستدعي التعرض لاول اكسيد الكربون.
+وصف المرض: التسمم باول اكسيد الكربون.
+Unlabeled column 3: 24.
+
+Row:
+Source row identifier: 25.
+وصف العملية: تحضير او استعمال او تداول حامض السيانور او مركباته.
+وصف المرض: التسمم بحامض السيانور.
+Unlabeled column 3: 25.
+
+Row:
+Source row identifier: 26.
+وصف العملية: تحضير او استعمال او تداول الكلور او البروم او مركباتهما.
+وصف المرض: التسمم بالكلوروالبروم او مشتقاتهما.
+Unlabeled column 3: 26.
+
+Row:
+Source row identifier: 27.
+وصف العملية: كل عمل يستدعي التعرض للراديوم واية مادة اخرى ذات نشاط
+اشعاعي او اشعة (X).
+وصف المرض: الامراض والاعراض الناشئة عن الراديوم او المواد ذات
+النشاط الاشعاعي او اشعة (X) اكس.
+Unlabeled column 3: 27.
+
+Row:
+Source row identifier: 28.
+وصف العملية: العمل في المستشفيات المخصصة لعلاج الحميات المعدية
+والامراض الوبائية.
+وصف المرض: امراض الحميات المعدية والوبائية.
+Unlabeled column 3: 28.
+
+Row:
+Source row identifier: 29.
+وصف العملية: كل عمل يستدعي التعرض المفاجئ او العمل تحت ضغط جوي
+مرتفع او التخلخل المفاجئ في الضغط الجوي او العمل تحت
+ضغط جوي منخفض لمدة طويلة.
+وصف المرض: الاعراض والامراض الناتجة عن التعرض لتغيرات
+الضغط الجوي.
+Unlabeled column 3: 29.
+
+Row:
+Source row identifier: 3.
+وصف العملية: كل عمل يستدعي تداول او استعمال البترول او غازاته او
+مشتقاته وكذا أي عمل يستدعي التعرض لتلك المواد صلبة كانت
+او سائلة او غازية.
+وصف المرض: التسمم بالبترول او غاراته او مشتقاته ومضاعفاته.
+Unlabeled column 3: 3.
+
+Full-width context row (not a column value): . امراض تغير الرئة . 31
+
+Row:
+Source row identifier: أ.
+وصف العملية: أي عمل يستدعي التعرض لغبار حيث التولد لمادة السيليكا لمادة
+السيليكا او المواد التي تحتوي على مادة السيليكا بنسبة بنسبة
+تزيد على 5% كالعمل في المناجم او المحاجر او نحت او طحنها
+او في صناعة المسندات الحجرية او تلميع المعادن بالرمل أي
+عمليات اخرى تستدعي نفس التعرض.
+وصف المرض: تغبر الرئة (Pneumoconioses)
+Unlabeled column 3: أ.
+
+Row:
+Source row identifier: .ب
+وصف العملية: أي عمل يستدعي التعرض لغبار الاسبستوس.
+وصف المرض: تغبر الرئة بالاسبستوس (اسبستوسز (Asbestosis)
+Unlabeled column 3: .ب
+
+Row:
+Source row identifier: .ج
+وصف العملية: أي عمل يستدعي التعرض لغبار القطن.
+وصف المرض: تغبر الرئة بغبار القطن . (بسينوسز (Bessinosis)
+Unlabeled column 3: .ج"""@ar ;
+    :hasScheduleSection <source/scope_0001/section/1> .
+
+schedule:2 a :Schedule ;
+    rdfs:label "جدول الاصابات المهنية وتقدير نسب العجز الذي ينشا عنها ملحق بقانون العمل رقم 2 لسنة 1996"@ar ;
+    :sourceIdentifier "2" ;
+    :sourceText """جدول الاصابات المهنية وتقدير نسب العجز الذي ينشا عنها ملحق بقانون العمل رقم 2 لسنة 1996
+
+المادة 1
+
+قائمة بالاصابات المهنية وتقدير نسب العجز الذي ينشا عنها
+
+المنشور على الصفحة 1220 من عدد الجريدة الرسمية رقم 4113 بتاريخ 16/4/1996
+
+Full-width context row (not a column value): ( الاطراف العليا اليد والساعد والعضد)
+
+Row:
+النسبة المئوية / شمال: 8
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد سلامية الابهام
+
+Row:
+النسبة المئوية / شمال: 12
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد سلامية ونصف
+
+Row:
+النسبة المئوية / شمال: 20
+النسبة المئوية / يمين: 25
+الاطراف / عضو او جزء من العضو: فقد جميع السلاميات
+
+Row:
+النسبة المئوية / شمال: 24
+النسبة المئوية / يمين: 30
+الاطراف / عضو او جزء من العضو: فقد جميع سلاميات وعظمة مشط الابهام
+
+Row:
+النسبة المئوية / شمال: 12
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد السبابة
+
+Row:
+النسبة المئوية / شمال: 10
+النسبة المئوية / يمين: 12
+الاطراف / عضو او جزء من العضو: فقد الوسطى
+
+Row:
+النسبة المئوية / شمال: 7
+النسبة المئوية / يمين: 9
+الاطراف / عضو او جزء من العضو: فقد البنصر
+
+Row:
+النسبة المئوية / شمال: 6
+النسبة المئوية / يمين: 8
+الاطراف / عضو او جزء من العضو: فقد الخنصر
+
+Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة
+
+Row:
+النسبة المئوية / شمال: 18
+النسبة المئوية / يمين: 22
+الاطراف / عضو او جزء من العضو: فقد السبابة والوسطى
+
+Row:
+النسبة المئوية / شمال: 15
+النسبة المئوية / يمين: 18
+الاطراف / عضو او جزء من العضو: فقد الوسطى والبنصر
+
+Row:
+النسبة المئوية / شمال: 18
+النسبة المئوية / يمين: 22
+الاطراف / عضو او جزء من العضو: فقد الخنصر والبنصر
+
+Row:
+النسبة المئوية / شمال: 30
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الوسطى والخنصر
+
+Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والبنصر والوسطى
+
+Row:
+النسبة المئوية / شمال: 25
+النسبة المئوية / يمين: 35
+الاطراف / عضو او جزء من العضو: فقد البنصر والوسطى والسبابة
+
+Row:
+النسبة المئوية / شمال: 27
+النسبة المئوية / يمين: 33
+الاطراف / عضو او جزء من العضو: فقد الوسطى والبنصر والخنصر
+
+Row:
+النسبة المئوية / شمال: 36
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد السبابة والخنصر والبنصر
+
+Row:
+النسبة المئوية / شمال: 36
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة والخنصر
+
+Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد السبابة والوسطى والخنصر
+
+Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والبنصر والخنصر
+
+Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة والوسطى والبنصر
+
+Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد جميع الاصابع ما عدا الابهام
+
+Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد جميع الاصابع ما عدا السبابة
+
+Row:
+النسبة المئوية / شمال: 55
+النسبة المئوية / يمين: 60
+الاطراف / عضو او جزء من العضو: فقد اصابع اليد جميعها
+
+Row:
+النسبة المئوية / شمال: 60
+النسبة المئوية / يمين: 65
+الاطراف / عضو او جزء من العضو: فقد اليد جميعها
+
+المادة 14
+
+Full-width context row (not a column value): الاسنان
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): صفره% - 5%
+الاطراف / عضو او جزء من العضو: فقد لغاية ثلاثة اسنان
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 10%
+الاطراف / عضو او جزء من العضو: فقد نصف الاسنان مع امكان تركيب طقم صناعي
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 25%
+الاطراف / عضو او جزء من العضو: فقد نصف الاسنان مع عدم امكان تركيب طقم صناعي
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 15%
+الاطراف / عضو او جزء من العضو: فقد الاسنان جميعها مع امكان تركيب طقم صناعي
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 40% - 50%
+الاطراف / عضو او جزء من العضو: فقط الاسنان جميعها مع عدم امكان تركيب طقم صناعي
+
+المادة 15
+
+Full-width context row (not a column value): الوجه
+
+Full-width context row (not a column value): تشوهات الوجه :
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 80% - 90%
+الاطراف / عضو او جزء من العضو: اصابة الفك العلوي وتشوه الانف ( حسب حالة الانسجة الرخوة )
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 90%
+الاطراف / عضو او جزء من العضو: اصابة الفك العلوي مع تشوه الوجه
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 60% - 80%
+الاطراف / عضو او جزء من العضو: اصابة الفك السفلي باكمله او عندما لا يبقى خلاف الفرع المساعد مع تشوه الوجه
+
+المادة 16
+
+Full-width context row (not a column value): الفك العلوي
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 40% - 50%
+الاطراف / عضو او جزء من العضو: المضغ غير ممكن
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 10% - 20%
+الاطراف / عضو او جزء من العضو: المضغ ممكن ولكنه محدود
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 10% - 30%
+الاطراف / عضو او جزء من العضو: فقد بسقف الحلق
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): صفر - 10%
+الاطراف / عضو او جزء من العضو: فقط بسقف الحلق بتحسن بالعلاج الجراحي
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 30% - 50%
+الاطراف / عضو او جزء من العضو: فقط بسقف الحلق متصل بالحفرة الانفية مع تشوه بالوجه
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 10% - 40%
+الاطراف / عضو او جزء من العضو: فقد بسقف الحلق متصل بالحفرة الانفية بتحسن بالعلاج
+
+Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 30% - 40%
+الاطراف / عضو او جزء من العضو: فقد بسقف الحلق متصل بالحفرة الانفية وجيب الهواء الفكي"""@ar ;
+    :hasScheduleSection <source/scope_0002/section/14>,
+        <source/scope_0002/section/15>,
+        <source/scope_0002/section/16>,
+        <source/scope_0002/section/1> .
+
+schedule:3 a :Schedule ;
+    rdfs:label "جدول الانصبة المستحقة في المعاش الملحق بقانون العمل رقم 3 لسنة 1996"@ar ;
+    :sourceIdentifier "3" ;
+    :sourceText """جدول الانصبة المستحقة في المعاش الملحق بقانون العمل رقم 3 لسنة 1996
+
+المادة 1
+
+المنشور على الصفحة 1239 من عدد الجريدة الرسمية رقم 4113 بتاريخ 16/4/1996
+
+Row:
+Source row identifier: .1
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: [empty cell]
+الانصبة المستحقة في المعاش / الاولاد: 1/2 (نصف)
+الانصبة المستحقة في المعاش / الارامل: 1/2 (نصف)
+الانصبة المستحقة في المعاش / المستحقون: ارملة او ارامل او زوج مستحق واكثر من ولد
+رقم / الحالة: .1
+
+Row:
+Source row identifier: .2
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس للواحد او
+الاثنين
+الانصبة المستحقة في المعاش / الاولاد: 1/3 (ثلث)
+الانصبة المستحقة في المعاش / الارامل: 1/2 (نصف)
+الانصبة المستحقة في المعاش / المستحقون: ارملة او ارامل او زوج مستحق وولد واحد
+ووالدين
+رقم / الحالة: .2
+
+Row:
+Source row identifier: .3
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: [empty cell]
+الانصبة المستحقة في المعاش / الاولاد: 1/3 (ثلث)
+الانصبة المستحقة في المعاش / الارامل: 1/2 (نصف)
+الانصبة المستحقة في المعاش / المستحقون: ارملة او ارمل او زوج مستحق وولد واحد
+رقم / الحالة: .3
+
+Row:
+Source row identifier: .4
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس للواحد
+مستحقين او الاثنين
+الانصبة المستحقة في المعاش / الاولاد: 1/2 (نصف)
+الانصبة المستحقة في المعاش / الارامل: 1/3 (ثلث)
+الانصبة المستحقة في المعاش / المستحقون: ارملة او ارمل او زوج مستحق واكثر من ولد
+ووالدين
+رقم / الحالة: .4
+
+Row:
+Source row identifier: .5
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس لكل منهما
+الانصبة المستحقة في المعاش / الاولاد: [empty cell]
+الانصبة المستحقة في المعاش / الارامل: 1/2 (نصف)
+الانصبة المستحقة في المعاش / المستحقون: ارمل او ارامل او زوج مستحق
+رقم / الحالة: .5
+
+Row:
+Source row identifier: .6
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس للواحد او
+الاثنين
+الانصبة المستحقة في المعاش / الاولاد: 3/4 .ارباغ
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: اكثر من ولد ووالدين مع عدم وجود ارملة او
+زوج مستحق
+رقم / الحالة: .6
+
+Row:
+Source row identifier: .7
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس لكل منهما
+الانصبة المستحقة في المعاش / الاولاد: 1/2 (.نصف)
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: ولد واحد ووالدين مع عدم وجود ارملة او
+زوج مستحق
+رقم / الحالة: .7
+
+Row:
+Source row identifier: .8
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: 1/3 (.ثلث)
+الانصبة المستحقة في المعاش / الاولاد: [empty cell]
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: والدان مع عدم وجود ارملة او زوج مستحق
+رقم / الحالة: .8
+
+Row:
+Source row identifier: .9
+الانصبة المستحقة في المعاش / الاخوة: 1/6 سدس
+الانصبة المستحقة في المعاش / الوالدان: [empty cell]
+الانصبة المستحقة في المعاش / الاولاد: [empty cell]
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: اخ او اخت مع عدم وجود ارملة او زوج
+مستحق ولا اولاد ولا والدين .
+رقم / الحالة: .9
+
+Row:
+Source row identifier: .10
+الانصبة المستحقة في المعاش / الاخوة: 1/3 ثلث
+.بالتساوي
+الانصبة المستحقة في المعاش / الوالدان: [empty cell]
+الانصبة المستحقة في المعاش / الاولاد: [empty cell]
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: اكثر من اخ او اخت مع عدم وجود ارملة او
+زوج مستحق ولا اولاد ولا والدين
+رقم / الحالة: .10
+
+Table notes (outside the grid):
+ملاحظات :
+1. في حالة زواج او وفاة ارملة بعد استحقاقها معاشا يؤول نصيبها الى اولاد صاحب المعاش الذي يقاضون معاشات وقت زواجها او
+وفاتها ويوزع بينهم بالتساوي ويشترط الا يجاوز مجموع المستحق لهم النسب الموضحة بالحالة رقم (6) ويسري هذا الحكم على الزوج
+المستحق في حالة وفاته .
+2. اذا قل ما يمنح للوالدين في حالة رقم (4) عن السدس نتيجة وجود دخل يرد الباقي الى الارملة .
+3. عند وفاة احد الوالدين في الحالة رقم (4) يؤول نصيبه الى الارملة فاذا كانت قد توفيت او تزوجت آل هذا النصيب الى الاولاد على الا
+يجاوز مجموع المستحق لهم النسب الموضحة بالحالة رقم (6)."""@ar ;
+    :hasScheduleNote <source/scope_0003/note/1>,
+        <source/scope_0003/note/2>,
+        <source/scope_0003/note/3> ;
+    :hasScheduleSection <source/scope_0003/section/1> .
+
+concept:beneficiary a :LegalActor ;
+    rdfs:label "المستحق عن العامل"@ar ;
+    :hasRight <source/main/article/92/concept/assessment-request> ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/beneficiary> ;
+    rdfs:comment "المنتفع أو المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول به؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:casual-work a :LaborDomainConcept ;
+    rdfs:label "العمل العرضي"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/casual-work> ;
+    rdfs:comment "عمل تستدعيه ضرورات طارئة ولا تزيد مدة إنجازه على ثلاثة أشهر؛ ما لم تدل القرينة على غير ذلك."@ar ;
+    skos:altLabel "عمل الضرورات الطارئة"@ar .
+
+concept:collective-labor-agreement a :LaborDomainConcept ;
+    rdfs:label "عقد العمل الجماعي"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/collective-agreement> ;
+    rdfs:comment "اتفاق خطي لتنظيم شروط العمل بين صاحب العمل أو نقابة أصحاب العمل من جهة ومجموعة عمال أو النقابة من جهة أخرى؛ الأطراف بدائل لا أطراف فعلية متزامنة، والتعريف ما لم تدل القرينة على غير ذلك."@ar ;
+    skos:altLabel "اتفاق شروط العمل الجماعي"@ar .
+
+concept:collective-labor-dispute a :LaborDomainConcept ;
+    rdfs:label "النزاع العمالي الجماعي"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/collective-dispute> ;
+    rdfs:comment "خلاف بين النقابة وصاحب عمل أو نقابة أصحاب العمل حول تطبيق عقد عمل جماعي أو تفسيره أو ظروف العمل وشروطه؛ ما لم تدل القرينة على غير ذلك."@ar ;
+    skos:altLabel "النزاع حول ظروف العمل وشروطه"@ar,
+        "خلاف تطبيق أو تفسير عقد العمل الجماعي"@ar .
+
+concept:employer a :Employer ;
+    rdfs:label "صاحب العمل"@ar ;
+    :hasObligation <source/main/article/31/concept/prior-notification>,
+        <source/main/article/87/concept/ministry-notification>,
+        <source/main/article/87/concept/security-notification>,
+        <source/main/article/87/concept/transport-cost>,
+        <source/main/article/87/concept/transport>,
+        <source/main/article/88/concept/pay-disease-compensation> ;
+    :hasRight <source/main/article/92/concept/assessment-request> ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/employer> ;
+    rdfs:comment "كل شخص طبيعي أو معنوي يستخدم بأي صفة شخصا أو أكثر مقابل أجر؛ تعريف المادة 2 ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:employers-union a :LegalActor ;
+    rdfs:label "نقابة أصحاب العمل"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/employers-union> ;
+    rdfs:comment "الهيئة التي تمثل أصحاب العمل، ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:employment-contract a :EmploymentContract ;
+    rdfs:label "عقد العمل"@ar ;
+    :hasEmployer concept:employer ;
+    :hasWorker concept:worker ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/employment-contract> ;
+    rdfs:comment "المفهوم التعريفي للعقد، لا عقد فعلي معين: شفهي أو كتابي، صريح أو ضمني، لمدة محدودة أو غير محدودة، أو لعمل معين أو غير معين؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:establishment a :Establishment ;
+    rdfs:label "المؤسسة"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/establishment> ;
+    rdfs:comment "الجهة التي تقدم خدمات أو تعمل في إنتاج السلع أو توزيعها؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:flexible-work a :LaborDomainConcept ;
+    rdfs:label "العمل المرن"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/flexible-work> ;
+    rdfs:comment "جهد فكري أو جسماني لقاء أجر ضمن أحد أشكال عقد العمل المرن المحدد بنظام يصدر لهذه الغاية؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:juvenile a :NaturalPerson ;
+    rdfs:label "الحدث"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/juvenile> ;
+    rdfs:comment "بحسب النص المقدم: كل شخص ذكرا أو أنثى بلغ السابعة ولم يتم الثامنة عشرة؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:labor-inspector a :LegalActor ;
+    rdfs:label "من يتولى مهام التفتيش"@ar ;
+    :hasObligation <source/main/article/6/concept/confidentiality>,
+        <source/main/article/6/concept/honest-performance>,
+        <source/main/article/6/concept/sworn-declaration> ;
+    :supportedByArticle article:6 .
+
+concept:medical-authority a :LegalActor ;
+    rdfs:label "المرجع الطبي"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/medical-authority> ;
+    rdfs:comment "الطبيب المعتمد أو اللجنة الطبية المعتمدة من الوزير؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:minister-of-labor a :LegalActor ;
+    rdfs:label "وزير العمل"@ar ;
+    :hasObligation <source/main/article/31/concept/form-committee>,
+        <source/main/article/31/concept/minister-decision> ;
+    :hasRight <source/main/article/92/concept/appoint-commissioners> ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/minister> .
+
+concept:ministry-of-labor a :LegalActor ;
+    rdfs:label "وزارة العمل"@ar ;
+    :hasObligation <source/main/article/5/concept/inspection> ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/ministry> .
+
+concept:occupational-disease a :LegalEvent ;
+    rdfs:label "المرض المهني"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/occupational-disease> ;
+    rdfs:comment "الإصابة بأحد الأمراض الصناعية في الجدول رقم 1 أو بأي من الإصابات المهنية في الجدول رقم 2 الملحقين بالقانون؛ ما لم تدل القرينة على غير ذلك."@ar ;
+    skos:altLabel "أمراض المهنة"@ar,
+        "الإصابة بمرض صناعي"@ar .
+
+concept:part-time-work a :LaborDomainConcept ;
+    rdfs:label "العمل الجزئي"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/part-time-work> ;
+    rdfs:comment "عمل تقتضي طبيعة إنجازه ساعات لا تصل إلى عدد ساعات العمل المنصوص عليها في المادة 56؛ ما لم تدل القرينة على غير ذلك."@ar ;
+    skos:altLabel "العمل بساعات دون ساعات المادة 56"@ar .
+
+concept:perform-work a :PerformWork ;
+    rdfs:label "تعهد العامل بالعمل لدى صاحب العمل"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/employment-contract> ;
+    rdfs:comment "تعهد بمقتضى عقد العمل بأداء العمل تحت إشراف صاحب العمل أو إدارته مقابل أجر."@ar .
+
+concept:seasonal-work a :LaborDomainConcept ;
+    rdfs:label "العمل الموسمي"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/seasonal-work> ;
+    rdfs:comment "عمل في مواسم محدودة من كل سنة لا تزيد مدته على ستة أشهر؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:secretary-general a :LegalActor ;
+    rdfs:label "الأمين العام لوزارة العمل"@ar ;
+    :hasObligation <source/main/article/92/concept/disputed-assessment> ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/secretary-general> .
+
+concept:temporary-work a :LaborDomainConcept ;
+    rdfs:label "العمل المؤقت"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/temporary-work> ;
+    rdfs:comment "عمل تقتضي طبيعة إنجازه مدة محدودة؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:trade-union a :LegalActor ;
+    rdfs:label "النقابة العمالية"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/union> ;
+    rdfs:comment "تنظيم مهني عمالي يشكل وفق أحكام القانون؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:tripartite-labor-committee a :LegalActor ;
+    rdfs:label "اللجنة الثلاثية لشؤون العمل"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/tripartite-committee> .
+
+concept:union-administrative-body a :LegalActor ;
+    rdfs:label "الهيئة الإدارية للنقابة"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/administrative-body> .
+
+concept:wage a :LaborDomainConcept ;
+    rdfs:label "الأجر"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/wage> ;
+    rdfs:comment "المستحق لقاء العمل نقدا أو عينا مع الاستحقاقات الأخرى إذا نص عليها القانون أو العقد أو النظام الداخلي أو استقر التعامل على دفعها، باستثناء أجور العمل الإضافي؛ ما لم تدل القرينة على غير ذلك."@ar ;
+    skos:altLabel "الأجر النقدي والعيني"@ar,
+        "مكونات الأجر"@ar .
+
+concept:wage-discrimination a :LaborDomainConcept ;
+    rdfs:label "التمييز في الأجور"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/wage-discrimination> ;
+    skos:altLabel "عدم المساواة في أجر العمل ذي القيمة المتساوية"@ar .
+
+concept:work a :LaborDomainConcept ;
+    rdfs:label "العمل"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/work> ;
+    rdfs:comment "جهد فكري أو جسماني يبذله العامل لقاء أجر، دائما أو عرضيا أو مؤقتا أو موسميا؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+concept:work-injury a :WorkInjury ;
+    rdfs:label "إصابة العمل"@ar ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/work-injury> ;
+    rdfs:comment "إصابة العامل نتيجة حادث أثناء تأدية العمل أو بسببه، وفي حكمه الحادث أثناء الذهاب لمباشرة العمل أو العودة منه؛ ما لم تدل القرينة على غير ذلك."@ar ;
+    skos:altLabel "حادث أثناء العمل أو بسببه"@ar,
+        "حادث الذهاب للعمل أو العودة منه"@ar .
+
+concept:worker a :Worker ;
+    rdfs:label "العامل"@ar ;
+    :hasObligation concept:perform-work ;
+    :hasRight <source/main/article/31/concept/leave-suspended-work>,
+        <source/main/article/31/concept/return-right>,
+        <source/main/article/32/concept/conditional-benefit-right>,
+        <source/main/article/33/concept/fund-entitlements>,
+        <source/main/article/4/concept/better-rights>,
+        <source/main/article/92/concept/assessment-request> ;
+    :isPartyTo concept:employment-contract ;
+    :supportedByArticle article:2 ;
+    :supportedBySource <source/main/article/2/definition/worker> ;
+    rdfs:comment "يشمل الذكر والأنثى والأحداث ومن كان قيد التجربة أو التأهيل، مع أداء عمل لقاء أجر والتبعية لصاحب العمل وتحت إمرته؛ ما لم تدل القرينة على غير ذلك."@ar .
+
+<source/main/article/1/concept/commencement> a :StatutoryConcept ;
+    rdfs:label "تسمية القانون وبدء العمل به"@ar ;
+    :supportedBySource article:1 ;
+    rdfs:comment "يسمى قانون العمل لسنة 1996 ويعمل به بعد مرور ستين يوما على تاريخ نشره في الجريدة الرسمية؛ لا يحدد النص تاريخ نشر فعليا."@ar ;
+    skos:altLabel "قانون العمل لسنة 1996"@ar,
+        "نفاذ قانون العمل بعد ستين يوما من نشره"@ar .
+
+<source/main/article/2/definition/administrative-body> a :Definition ;
+    :sourceOrder "21"^^xsd:nonNegativeInteger ;
+    :sourceText "الهيئة: الادارية الهيئة الادارية. للنقابة"@ar ;
+    :defines concept:union-administrative-body .
+
+<source/main/article/2/definition/beneficiary> a :Definition ;
+    :sourceOrder "19"^^xsd:nonNegativeInteger ;
+    :sourceText ": المستحق المنتفع أو المنتفعون من عائلة العامل المنصوص عليهم في قانون الضمان الاجتماعي المعمول. به"@ar ;
+    :defines concept:beneficiary ;
+    :referencesSource source:social-security-law .
+
+<source/main/article/2/definition/casual-work> a :Definition ;
+    :sourceOrder "8"^^xsd:nonNegativeInteger ;
+    :sourceText "العمل: العرضي العمل الذي تستدعيه ضرورات طارئة ولا تزيد مدة انجازه على ثلاثة. اشهر"@ar ;
+    :defines concept:casual-work .
+
+<source/main/article/2/definition/collective-agreement> a :Definition ;
+    :sourceOrder "11"^^xsd:nonNegativeInteger ;
+    :sourceText """عقد العمل: الجماعي اتفاق خطي تنظم بمقتضاه شروط العمل بين صاحب العمل أو نقابة أصحاب العمل من جهه ومجموعة عمال
+أو النقابة من جهة. أخرى"""@ar ;
+    :defines concept:collective-labor-agreement .
+
+<source/main/article/2/definition/collective-dispute> a :Definition ;
+    :sourceOrder "22"^^xsd:nonNegativeInteger ;
+    :sourceText """النزاع العمالي: الجماعي كل خلاف ينشا بين النقابة من جهة وبين صاحب عمل او نقابة اصحاب العمل من جهة اخرى حول
+تطبيق عقد عمل جماعي او تفسيره او يتعلق بظروف العمل وشروطه."""@ar ;
+    :defines concept:collective-labor-dispute .
+
+<source/main/article/2/definition/employer> a :Definition ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText "صاحب: العمل كل شخص طبيعي او معنوي يستخدم بأي صفة كانت شخصا او اكثر مقابل. أجر"@ar ;
+    :defines concept:employer .
+
+<source/main/article/2/definition/employers-union> a :Definition ;
+    :sourceOrder "5"^^xsd:nonNegativeInteger ;
+    :sourceText "نقابة اصحاب: العمل الهيئة التي تمثل اصحاب. العمل"@ar ;
+    :defines concept:employers-union .
+
+<source/main/article/2/definition/employment-contract> a :Definition ;
+    :sourceOrder "12"^^xsd:nonNegativeInteger ;
+    :sourceText """عقد: العمل اتفاق شفهي أوكتابي صريح أو ضمني يتعهد العامل بمقتضاه ان يعمل لدى صاحب العمل وتحت اشرافه أو ادارته
+مقابل. أجر ويكون عقد العمل لمدة محدودة أو غير محدودة أو لعمل معين أو غير. معين"""@ar ;
+    :defines concept:employment-contract .
+
+<source/main/article/2/definition/establishment> a :Definition ;
+    :sourceOrder "15"^^xsd:nonNegativeInteger ;
+    :sourceText ": المؤسسة الجهة التي تقدم خدمات أو تعمل في انتاج السلع أو. توزيعها"@ar ;
+    :defines concept:establishment .
+
+<source/main/article/2/definition/flexible-work> a :Definition ;
+    :sourceOrder "24"^^xsd:nonNegativeInteger ;
+    :sourceText """العمل: المرن كل جهد فكري أو جسماني يبذله العامل لقاء أجر ضمن أحد أشكال عقد العمل المرن المحدد وفق نظام يصدر لهذه
+الغاية."""@ar ;
+    :defines concept:flexible-work .
+
+<source/main/article/2/definition/juvenile> a :Definition ;
+    :sourceOrder "14"^^xsd:nonNegativeInteger ;
+    :sourceText ": الحدث كل شخص ذكرا كان او انثى بلغ السابعة من عمره ولم يتم الثامنة. عشرة"@ar ;
+    :defines concept:juvenile .
+
+<source/main/article/2/definition/medical-authority> a :Definition ;
+    :sourceOrder "16"^^xsd:nonNegativeInteger ;
+    :sourceText "المرجع: الطبي الطبيب المعتمد أو اللجنة الطبية المعتمدة من. الوزير"@ar ;
+    :defines concept:medical-authority .
+
+<source/main/article/2/definition/minister> a :Definition ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText ": الوزير وزير. العمل"@ar ;
+    :defines concept:minister-of-labor .
+
+<source/main/article/2/definition/ministry> a :Definition ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText ": الوزارة وزارة. العمل"@ar ;
+    :defines concept:ministry-of-labor .
+
+<source/main/article/2/definition/occupational-disease> a :Definition ;
+    :sourceOrder "17"^^xsd:nonNegativeInteger ;
+    :sourceText """المرض: المهني الاصابة بأحد الأمراض الصناعية المبينة في الجدول رقم (1) أو الاصابة بأي من الاصابات المهنية المبينة في
+الجدول رقم (2) الملحقين بهذا. القانون"""@ar ;
+    :defines concept:occupational-disease ;
+    :referencesSource schedule:1,
+        schedule:2 .
+
+<source/main/article/2/definition/part-time-work> a :Definition ;
+    :sourceOrder "26"^^xsd:nonNegativeInteger ;
+    :sourceText """العمل: الجزئي العمل الذي تقتضي طبيعة انجازه ساعات عمل لا تصل لعدد ساعات العمل المنصوص عليها في المادة (56) من
+هذا. القانون"""@ar ;
+    :defines concept:part-time-work ;
+    :referencesSource article:56 .
+
+<source/main/article/2/definition/seasonal-work> a :Definition ;
+    :sourceOrder "10"^^xsd:nonNegativeInteger ;
+    :sourceText "العمل: الموسمي العمل في مواسم محدودة من كل سنة ولا تزيد مدته على ستة. أشهر"@ar ;
+    :defines concept:seasonal-work .
+
+<source/main/article/2/definition/secretary-general> a :Definition ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText "الأمين: العام الأمين العام. للوزارة"@ar ;
+    :defines concept:secretary-general .
+
+<source/main/article/2/definition/temporary-work> a :Definition ;
+    :sourceOrder "9"^^xsd:nonNegativeInteger ;
+    :sourceText "العمل: المؤقت العمل الذي تقتضي طبيعة انجازه مدة. محدودة"@ar ;
+    :defines concept:temporary-work .
+
+<source/main/article/2/definition/tripartite-committee> a :Definition ;
+    :sourceOrder "23"^^xsd:nonNegativeInteger ;
+    :sourceText "اللجنة: الثلاثية اللجنة الثلاثية لشؤون العمل المشكلة بمقتضى احكام المادة (43) من هذا. القانون"@ar ;
+    :defines concept:tripartite-labor-committee ;
+    :referencesSource article:43 .
+
+<source/main/article/2/definition/union> a :Definition ;
+    :sourceOrder "20"^^xsd:nonNegativeInteger ;
+    :sourceText ": النقابة تنظيم مهني عمالي يشكل وفق أحكام هذا. القانون"@ar ;
+    :defines concept:trade-union .
+
+<source/main/article/2/definition/wage> a :Definition ;
+    :sourceOrder "13"^^xsd:nonNegativeInteger ;
+    :sourceText """: الأجر كل ما يستحقه العامل لقاء عمله نقدا أو عينا ًمضافا إليه سائر الاستحقاقات الأخرى أيا كان نوعها إذا نص القانون أو عقد
+العمل أو النظام الداخلي أو استقر التعامل على دفعها باستثناء الأجور المستحقة عن العمل. الاضافي"""@ar ;
+    :defines concept:wage .
+
+<source/main/article/2/definition/wage-discrimination> a :Definition ;
+    :sourceOrder "25"^^xsd:nonNegativeInteger ;
+    :sourceText "التمييز في: الأجور عدم المساواة بين العمال في الأجر عن كل عمل ذي قيمة متساوية دون أي تمييز قائم على الجنس."@ar ;
+    :defines concept:wage-discrimination .
+
+<source/main/article/2/definition/work> a :Definition ;
+    :sourceOrder "7"^^xsd:nonNegativeInteger ;
+    :sourceText ": العمل كل جهد فكري أو جسماني يبذله العامل لقاء أجر سواء كان بشكل دائم أو عرضي أو مؤقت أو. موسمي"@ar ;
+    :defines concept:work .
+
+<source/main/article/2/definition/work-injury> a :Definition ;
+    :sourceOrder "18"^^xsd:nonNegativeInteger ;
+    :sourceText """اصابة: العمل اصابة العامل نتيجة حادث أثناء تأدية العمل أو بسببه ويعتبر في حكم ذلك الحادث ما يقع للعامل أثناء ذهابه لمباشرة
+عمله أو عودته. منه"""@ar ;
+    :defines concept:work-injury .
+
+<source/main/article/2/definition/worker> a :Definition ;
+    :sourceOrder "6"^^xsd:nonNegativeInteger ;
+    :sourceText """: العامل كل شخص ًذكرا كان أو أنثى يؤدي عملا لقاء أجر ويكون تابعا لصاحب العمل وتحت إمرته ويشمل ذلك الأحداث ومن كان
+قيد التجربة أو. التأهيل"""@ar ;
+    :defines concept:worker .
+
+<source/main/article/3/concept/scope> a :StatutoryConcept ;
+    rdfs:label "نطاق تطبيق قانون العمل واستثناءاته"@ar ;
+    :supportedBySource <source/main/article/3/paragraph/a> ;
+    rdfs:comment "التطبيق على جميع العمال وأصحاب العمل باستثناء الموظفين العامين وموظفي البلديات، مع مراعاة التنظيم الخاص في الفقرة ب."@ar ;
+    skos:altLabel "استثناء الموظفين العامين وموظفي البلديات"@ar,
+        "شمول العمال وأصحاب العمل بالقانون"@ar .
+
+<source/main/article/3/concept/special-regulation> a :StatutoryConcept ;
+    rdfs:label "التنظيم الخاص لعمال الزراعة والمنازل"@ar ;
+    :supportedBySource <source/main/article/3/paragraph/b> ;
+    rdfs:comment "تحدد أحكام عمال الزراعة والعاملين في المنازل وطهاتها وبستانييها ومن في حكمهم بنظام يشمل عقود العمل وأوقات العمل والراحة والتفتيش وأمور الاستخدام الأخرى."@ar ;
+    skos:altLabel "تنظيم استخدام عمال الزراعة"@ar,
+        "نظام عمال المنازل وطهاتها وبستانييها"@ar .
+
+<source/main/article/3/paragraph/a> a :Paragraph ;
+    :sourceIdentifier "أ" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """. أ مع مراعاة احكام الفقرة (ب) من هذه المادة ، تطبق احكام هذا القانون على جميع العمال واصحاب العمل باستثناء الموظفين
+العامين وموظفي. البلديات"""@ar ;
+    :referencesSource <source/main/article/3/paragraph/b> .
+
+<source/main/article/3/paragraph/b> a :Paragraph ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """ب. تحدد الاحكام التي يخضع اليها عمال الزراعة والعاملون في المنازل وطهاتها وبستانييها ومن في حكمهم بمقتضى نظام يصدر
+لهذه الغاية على ان يتضمن هذا النظام تنظيم عقود عملهم واوقات العمل والراحة والتفتيش واي امور اخرى تتعلق. باستخدامهم"""@ar .
+
+<source/main/article/31/concept/affected-appellant> a :LegalActor ;
+    rdfs:label "المتضرر من قرار الوزير بشأن إجراءات صاحب العمل"@ar ;
+    :hasRight <source/main/article/31/concept/appeal-right> ;
+    :supportedBySource <source/main/article/31/paragraph/d> .
+
+<source/main/article/31/concept/appeal-decision> a :LegalObligation ;
+    rdfs:label "نظر الطعن تدقيقا والفصل فيه خلال شهر"@ar ;
+    :supportedBySource <source/main/article/31/paragraph/d> ;
+    rdfs:comment "تصدر المحكمة قرارها خلال شهر كحد أقصى من تسجيل الطعن في قلمها."@ar .
+
+<source/main/article/31/concept/appeal-right> a :LitigationRight ;
+    rdfs:label "الطعن بقرار الوزير أمام محكمة الاستئناف"@ar ;
+    :supportedByArticle article:31 ;
+    :supportedBySource <source/main/article/31/paragraph/d> ;
+    rdfs:comment "للمتضرر الطعن خلال عشرة أيام من تبليغه قرار الفقرة ج لدى محكمة الاستئناف المختصة."@ar ;
+    skos:altLabel "اعتراض المتضرر على قرار الوزير"@ar,
+        "مهلة عشرة أيام للطعن بقرار التقليص"@ar .
+
+<source/main/article/31/concept/court-of-appeal> a :LegalActor ;
+    rdfs:label "محكمة الاستئناف المختصة بالطعن بقرار الوزير"@ar ;
+    :hasObligation <source/main/article/31/concept/appeal-decision> ;
+    :supportedBySource <source/main/article/31/paragraph/d> .
+
+<source/main/article/31/concept/form-committee> a :LegalObligation ;
+    rdfs:label "تشكيل لجنة التحقق من إجراءات صاحب العمل"@ar ;
+    :supportedByArticle article:31 ;
+    :supportedBySource <source/main/article/31/paragraph/b> ;
+    rdfs:comment "يشكل الوزير لجنة من أطراف الإنتاج الثلاثة للتحقق من سلامة الإجراءات وتقديم توصياتها."@ar .
+
+<source/main/article/31/concept/leave-suspended-work> a :LegalRight ;
+    rdfs:label "ترك العمل المعلق دون إشعار مع حفظ الحقوق"@ar ;
+    :supportedByArticle article:31 ;
+    :supportedBySource <source/main/article/31/paragraph/f> ;
+    rdfs:comment "للعامل الذي علق عقده وفقا للفقرة أ أن يترك العمل دون إشعار مع احتفاظه بحقوقه القانونية عن انتهاء الخدمة."@ar .
+
+<source/main/article/31/concept/minister-decision> a :LegalObligation ;
+    rdfs:label "قرار الوزير بشأن توصية لجنة التقليص"@ar ;
+    :supportedByArticle article:31 ;
+    :supportedBySource <source/main/article/31/paragraph/c> ;
+    rdfs:comment "يصدر خلال سبعة أيام من رفع التوصية، بالموافقة على إجراءات صاحب العمل أو إعادة النظر فيها، وهما بديلان."@ar .
+
+<source/main/article/31/concept/prior-notification> a :LegalObligation ;
+    rdfs:label "التبليغ المسبق عن التقليص الاقتصادي أو الفني"@ar ;
+    :supportedByArticle article:31 ;
+    :supportedBySource <source/main/article/31/paragraph/a> ;
+    rdfs:comment "إذا اقتضت الظروف الاقتصادية أو الفنية تقليص العمل أو استبدال نظام الإنتاج أو التوقف النهائي، بما قد يترتب عليه إنهاء العقود غير المحدودة أو تعليقها كلها أو بعضها، يجب على صاحب العمل تبليغ الوزير خطيا بالأسباب المبررة قبل أي إجراء؛ لا تفترض القاعدة حصول الإنهاء أو التعليق فعلا."@ar ;
+    skos:altLabel "إخطار الوزير قبل إنهاء العقود غير المحدودة أو تعليقها"@ar,
+        "تبليغ أسباب تقليص العمل خطيا"@ar .
+
+<source/main/article/31/concept/recommendation> a :LegalObligation ;
+    rdfs:label "التحقق وتقديم التوصيات خلال خمسة عشر يوما"@ar ;
+    :supportedByArticle article:31 ;
+    :supportedBySource <source/main/article/31/paragraph/b> ;
+    rdfs:comment "تتحقق اللجنة من سلامة إجراءات صاحب العمل وتقدم توصياتها إلى الوزير خلال مدة لا تتجاوز خمسة عشر يوما من تقديم التبليغ."@ar .
+
+<source/main/article/31/concept/return-right> a :LegalRight ;
+    rdfs:label "حق العودة المشروط بعد إنهاء الخدمة"@ar ;
+    :supportedByArticle article:31 ;
+    :supportedBySource <source/main/article/31/paragraph/e> ;
+    rdfs:comment "للعمال الذين أنهيت خدماتهم وفق الإحالة الواردة في الفقرة ه العودة خلال سنة من ترك العمل إذا عاد العمل إلى طبيعته وأمكن استخدامهم لدى صاحب العمل؛ الإحالة النصية «للفقرة، ( أ) ب» محفوظة دون حسم مقصدها."@ar ;
+    skos:altLabel "إعادة استخدام العمال المنتهية خدماتهم"@ar,
+        "العودة للعمل خلال سنة إذا عاد لطبيعته"@ar .
+
+<source/main/article/31/concept/review-committee> a :LegalActor ;
+    rdfs:label "لجنة أطراف الإنتاج الثلاثة لمراجعة إجراءات التقليص"@ar ;
+    :hasObligation <source/main/article/31/concept/recommendation> ;
+    :supportedBySource <source/main/article/31/paragraph/b> .
+
+<source/main/article/31/paragraph/a> a :Paragraph ;
+    :sourceIdentifier "أ" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """. أ اذا اقتضت ظروف صاحب العمل الاقتصادية او الفنية تقليص حجم العمل او استبدال نظام انتاج باخر او التوقف نهائيا عن العمل
+مما قد يترتب عليه انهاء عقود عمل غير محدودة المدة او تعليقها كلها او، بعضها فعليه تبليغ الوزير خطيا معززا بالاسباب المبررة
+بذلك قبل اتخاذ أي إجراء بهذا. الخصوص"""@ar .
+
+<source/main/article/31/paragraph/b> a :Paragraph ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """ب. يشكل الوزير لجنة من اطراف الانتاج الثلاثة للتحقق من سلامة اجراءات صاحب العمل وتقديم توصياتها بشانها الى الوزير
+خلال مدة لا تتجاوز خمسة عشر يوما من تاريخ تقديم. التبليغ"""@ar .
+
+<source/main/article/31/paragraph/c> a :Paragraph ;
+    :sourceIdentifier "ج" ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """ج. يصدر الوزير قراره بشان، التوصية خلال سبعة ايام من تاريخ رفعها بالموافقة على اجراءات صاحب العمل او اعادة النظر
+. فيها"""@ar .
+
+<source/main/article/31/paragraph/d> a :Paragraph ;
+    :sourceIdentifier "د" ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText """د. لاي متضرر من قرار الوزير الذي يصدر بمقتضى الفقرة (ج) من هذه المادة ان يتقدم خلال عشرة ايام من تاريخ تبليغه هذا
+القرار بالطعن فيه لدى محكمة الاستئناف المختصة التي تنظر في الطعن تدقيقا وتصدر قرارها فيه في مدة اقصاها شهر من تاريخ
+تسجيل الطعن في قلم. المحكمة"""@ar ;
+    :referencesSource <source/main/article/31/paragraph/c> .
+
+<source/main/article/31/paragraph/e> a :Paragraph ;
+    :sourceIdentifier "ه" ;
+    :sourceOrder "5"^^xsd:nonNegativeInteger ;
+    :sourceText """-ه يتمتع العمال الذين أنهيت خدماتهم وفقا للفقرة، ( أ) ب من هذه المادة بالعودة إلى العمل خلال سنة من تاريخ تركهم العمل إذا
+عاد العمل إلى طبيعته وأمكن استخدامهم لدى صاحب. العمل"""@ar .
+
+<source/main/article/31/paragraph/f> a :Paragraph ;
+    :sourceIdentifier "و" ;
+    :sourceOrder "6"^^xsd:nonNegativeInteger ;
+    :sourceText """-و يحق للعامل الذي علق عقد عمله وفقا للفقرة) ( أ من هذه المادة أن يترك العمل دون اشعار مع احتفاظه بحقوقه القانونية عن
+انتهاء. الخدمة"""@ar ;
+    :referencesSource <source/main/article/31/paragraph/a> .
+
+<source/main/article/32/concept/benefit> a :EndOfServiceBenefit ;
+    rdfs:label "حساب مكافأة نهاية الخدمة"@ar ;
+    :supportedByArticle article:32 ;
+    rdfs:comment "أجر شهر عن كل سنة فعلية ونسبي عن كسور السنة، على أساس آخر أجر؛ وإذا كان الأجر كله أو بعضه بالعمولة أو القطعة فالمتوسط الشهري للمقبوض فعلا في الاثني عشر شهرا السابقة، أو مجموع الخدمة إذا كانت أقل؛ والفواصل التي لا يزيد أي منها على ستين يوما تعد استخداما متصلا عند الحساب."@ar ;
+    skos:altLabel "أساس الأجر لحساب مكافأة الخدمة"@ar,
+        "المكافأة النسبية لكسور السنة"@ar .
+
+<source/main/article/32/concept/conditional-benefit-right> a :EndOfServiceBenefitRight ;
+    rdfs:label "مكافأة نهاية الخدمة للعامل غير الخاضع للضمان"@ar ;
+    :supportedByArticle article:32 ;
+    rdfs:comment "حق مشروط بعدم الخضوع لأحكام قانون الضمان الاجتماعي وانتهاء الخدمة لأي سبب."@ar ;
+    skos:altLabel "استحقاق أجر شهر عن كل سنة خدمة فعلية"@ar,
+        "مكافأة انتهاء الخدمة لأي سبب لغير الخاضع للضمان"@ar .
+
+<source/main/article/32/concept/eligibility> a :WorkerNotCoveredBySocialSecurity ;
+    rdfs:label "عدم الخضوع للضمان مع انتهاء الخدمة لأي سبب"@ar ;
+    :resultsIn <source/main/article/32/concept/benefit> ;
+    :supportedByArticle article:32 .
+
+<source/main/article/33/concept/annual-assembly> a :LegalObligation ;
+    rdfs:label "اجتماع الهيئة العامة للصندوق مرة سنويا على الأقل"@ar ;
+    :supportedBySource <source/main/article/33/paragraph/d> ;
+    rdfs:comment "لإقرار الحسابات ومناقشة الأمور الإدارية والمالية وانتخاب أعضاء لجنة الإدارة من بين أعضائها."@ar .
+
+<source/main/article/33/concept/approval> a :StatutoryConcept ;
+    rdfs:label "اعتماد الوزير أنظمة صناديق المؤسسة"@ar ;
+    :supportedBySource <source/main/article/33/paragraph/b> .
+
+<source/main/article/33/concept/elected-committee> a :LegalActor ;
+    rdfs:label "لجنة إدارة الصندوق المنتخبة"@ar ;
+    :hasObligation <source/main/article/33/concept/manage-assets> ;
+    :supportedBySource <source/main/article/33/paragraph/d> .
+
+<source/main/article/33/concept/fund> a :LegalActor ;
+    rdfs:label "صندوق المؤسسة ذو الشخصية الاعتبارية المستقلة"@ar ;
+    :hasObligation <source/main/article/33/concept/governance-rules> ;
+    :supportedBySource <source/main/article/33/paragraph/d> .
+
+<source/main/article/33/concept/fund-entitlements> a :LegalRight ;
+    rdfs:label "استحقاقات صناديق المؤسسة عند انتهاء الخدمة"@ar ;
+    :supportedByArticle article:33 ;
+    :supportedBySource <source/main/article/33/paragraph/a> ;
+    rdfs:comment "للعامل الخاضع للأنظمة الخاصة بالصناديق، عند انتهاء الخدمة، جميع استحقاقاته بموجبها إضافة إلى مكافأة نهاية الخدمة."@ar ;
+    skos:altLabel "الجمع بين مكافأة نهاية الخدمة واستحقاقات الصندوق"@ar,
+        "حقوق صناديق الادخار والتوفير والتقاعد"@ar .
+
+<source/main/article/33/concept/general-assembly> a :LegalActor ;
+    rdfs:label "الهيئة العامة لصندوق المؤسسة"@ar ;
+    :hasObligation <source/main/article/33/concept/annual-assembly> ;
+    :supportedBySource <source/main/article/33/paragraph/d> ;
+    rdfs:comment "تتألف من جميع العاملين الأعضاء في الصندوق."@ar .
+
+<source/main/article/33/concept/governance-rules> a :LegalObligation ;
+    rdfs:label "تضمين نظام الصندوق قواعد إدارته"@ar ;
+    :supportedByArticle article:33 ;
+    :supportedBySource <source/main/article/33/paragraph/d> ;
+    rdfs:comment "يتضمن النظام هيئة عامة من جميع العاملين الأعضاء تجتمع مرة سنويا على الأقل لإقرار الحسابات ومناقشة الأمور الإدارية والمالية وانتخاب لجنة من أعضائها، وتدير اللجنة المنتخبة الأموال والاستثمارات."@ar .
+
+<source/main/article/33/concept/investment-permission> a :StatutoryConcept ;
+    rdfs:label "جواز استثمار الصندوق في الشركة المؤسسة له"@ar ;
+    :supportedBySource <source/main/article/33/paragraph/c> ;
+    rdfs:comment "يجوز أن ينص النظام على استثمار الأموال كليا أو جزئيا في أسهم أو حصص الشركة التي أسس فيها الصندوق؛ ليس إلزاما بالاستثمار."@ar .
+
+<source/main/article/33/concept/manage-assets> a :LegalObligation ;
+    rdfs:label "إدارة أموال الصندوق واستثماراته بواسطة اللجنة المنتخبة"@ar ;
+    :supportedBySource <source/main/article/33/paragraph/d> .
+
+<source/main/article/33/paragraph/a> a :Paragraph ;
+    :sourceIdentifier "أ" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """-أ بالاضافة إلى مكافأة نهاية الخدمة يحق للعامل الخاضع لأنظمة خاصة للمؤسسة التي يعمل فيها تتعلق بصناديق الإدخار أو التوفير
+أو التقاعد أو أي صندوق أخر مماثل الحصول على جميع الاستحقاقات الممنوحة له بموجب هذه الأنظمة في حالة انتهاء. الخدمة"""@ar .
+
+<source/main/article/33/paragraph/b> a :Paragraph ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText "-ب تعتمد الأنظمة الخاصة بالصناديق المنصوص عليها في الفقرة) ( أ من هذه المادة من قبل. الوزير"@ar ;
+    :referencesSource <source/main/article/33/paragraph/a> .
+
+<source/main/article/33/paragraph/c> a :Paragraph ;
+    :sourceIdentifier "ج" ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """ج. يجوز ان ينص نظام اي من الصناديق المنصوص عليها في الفقرة (أ) من هذه المادة على ان يكون استثمار امواله كليا او جزئيا
+في اسهم او حصص الشركة التي اسس فيها ذلك. الصندوق"""@ar ;
+    :referencesSource <source/main/article/33/paragraph/a> .
+
+<source/main/article/33/paragraph/d> a :Paragraph ;
+    :sourceIdentifier "د" ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText """د. يكون للصناديق المنصوص عليها في الفقرة (أ) من هذه المادة شخصية اعتبارية مستقلة ويجب ان يتضمن نظام اي منها على
+الامور المتعلقة بادارة الصندوق بما في ذلك ما: يلي
+1. وجود هيئة عامة للصندوق تتالف من جميع العاملين الاعضاء في الصندوق تجتمع مرة واحدة على الاقل سنويا لاقرار حسابات
+الصندوق ومناقشة الامور الادارية والمالية وانتخاب اعضاء في لجنة ادارة الصندوق من بين. اعضائها
+2. ادارة اموال الصندوق واستثماراته من اللجنة المنتخبة المنصوص عليها في البند (1) من هذه. الفقرة"""@ar ;
+    :referencesSource <source/main/article/33/paragraph/a> .
+
+<source/main/article/4/concept/better-rights> a :LegalRight ;
+    rdfs:label "حماية حقوق العامل الأفضل"@ar ;
+    :supportedByArticle article:4 ;
+    :supportedBySource <source/main/article/4/paragraph/a> ;
+    rdfs:comment "لا تؤثر أحكام القانون على الحقوق الممنوحة بقانون آخر أو عقد عمل أو اتفاق أو قرار إذا رتبت حقوقا أفضل."@ar ;
+    skos:altLabel "الحقوق الأكثر فائدة للعامل"@ar,
+        "عدم المساس بالمزايا الأفضل"@ar .
+
+<source/main/article/4/concept/nullity> a :LegalConsequence ;
+    rdfs:label "بطلان شرط التنازل عن حقوق العامل القانونية"@ar ;
+    :supportedByArticle article:4 ;
+    :supportedBySource <source/main/article/4/paragraph/b> ;
+    skos:altLabel "بطلان إسقاط الحقوق العمالية"@ar,
+        "عدم صحة شرط التنازل عن الحق القانوني"@ar .
+
+<source/main/article/4/concept/waiver-condition> a :LegalCondition ;
+    rdfs:label "شرط تنازل العامل عن حق يمنحه القانون"@ar ;
+    :resultsIn <source/main/article/4/concept/nullity> ;
+    :supportedBySource <source/main/article/4/paragraph/b> ;
+    rdfs:comment "شرط في عقد أو اتفاق، أبرم قبل القانون أو بعده، يتنازل بموجبه العامل عن حق يمنحه القانون."@ar .
+
+<source/main/article/4/paragraph/a> a :Paragraph ;
+    :sourceIdentifier "أ" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """-أ لا تؤثر أحكام هذا القانون على أي حق من الحقوق التي يمنحها للعامل أي قانون آخر أو عقد عمل أو اتفاق أو قرار إذا كان أي
+منها يرتب للعامل حقوقا أفضل من الحقوق المقررة له بموجب أحكام هذا. القانون"""@ar .
+
+<source/main/article/4/paragraph/b> a :Paragraph ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """-ب يعتبر باطلا كل شرط في عقد أو اتفاق سواء أبرم قبل هذا القانون أو بعده يتنازل بموجبه أي عامل عن أي حق من الحقوق التي
+يمنحها أياه هذا. القانون"""@ar .
+
+<source/main/article/5/concept/inspection> a :LegalObligation ;
+    rdfs:label "قيام وزارة العمل بمهام التفتيش"@ar ;
+    :supportedByArticle article:5 ;
+    skos:altLabel "اختصاص الوزارة بالتفتيش العمالي"@ar,
+        "التفتيش لتطبيق قانون العمل"@ar .
+
+<source/main/article/6/concept/confidentiality> a :PreserveConfidentiality ;
+    rdfs:label "عدم إفشاء أسرار التفتيش"@ar ;
+    :supportedByArticle article:6 ;
+    skos:altLabel "سرية المعلومات التي يطلع عليها المفتش"@ar .
+
+<source/main/article/6/concept/honest-performance> a :LegalObligation ;
+    rdfs:label "أداء التفتيش بأمانة وإخلاص"@ar ;
+    :supportedByArticle article:6 .
+
+<source/main/article/6/concept/sworn-declaration> a :LegalObligation ;
+    rdfs:label "توقيع المفتش تصريحا مشفوعا بالقسم"@ar ;
+    :supportedByArticle article:6 ;
+    rdfs:comment "يتضمن التصريح أداء العمل بأمانة وإخلاص وعدم إفشاء الأسرار التي يطلع عليها بحكم العمل."@ar ;
+    skos:altLabel "التصريح بالأمانة وعدم إفشاء الأسرار"@ar,
+        "قسم القائم بالتفتيش"@ar .
+
+<source/main/article/86/concept/scope> a :StatutoryConcept ;
+    rdfs:label "نطاق فصل إصابات العمل وأمراض المهنة"@ar ;
+    :supportedBySource article:86 ;
+    rdfs:comment "تطبق أحكام الفصل على العمال الذين لا تسري عليهم أحكام قانون الضمان الاجتماعي المعمول به."@ar ;
+    skos:altLabel "إصابات العمال غير الخاضعين للضمان"@ar,
+        "تطبيق أحكام إصابات العمل لغير المشمولين بالضمان"@ar .
+
+<source/main/article/87/concept/fine> a :LegalConsequence ;
+    rdfs:label "غرامة مخالفة واجبات إصابة العمل"@ar ;
+    :supportedByArticle article:87 ;
+    :supportedBySource <source/main/article/87/paragraph/b> ;
+    rdfs:comment "غرامة لا تقل عن مائة ولا تزيد على خمسمائة دينار عن كل مخالفة؛ تضاعف العقوبة في حالة التكرار."@ar .
+
+<source/main/article/87/concept/ministry-notification> a :LegalObligation ;
+    rdfs:label "إشعار الوزارة بإصابة العمل خلال ثمان وأربعين ساعة"@ar ;
+    :supportedByArticle article:87 ;
+    :supportedBySource <source/main/article/87/paragraph/a> ;
+    rdfs:comment "على صاحب العمل إرسال الإشعار خلال مدة لا تزيد على 48 ساعة من وقوع الحادث إذا أدى إلى الوفاة أو ضرر جسماني مانع من الاستمرار في العمل، ضمن نطاق الفصل."@ar ;
+    skos:altLabel "إخطار وزارة العمل بالإصابة الجسيمة"@ar,
+        "مهلة 48 ساعة لتبليغ الوزارة بالحادث"@ar .
+
+<source/main/article/87/concept/security-notification> a :LegalObligation ;
+    rdfs:label "تبليغ الجهات الأمنية بحادث إصابة العمل الجسيم"@ar ;
+    :supportedBySource <source/main/article/87/paragraph/a> ;
+    rdfs:comment "على صاحب العمل إذا أدت الإصابة إلى الوفاة أو ضرر جسماني مانع من الاستمرار في العمل، ضمن نطاق الفصل."@ar .
+
+<source/main/article/87/concept/transport> a :LegalObligation ;
+    rdfs:label "نقل المصاب بإصابة العمل إلى مستشفى أو مركز طبي"@ar ;
+    :supportedByArticle article:87 ;
+    :supportedBySource <source/main/article/87/paragraph/a> ;
+    rdfs:comment "إذا أدت إصابة العمل إلى الوفاة أو ضرر جسماني حال دون استمرار العامل في العمل، ضمن نطاق الفصل المحدد بالمادة 86."@ar .
+
+<source/main/article/87/concept/transport-cost> a :LegalObligation ;
+    rdfs:label "تحمل صاحب العمل نفقات نقل المصاب للعلاج"@ar ;
+    :supportedBySource <source/main/article/87/paragraph/a> ;
+    rdfs:comment "نفقات النقل إلى المستشفى أو المركز الطبي في حالة الفقرة أ، ضمن نطاق الفصل."@ar .
+
+<source/main/article/87/concept/violation> a :LegalViolation ;
+    rdfs:label "مخالفة واجبات نقل المصاب والتبليغ وتحمل النقل"@ar ;
+    :breachesObligation <source/main/article/87/concept/ministry-notification>,
+        <source/main/article/87/concept/security-notification>,
+        <source/main/article/87/concept/transport-cost>,
+        <source/main/article/87/concept/transport> ;
+    :resultsIn <source/main/article/87/concept/fine> ;
+    :supportedBySource <source/main/article/87/paragraph/b> ;
+    rdfs:comment "مخالفة الفقرة أ من صاحب العمل أو مدير المؤسسة أو من يمثلها؛ لا يفترض ارتكاب جميع البدائل معا أو ارتكاب جهة معينة فعلا."@ar .
+
+<source/main/article/87/paragraph/a> a :Paragraph ;
+    :sourceIdentifier "أ" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """-أ اذا اصيب عامل باصابة عمل ادت الى وفاته او الحقت به ضررا جسمانيا حال دون استمراره في العمل فعلى صاحب العمل نقل
+المصاب الى مستشفى او اي مركز طبي وتبليغ الجهات الامنية المختصة بالحادث وان يرسل اشعارا الى الوزارة بذلك خلال مدة لا
+تزيد على (48) ساعة من وقوع.الحادث ويتحمل صاحب العمل نفقات نقل المصاب الى المستشفى أو المركز الطبي. لمعالجته"""@ar .
+
+<source/main/article/87/paragraph/b> a :Paragraph ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """-ب يعاقب صاحب العمل او مدير المؤسسة او من يمثلها في حالة مخالفته لاحكام الفقرة) ( أ من هذه المادة بغرامة لاتقل عن مائة
+ولا تزيد على خمسمائة دينار عن كل مخالفة وتضاعف العقوبة في حالة. التكرار"""@ar ;
+    :referencesSource <source/main/article/87/paragraph/a> .
+
+<source/main/article/88/concept/disease-condition> a :LegalCondition ;
+    rdfs:label "مرض مهني ناشئ عن العمل مثبت بتقرير المرجع الطبي"@ar ;
+    :resultsIn <source/main/article/88/concept/liability> ;
+    :supportedByArticle article:88 ;
+    rdfs:comment "في نطاق الفصل المتعلق بالعمال الذين لا تسري عليهم أحكام الضمان الاجتماعي."@ar .
+
+<source/main/article/88/concept/liability> a :EmployerLiability ;
+    rdfs:label "مسؤولية صاحب العمل عن تعويض المرض المهني"@ar ;
+    :supportedByArticle article:88 ;
+    skos:altLabel "تعويض مرض المهنة بتقرير طبي"@ar,
+        "مسؤولية التعويض عن مرض ناشئ عن العمل"@ar .
+
+<source/main/article/88/concept/pay-disease-compensation> a :LegalObligation ;
+    rdfs:label "دفع التعويض القانوني عن المرض المهني الناشئ عن العمل"@ar ;
+    :supportedByArticle article:88 ;
+    rdfs:comment "للعامل المصاب، بالاستناد إلى تقرير المرجع الطبي، وفي نطاق الفصل المحدد بالمادة 86."@ar .
+
+<source/main/article/89/concept/additional-compensation> a :StatutoryConcept ;
+    rdfs:label "قيد المطالبة بتعويضات إصابة العمل خارج القانون"@ar ;
+    :supportedBySource article:89 ;
+    rdfs:comment "مع مراعاة أي قانون أو تشريع آخر، لا يحق للمصاب أو المستحق عنه مطالبة صاحب العمل بتعويضات غير واردة في هذا القانون عن إصابات العمل إلا إذا نشأت الإصابة عن خطأ صاحب العمل؛ لا تقرر هذه الصياغة وحدها استحقاقا تلقائيا لتعويض إضافي."@ar ;
+    skos:altLabel "استثناء خطأ صاحب العمل من حصر التعويض"@ar,
+        "التعويضات الأخرى عن إصابة العمل"@ar .
+
+<source/main/article/90/concept/allowance-65> a :Compensation ;
+    rdfs:label "خفض بدل العجز المؤقت إلى 65 بالمائة"@ar ;
+    :supportedByArticle article:90 ;
+    :supportedBySource <source/main/article/90/paragraph/b> ;
+    rdfs:comment "من معدل الأجر اليومي إذا عولج المصاب لدى أحد مراكز العلاج المعتمدة، ضمن شروط بدل العجز المؤقت."@ar .
+
+<source/main/article/90/concept/allowance-75> a :Compensation ;
+    rdfs:label "بدل العجز المؤقت بنسبة 75 بالمائة"@ar ;
+    :supportedByArticle article:90 ;
+    :supportedBySource <source/main/article/90/paragraph/b> ;
+    rdfs:comment "بدل يومي يعادل 75% من معدل الأجر اليومي اعتبارا من يوم الإصابة، أثناء مدة المعالجة المحددة بتقرير طبي، عند المعالجة خارج المستشفى؛ مع مراعاة تخفيضه في حالة مركز العلاج المعتمد."@ar .
+
+<source/main/article/90/concept/death-total-compensation> a :Compensation ;
+    rdfs:label "تعويض الوفاة أو العجز الكلي"@ar ;
+    :supportedByArticle article:90 ;
+    :supportedBySource <source/main/article/90/paragraph/a> ;
+    rdfs:comment "مستحق على صاحب العمل بمقدار أجر 1200 يوم عمل، لا يزيد على 5000 دينار ولا يقل عن 2000 دينار."@ar ;
+    skos:altLabel "تعويض أجر ألف ومئتي يوم"@ar,
+        "حدا تعويض الوفاة والعجز الكلي"@ar .
+
+<source/main/article/90/concept/death-total-condition> a :LegalCondition ;
+    rdfs:label "وفاة العامل أو عجزه الكلي الناشئ عن إصابة العمل"@ar ;
+    :resultsIn <source/main/article/90/concept/death-total-compensation> ;
+    :supportedBySource <source/main/article/90/paragraph/a> ;
+    rdfs:comment "بديلان ضمن نطاق الفصل المحدد بالمادة 86."@ar .
+
+<source/main/article/90/concept/multiple-damage-compensation> a :Compensation ;
+    rdfs:label "تعويض الأضرار المتعددة بسقف تعويض العجز الكلي"@ar ;
+    :supportedByArticle article:90 ;
+    :supportedBySource <source/main/article/90/paragraph/d> ;
+    rdfs:comment "تعويض عن كل ضرر وفقا للأسس القانونية، على ألا يزيد مجموع المبالغ على تعويض العجز الكلي."@ar .
+
+<source/main/article/90/concept/multiple-damage-condition> a :LegalCondition ;
+    rdfs:label "تعدد الأضرار الجسمانية من إصابة عمل واحدة"@ar ;
+    :resultsIn <source/main/article/90/concept/multiple-damage-compensation> ;
+    :supportedBySource <source/main/article/90/paragraph/d> ;
+    rdfs:comment "ضمن نطاق الفصل المحدد بالمادة 86."@ar .
+
+<source/main/article/90/concept/permanent-partial-compensation> a :Compensation ;
+    rdfs:label "التعويض النسبي عن العجز الجزئي الدائم"@ar ;
+    :supportedByArticle article:90 ;
+    :supportedBySource <source/main/article/90/paragraph/c> ;
+    rdfs:comment "يدفع للعامل على أساس نسبة العجز إلى التعويض المقرر للعجز الكلي بموجب الجدول رقم 2."@ar ;
+    skos:altLabel "تعويض العجز وفق الجدول رقم 2"@ar,
+        "نسبة العجز إلى تعويض العجز الكلي"@ar .
+
+<source/main/article/90/concept/permanent-partial-condition> a :LegalCondition ;
+    rdfs:label "عجز جزئي دائم من إصابة العمل بتقرير المرجع الطبي"@ar ;
+    :resultsIn <source/main/article/90/concept/permanent-partial-compensation> ;
+    :supportedBySource <source/main/article/90/paragraph/c> ;
+    rdfs:comment "ضمن نطاق الفصل المحدد بالمادة 86."@ar .
+
+<source/main/article/90/concept/temporary-center-condition> a :LegalCondition ;
+    rdfs:label "عجز مؤقت من إصابة العمل مع معالجة في مركز معتمد"@ar ;
+    :resultsIn <source/main/article/90/concept/allowance-65> ;
+    :supportedBySource <source/main/article/90/paragraph/b> ;
+    rdfs:comment "خلال مدة المعالجة المثبتة بتقرير المرجع الطبي، ضمن نطاق الفصل."@ar .
+
+<source/main/article/90/concept/temporary-outside-condition> a :LegalCondition ;
+    rdfs:label "عجز مؤقت من إصابة العمل مع معالجة خارج المستشفى"@ar ;
+    :resultsIn <source/main/article/90/concept/allowance-75> ;
+    :supportedBySource <source/main/article/90/paragraph/b> ;
+    rdfs:comment "أثناء مدة المعالجة المحددة بتقرير المرجع الطبي، ضمن نطاق الفصل."@ar .
+
+<source/main/article/90/paragraph/a> a :Paragraph ;
+    :sourceIdentifier "أ" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """-أ اذا نشأ عن اصابة العمل وفاة العامل او عجزه الكلي فيستحق على صاحب العمل تعويض يساوي اجر الف ومئتي يوم عمل على
+ان لا يتجاوز التعويض خمسة الاف دينار ولا يقل عن الفي. دينار"""@ar .
+
+<source/main/article/90/paragraph/b> a :Paragraph ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """-ب اذا نشأ عن اصابة العمل عجز مؤقت للعامل فيستحق بدلا يوميا يعادل (75) % من معدل اجره اليومي اعتبارا من اليوم الذي
+وقعت فيه الاصابة وذلك اثناء مدة المعالجة التي تحدد بناء على تقرير من المرجع الطبي اذا كانت معالجته خارج المستشفى
+ويخفض ذلك البدل إلى (65) % من ذلك الاجر اذا كان المصاب يعالج لدى احد مراكز العلاج. المعتمدة"""@ar .
+
+<source/main/article/90/paragraph/c> a :Paragraph ;
+    :sourceIdentifier "ج" ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """-ج اذا نتج عن اصابة العمل عجز جزئي دائم بناء على تقرير من المرجع الطبي فيدفع للعامل تعويض على اساس نسبة ذلك العجز
+الى التعويض المقرر للعجز الكلي بموجب الجدول رقم (2) الملحق بهذا. القانون"""@ar ;
+    :referencesSource schedule:2 .
+
+<source/main/article/90/paragraph/d> a :Paragraph ;
+    :sourceIdentifier "د" ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText """-د اذا نتج عن اصابة العمل الواحدة اكثر من ضرر جسماني واحد فيستحق العامل المصاب التعويض عن كل ضرر من هذه
+الاضرار وفقا للأسس المنصوص عليها في هذا القانون على ان لا يتجاوز مجموع المبلغ الواجب دفعه في هذه الحالة مقدار
+التعويض الواجب دفعه في حالة العجز. الكلي"""@ar .
+
+<source/main/article/91/concept/wage-basis> a :StatutoryConcept ;
+    rdfs:label "أساس الأجر لحساب التعويض"@ar ;
+    :supportedBySource article:91 ;
+    rdfs:comment "الأصل الأجر الأخير، أما العامل بالقطعة فمتوسط الأجر خلال الأشهر الستة الأخيرة من عمله."@ar ;
+    skos:altLabel "الأجر الأخير في حساب تعويض الإصابة"@ar,
+        "متوسط أجر ستة أشهر للعامل بالقطعة"@ar .
+
+<source/main/article/92/concept/appoint-commissioners> a :LegalRight ;
+    rdfs:label "صلاحية الوزير تعيين مفوضين آخرين للتعويض"@ar ;
+    :supportedBySource <source/main/article/92/paragraph/a> ;
+    rdfs:comment "من موظفي الوزارة لممارسة صلاحيات المفوض في أي منطقة في المملكة؛ صلاحية وليست واجب تعيين."@ar .
+
+<source/main/article/92/concept/assessment-request> a :LegalRight ;
+    rdfs:label "طلب تقدير التعويض"@ar ;
+    :supportedByArticle article:92 ;
+    :supportedBySource <source/main/article/92/paragraph/a> ;
+    rdfs:comment "تقدير التعويض بناء على طلب صاحب العمل أو العامل أو المستحقين عنه؛ لا يفترض تقديم طلب فعلي."@ar .
+
+<source/main/article/92/concept/cumulative-benefits> a :StatutoryConcept ;
+    rdfs:label "عدم منع التعويض لمكافأة نهاية الخدمة"@ar ;
+    :supportedBySource <source/main/article/92/paragraph/b> ;
+    rdfs:comment "لا يمنع دفع التعويض حصول العامل أو المستحقين عنه على مكافأة نهاية الخدمة إذا توافرت شروط استحقاقها."@ar ;
+    skos:altLabel "الجمع المشروط بين التعويض ومكافأة نهاية الخدمة"@ar .
+
+<source/main/article/92/concept/disputed-assessment> a :LegalObligation ;
+    rdfs:label "تقدير الأمين العام التعويض عند عدم الاتفاق"@ar ;
+    :supportedByArticle article:92 ;
+    :supportedBySource <source/main/article/92/paragraph/a> ;
+    rdfs:comment "باعتباره المفوض بتقدير التعويض، ويكون خصما في الدعاوى المتعلقة به."@ar .
+
+<source/main/article/92/concept/lump-sum-payment> a :Compensation ;
+    rdfs:label "دفع التعويض دفعة واحدة خلال ثلاثين يوما"@ar ;
+    :supportedByArticle article:92 ;
+    :supportedBySource <source/main/article/92/paragraph/a> ;
+    rdfs:comment "خلال ثلاثين يوما من تاريخ تبليغ قرار المفوض بالتقدير إلى ذوي العلاقة."@ar .
+
+<source/main/article/92/concept/non-hearing> a :LegalConsequence ;
+    rdfs:label "عدم سماع دعوى التعويض أثناء نظر المفوض"@ar ;
+    :supportedByArticle article:92 ;
+    :supportedBySource <source/main/article/92/paragraph/c> ;
+    rdfs:comment "أمام أي محكمة طالما بقي طلب التعويض المقدم إلى المفوض قيد نظره."@ar .
+
+<source/main/article/92/concept/notified-decision> a :LegalCondition ;
+    rdfs:label "تبليغ قرار المفوض بتقدير التعويض لذوي العلاقة"@ar ;
+    :resultsIn <source/main/article/92/concept/lump-sum-payment> ;
+    :supportedBySource <source/main/article/92/paragraph/a> .
+
+<source/main/article/92/concept/pending-condition> a :LegalCondition ;
+    rdfs:label "طلب التعويض مقدم للمفوض وما زال قيد نظره"@ar ;
+    :resultsIn <source/main/article/92/concept/non-hearing> ;
+    :supportedBySource <source/main/article/92/paragraph/c> .
+
+<source/main/article/92/paragraph/a> a :Paragraph ;
+    :sourceIdentifier "أ" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """-أ يتم تقدير التعويض الواجب دفعه بمقتضى هذا القانون بناء على طلب صاحب العمل او العامل او المستحقين، عنه وفي حالة عدم
+الاتفاق على التعويض يقدره الامين العام باعتباره المفوض بتقدير التعويض، ويكون خصما في الدعاوى المتعلقة، به وللوزير تعيين
+مفوضين آخرين من موظفي الوزارة لممارسة صلاحيات المفوض في اي منطقة في، المملكة ويدفع التعويض دفعة واحدة خلال
+ثلاثين يوما من تاريخ تبليغ قرار المفوض بتقديره الى ذوي. العلاقة"""@ar .
+
+<source/main/article/92/paragraph/b> a :Paragraph ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """-ب لا يحول دفع التعويض المنصوص عليه في هذا القانون دون حصول العامل او المستحقين عنه على مكافأة نهاية الخدمة اذا
+توافرت شروط. استحقاقها"""@ar .
+
+<source/main/article/92/paragraph/c> a :Paragraph ;
+    :sourceIdentifier "ج" ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """-ج لا تسمع اي دعوى امام اي محكمة تتعلق بالتعويض المنصوص عليه في هذا القانون اذا كان الطلب قد قدم بشأنه إلى المفوض
+وكان لا زال قيد النظر. لديه"""@ar .
+
+<source/main/article/93/concept/limitation> a :StatutoryConcept ;
+    rdfs:label "مهلة طلب تعويض إصابة العمل واستثناء العذر المشروع"@ar ;
+    :supportedBySource article:93 ;
+    rdfs:comment "لا يقبل الطلب إلا إذا قدم للمفوض خلال سنتين من الإصابة أو وفاة المصاب؛ ويجوز، دون إلزام، قبوله بعدهما إذا كان التأخير لعذر مشروع، ومنه عدم الاستقرار النهائي لنتائج الإصابة."@ar ;
+    skos:altLabel "سنتان لتقديم طلب التعويض إلى المفوض"@ar,
+        "قبول طلب التعويض المتأخر لعذر مشروع"@ar .
+
+<source/main/article/94/concept/exception-condition> a :LegalCondition ;
+    rdfs:label "وفاة المصاب أو عجز دائم لا يقل عن ثلاثين بالمائة"@ar ;
+    :resultsIn <source/main/article/94/concept/preserved-payment> ;
+    :supportedBySource <source/main/article/94/paragraph/b> ;
+    rdfs:comment "من الإصابة، بما في ذلك الحالات المذكورة في الفقرة أ."@ar .
+
+<source/main/article/94/concept/forfeiture> a :LegalConsequence ;
+    rdfs:label "سقوط حق البدل اليومي والتعويض النقدي بشروطه"@ar ;
+    :supportedByArticle article:94 ;
+    :supportedBySource <source/main/article/94/paragraph/a>,
+        <source/main/article/94/paragraph/b> ;
+    rdfs:comment "يسقط الحق فقط عند تحقق الشروط والإثبات وعدم تحقق الاستثناء المحدد بالفقرة ب."@ar ;
+    skos:altLabel "أسباب الحرمان المشروط من تعويض الإصابة"@ar .
+
+<source/main/article/94/concept/forfeiture-condition> a :LegalCondition ;
+    rdfs:label "ثبوت سبب سقوط التعويض مع عدم تحقق استثناء الوفاة أو العجز"@ar ;
+    :resultsIn <source/main/article/94/concept/forfeiture> ;
+    :supportedBySource <source/main/article/94/paragraph/a>,
+        <source/main/article/94/paragraph/b> ;
+    rdfs:comment "شرط مركب: ثبوت إحدى البدائل بالتحقيق المختص بعد سماع صاحب العمل أو ممثله والمصاب متى سمحت صحته: فعل متعمد أو خطأ أو إهمال جسيمان من المصاب؛ أو تأثير الخمر أو المخدرات أو المؤثرات العقلية؛ أو مخالفة تعليمات العلاج أو الوقاية والأمن الصناعي المعلنة الواجبة مع أثر في وقوع الإصابة. ولا يسري السقوط إذا نشأت الوفاة أو عجز دائم لا تقل نسبته عن 30%."@ar .
+
+<source/main/article/94/concept/preserved-payment> a :Compensation ;
+    rdfs:label "استثناء الوفاة والعجز الدائم من سقوط التعويض"@ar ;
+    :supportedByArticle article:94 ;
+    :supportedBySource <source/main/article/94/paragraph/b> ;
+    rdfs:comment "لا تطبق أحكام السقوط، ويصرف للمصاب أو المستحقين عنه البدل اليومي أو التعويض النقدي حسب مقتضى الحال، لا كلاهما بالضرورة."@ar ;
+    skos:altLabel "صرف التعويض رغم أسباب السقوط عند الوفاة أو عجز 30 بالمائة"@ar .
+
+<source/main/article/94/paragraph/a> a :Paragraph ;
+    :sourceIdentifier "أ" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """-أ مع مراعاة ما نص عليه في الفقرة) ( ب من هذه المادة يسقط حق المصاب في البدل اليومي والتعويض النقدي على ان تثبت
+بنتيجة التحقيق الذي تجريه الجهات المختصة بعد سماع اقوال صاحب العمل او من يمثله واقوال المصاب عندما تسمح حالته
+الصحية بذلك في أي من الحالات التالية:
+1 - اذا نشأت الاصابة عن فعل متعمد او عن خطأ او اهمال جسيمين من. المصاب
+2 - اذا كانت الاصابة ناتجة عن تأثير الخمر أو المخدرات أو المؤثرات. العقلية
+3 - اذا خالف المصاب التعليمات المقررة بشأن علاجه من الاصابة أو بشأن الوقاية والامن الصناعي المعلن عنها والواجب اتباعها
+وكان لهذه المخالفة اثر في وقوع. الاصابة"""@ar ;
+    :referencesSource <source/main/article/94/paragraph/b> .
+
+<source/main/article/94/paragraph/b> a :Paragraph ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """-ب لا تنطبق احكام الفقرة) ( أ من هذه المادة على اي حالة من حالات الاصابة ومنها الحالات المنصوص عليها في تلك الفقرة اذا
+نشأت عنها وفاة المصاب أو اصيب بعجز دائم بسببها لا تقل نسبته عن (30) % ويصرف للمصاب فيها أو المستحقين عنه البدل
+اليومي أو التعويض النقدي حسب مقتضى. الحال"""@ar ;
+    :referencesSource <source/main/article/94/paragraph/a> .
+
+<source/main/article/95/concept/protection> a :StatutoryConcept ;
+    rdfs:label "حماية التعويض من الرهن والحجز والإحالة والمقاصة"@ar ;
+    :supportedBySource article:95 ;
+    rdfs:comment "يحظر الرهن أو الحجز إلا لدين النفقة وفي حدود ثلث المبلغ؛ وتحظر الإحالة لغير العامل أو المستحقين عنه، كما يحظر الادعاء بتقاص التعويض المستحق بعد وفاة العامل."@ar ;
+    skos:altLabel "استثناء دين النفقة بحد ثلث التعويض"@ar,
+        "قيود التصرف في تعويض العامل"@ar .
+
+<source/main/article/96/concept/death-condition> a :LegalCondition ;
+    rdfs:label "وفاة العامل عند توزيع التعويض"@ar ;
+    :resultsIn <source/main/article/96/concept/distribution> ;
+    :supportedByArticle article:96 .
+
+<source/main/article/96/concept/distribution> a :Compensation ;
+    rdfs:label "توزيع تعويض الوفاة على المستحقين وفق الجدول الثالث"@ar ;
+    :supportedByArticle article:96 ;
+    rdfs:comment "يوزع على المستحقين وفق أنصبة الجدول رقم 3، مع مراعاة المادة 95."@ar ;
+    skos:altLabel "أنصبة المستحقين من تعويض وفاة العامل"@ar,
+        "قسمة تعويض الوفاة مع مراعاة المادة 95"@ar .
+
+<source/scope_0001/concept/01> a :LegalCondition ;
+    rdfs:label "الجمرة الخبيثة مع معالجة الصوف أو الشعر أو الجلود أو الاتصال بالحيوانات المصابة"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/01>,
+        schedule:1 ;
+    skos:altLabel "الأنثراكس المهني"@ar .
+
+<source/scope_0001/concept/02> a :LegalCondition ;
+    rdfs:label "التسمم بالزرنيخ أو ملحقاته مع معالجته أو معالجة مستحضراته أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/02>,
+        schedule:1 .
+
+<source/scope_0001/concept/03> a :LegalCondition ;
+    rdfs:label "التسمم بالأسبست مع معالجته أو تصنيعه أو معالجة المواد المحتوية عليه"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/03>,
+        schedule:1 .
+
+<source/scope_0001/concept/04> a :LegalCondition ;
+    rdfs:label "التسمم بالبنزين ومشتقاته في عمليات معالجتها أو صنعها أو استعمالها"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/04>,
+        schedule:1 .
+
+<source/scope_0001/concept/05> a :LegalCondition ;
+    rdfs:label "التسمم بنايترو البنزين أو أمينو البنزين ومشتقاتهما في العمليات المدرجة"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/05>,
+        schedule:1 ;
+    rdfs:comment "يحفظ وصف المرض وملحقاته والعمليات البديلة كما ورد في البند، دون تصحيح الأسماء الكيميائية."@ar .
+
+<source/scope_0001/concept/06> a :LegalCondition ;
+    rdfs:label "التسمم بكربون البابسلفايد أو ملحقاته في عمليات استعماله أو مستحضراته أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/06>,
+        schedule:1 .
+
+<source/scope_0001/concept/07> a :LegalCondition ;
+    rdfs:label "إصابة عيون عمال الزجاج بالماء الأزرق"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/07>,
+        schedule:1 ;
+    rdfs:comment "خلية وصف العملية فارغة؛ لا يستنتج منها انعدام عملية أو تعرض."@ar .
+
+<source/scope_0001/concept/08> a :LegalCondition ;
+    rdfs:label "الماء الأزرق من أشعة المعدن المصهور أو المحمى للاحمرار في صناعة الحديد أو الفولاذ"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/08>,
+        schedule:1 ;
+    rdfs:comment "تشمل العمليات إعادة التحمية والبرم كما في وصف العملية."@ar .
+
+<source/scope_0001/concept/09> a :LegalCondition ;
+    rdfs:label "التقرح بالكروم أو ملحقاته في عمليات المواد المدرجة"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/09>,
+        schedule:1 ;
+    rdfs:comment "عمليات استعمال حامض الكروميك أو البايكرمنيت أو الأمونيوم أو البوتاسيوم أو الصوديوم أو مستحضراتها، وفقا للنص."@ar .
+
+<source/scope_0001/concept/10> a :LegalCondition ;
+    rdfs:label "مرض الهواء المضغوط في العمليات الجارية فيه"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/10>,
+        schedule:1 .
+
+<source/scope_0001/concept/11> a :LegalCondition ;
+    rdfs:label "التهاب الجلد من الغبار أو السوائل الصناعية في العمليات المسببة له"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/11>,
+        schedule:1 .
+
+<source/scope_0001/concept/12a> a :LegalCondition ;
+    rdfs:label "السرطان الظهاري أو تقرح الجلد من المواد النفطية والقطرانية المدرجة"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/12>,
+        schedule:1 ;
+    rdfs:comment "مع عمليات معالجة أو استعمال المواد أو منتجاتها أو رواسبها الموصوفة في البند؛ تحفظ اختلافات ألفاظ الحجز والحجر في النص الأصلي."@ar .
+
+<source/scope_0001/concept/12b> a :LegalCondition ;
+    rdfs:label "تقرح قرنية العين الخارجي من المواد النفطية والقطرانية المدرجة"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/12>,
+        schedule:1 ;
+    rdfs:comment "مع عمليات معالجة أو استعمال المواد أو منتجاتها أو رواسبها الموصوفة في البند."@ar .
+
+<source/scope_0001/concept/13> a :LegalCondition ;
+    rdfs:label "التسمم بالفلورين في عمليات استعماله أو مستحضراته أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/13>,
+        schedule:1 .
+
+<source/scope_0001/concept/14> a :LegalCondition ;
+    rdfs:label "السقاوة أو الرعام مع العناية بخيل مصابة أو معالجة جثتها"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/14>,
+        schedule:1 .
+
+<source/scope_0001/concept/15> a :LegalCondition ;
+    rdfs:label "التسمم بالرصاص أو ملحقاته مع معالجة الرصاص أو مستحضراته أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/15>,
+        schedule:1 .
+
+<source/scope_0001/concept/16> a :LegalCondition ;
+    rdfs:label "التسمم بالزئبق في عمليات استعماله أو مستحضراته أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/16>,
+        schedule:1 .
+
+<source/scope_0001/concept/17> a :LegalCondition ;
+    rdfs:label "التسمم بالمنغنيز مع معالجته أو معالجة المواد المحتوية عليه"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/17>,
+        schedule:1 .
+
+<source/scope_0001/concept/18> a :LegalCondition ;
+    rdfs:label "التسمم بالفسفور أو ملحقاته في عمليات استعماله أو مستحضراته أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/18>,
+        schedule:1 .
+
+<source/scope_0001/concept/19> a :LegalCondition ;
+    rdfs:label "السيليكوسز مع استنشاق ثاني أكسيد السيليكا في العمل"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/19>,
+        schedule:1 ;
+    skos:altLabel "تشرب الرئة المهني"@ar .
+
+<source/scope_0001/concept/20> a :LegalCondition ;
+    rdfs:label "تشنج عمال التلغراف مع استعمال آلاته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/20>,
+        schedule:1 .
+
+<source/scope_0001/concept/21> a :LegalCondition ;
+    rdfs:label "التسمم بالمذيبات الكلورية المدرجة أو ملحقاتها في عمليات صنعها واستعمالها"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/21>,
+        schedule:1 ;
+    rdfs:comment "تشمل الأسماء الواردة في البند ترايكلوريثين ودايكلوريثلين ودايكلورايد الأثلين دون تصحيح خارجي لتسمياتها."@ar .
+
+<source/scope_0001/concept/22> a :LegalCondition ;
+    rdfs:label "التسمم بالأنتيموان ومضاعفاته مع استعماله أو تداوله أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/22>,
+        schedule:1 .
+
+<source/scope_0001/concept/23> a :LegalCondition ;
+    rdfs:label "التسمم بالكبريت مع استعماله أو تداوله"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/23>,
+        schedule:1 .
+
+<source/scope_0001/concept/24> a :LegalCondition ;
+    rdfs:label "التأثر بالنيكل ومضاعفاته وقروحه مع تحضيره أو استعماله أو تداوله أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/24>,
+        schedule:1 .
+
+<source/scope_0001/concept/25> a :LegalCondition ;
+    rdfs:label "التسمم بأول أكسيد الكربون مع التعرض له في العمل"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/25>,
+        schedule:1 .
+
+<source/scope_0001/concept/26> a :LegalCondition ;
+    rdfs:label "التسمم بحامض السيانور مع تحضيره أو استعماله أو تداوله أو مركباته"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/26>,
+        schedule:1 .
+
+<source/scope_0001/concept/27> a :LegalCondition ;
+    rdfs:label "التسمم بالكلور أو البروم ومشتقاتهما في عمليات التحضير أو الاستعمال أو التداول"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/27>,
+        schedule:1 .
+
+<source/scope_0001/concept/28> a :LegalCondition ;
+    rdfs:label "أمراض وأعراض الراديوم والمواد المشعة وأشعة إكس مع التعرض المهني لها"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/28>,
+        schedule:1 .
+
+<source/scope_0001/concept/29> a :LegalCondition ;
+    rdfs:label "الحميات المعدية والوبائية مع العمل في مستشفياتها المخصصة"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/29>,
+        schedule:1 .
+
+<source/scope_0001/concept/30> a :LegalCondition ;
+    rdfs:label "أعراض وأمراض تغير الضغط الجوي في أوضاع العمل المدرجة"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/30>,
+        schedule:1 ;
+    rdfs:comment "تشمل التعرض المفاجئ أو الضغط المرتفع أو التخلخل المفاجئ أو العمل تحت ضغط منخفض لمدة طويلة، بحسب وصف العملية."@ar .
+
+<source/scope_0001/concept/31> a :LegalCondition ;
+    rdfs:label "التسمم بالبترول أو غازاته أو مشتقاته ومضاعفاته مع التداول أو الاستعمال أو التعرض المهني"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/31>,
+        schedule:1 ;
+    rdfs:comment "التعرض للمواد صلبة أو سائلة أو غازية، بحسب وصف العملية."@ar .
+
+<source/scope_0001/concept/32> a :LegalCondition ;
+    rdfs:label "تغبر الرئة مع التعرض لغبار السيليكا أو مواد تزيد نسبة السيليكا فيها على 5 بالمائة"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/32>,
+        schedule:1 ;
+    rdfs:comment "في الأعمال الموصوفة، ومنها المناجم والمحاجر والنحت والطحن وصناعة المسندات الحجرية وتلميع المعادن بالرمل والعمليات ذات التعرض نفسه."@ar .
+
+<source/scope_0001/concept/33> a :LegalCondition ;
+    rdfs:label "تغبر الرئة بالأسبستوس مع التعرض لغباره"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/33>,
+        schedule:1 ;
+    skos:altLabel "الأسبستوسز المهني"@ar .
+
+<source/scope_0001/concept/34> a :LegalCondition ;
+    rdfs:label "تغبر الرئة بغبار القطن مع التعرض المهني له"@ar ;
+    :resultsIn <source/scope_0001/concept/compensation> ;
+    :supportedBySource <source/scope_0001/entry/34>,
+        schedule:1 ;
+    skos:altLabel "البسينوسز المهني"@ar .
+
+<source/scope_0001/concept/compensation> a :Compensation ;
+    rdfs:label "تعويض الأمراض الصناعية المدرجة مع عملياتها"@ar ;
+    :supportedBySource schedule:1 ;
+    rdfs:comment "تعويض مرتبط بأوصاف المرض والعملية في الجدول؛ لا يحدد عنوان الجدول وحده مبلغا أو نسبة."@ar .
+
+<source/scope_0001/entry/01> a :ScheduleEntry ;
+    :sourceIdentifier "1." ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 1.
+وصف العملية: معالجة الصوف او الشعر او الجلود الخام وجميع الاعمال التي تستدعي الاتصال بالحيوانات المصابة بهذا المرض.
+وصف المرض: مرض الجمرة الخبيثة (انثراكس) (Anthrax)
+Unlabeled column 3: 1."""@ar .
+
+<source/scope_0001/entry/02> a :ScheduleEntry ;
+    :sourceIdentifier "2." ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 2.
+وصف العملية: معالجة الزرنيخ او مستحضراته او مركباته.
+وصف المرض: التسمم بالزرنيخ او ملحقاته
+Unlabeled column 3: 2."""@ar .
+
+<source/scope_0001/entry/03> a :ScheduleEntry ;
+    :sourceIdentifier "3." ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 3.
+وصف العملية: معالجة او تصنيع الاسبست او المواد التي تحتوي عليه.
+وصف المرض: التسمم بالاسبست
+Unlabeled column 3: 3."""@ar .
+
+<source/scope_0001/entry/04> a :ScheduleEntry ;
+    :sourceIdentifier "4. أ" ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 4. أ
+وصف العملية: معالجة البنزين او أي من مشتقاته او القيام باية عملية من عمليات صنعها او تنطوي على استعمالها.
+وصف المرض: التسمم بالبنزين ومشتقاته (Benezene)
+Unlabeled column 3: 4. أ"""@ar .
+
+<source/scope_0001/entry/05> a :ScheduleEntry ;
+    :sourceIdentifier "ب" ;
+    :sourceOrder "5"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: ب
+وصف العملية: ومعالجة النتروبنزين او امينو البنزين او مشتقاتهما او القيام باية عملية من عمليات صنعهما او تنطوي على استعمالهما مع ملحقاتهما.
+وصف المرض: (التسمم بنايترو البنزين او بارا امينيو البنزين او مشتقاتهما. (ترايئترولين - اثلين وغيرها او ملحقاتهما Nitro Benze Para amino
+Unlabeled column 3: ب"""@ar .
+
+<source/scope_0001/entry/06> a :ScheduleEntry ;
+    :sourceIdentifier "5." ;
+    :sourceOrder "6"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 5.
+وصف العملية: اية عملية تنطوي على استعمال كربون البايسلفايد او مستحضراته او مركباته.
+وصف المرض: التسمم بكربون البابسلفايد او ملحقاته
+Unlabeled column 3: 5."""@ar .
+
+<source/scope_0001/entry/07> a :ScheduleEntry ;
+    :sourceIdentifier "6." ;
+    :sourceOrder "7"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 6.
+وصف العملية: [empty cell]
+وصف المرض: اصابة عيون عمال الزجاج بالماء الازرق
+Unlabeled column 3: 6."""@ar .
+
+<source/scope_0001/entry/08> a :ScheduleEntry ;
+    :sourceIdentifier "7." ;
+    :sourceOrder "8"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 7.
+وصف العملية: اية عملية تنطوي عادة على التعرض للاشعة المنبعثة من المعدن المصهور او المحمى لدرجة الاحمرار في اثناء صنع الحديد او الفولاذ بما في ذلك اعادة تحمية الحديد او الفولاذ وبرمه
+وصف المرض: اصابة العيون بالماء الازرق نتيجة للتعرض لاشعة المعدن المصهور او المحمى لدرجة الاحمرار.
+Unlabeled column 3: 7."""@ar .
+
+<source/scope_0001/entry/09> a :ScheduleEntry ;
+    :sourceIdentifier "8." ;
+    :sourceOrder "9"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 8.
+وصف العملية: اية عملية تنطوي على استعمال حامض الكروميك او البايكرمنيت او الامونيوم (النشادر) او البوتاسيوم او الصوديوم او مستحضراتها.
+وصف المرض: التقرح بالكروم او ملحقاته.
+Unlabeled column 3: 8."""@ar .
+
+<source/scope_0001/entry/10> a :ScheduleEntry ;
+    :sourceIdentifier "9" ;
+    :sourceOrder "10"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 9
+وصف العملية: اية عملية تجري في الهواء المضغوط.
+وصف المرض: مرض الهواء المضغوط (Caisson Disease)
+Unlabeled column 3: 9"""@ar .
+
+<source/scope_0001/entry/11> a :ScheduleEntry ;
+    :sourceIdentifier "10." ;
+    :sourceOrder "11"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 10.
+وصف العملية: اية عملية ينتج عنها غبار او سوائل تسبب التهاب الجلد وتاكرمه.
+وصف المرض: مرض التهاب الجلد الناشئ عن الغبار او السوائل التي تستخدم في الصناعة (Dermalosis).
+Unlabeled column 3: 10."""@ar .
+
+<source/scope_0001/entry/12> a :ScheduleEntry ;
+    :sourceIdentifier "11." ;
+    :sourceOrder "12"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 11.
+وصف العملية: معالجة او استعمال الزفت او القار او القطران او الحجز او الزيت المعدني او البرافين او أي منتوج مركب من اية مادة من هذه المواد او راسب من رواسبها.
+وصف المرض: أ. السرطان الظهاري او تقرح الجلد عن الزفت او القار او القطران او الحجر او الزيت المعدني او البرافين او أي منتوج مركب من اية مادة من هذه المواد او راسب من رواسبها.
+ب. تقرح قرنية العين الخارجي الناشئ عن الزفت او القار او القطران او الحجر او الزيت المعدني او البرافين او أي منتوج مركب من اية مادة من هذه المواد او رواسبها.
+Unlabeled column 3: 11."""@ar .
+
+<source/scope_0001/entry/13> a :ScheduleEntry ;
+    :sourceIdentifier "12." ;
+    :sourceOrder "13"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 12.
+وصف العملية: اية عملية تنطوي على استعمال الفلورين او مستحضراته او مركباته.
+وصف المرض: التسمم بالفلورين.
+Unlabeled column 3: 12."""@ar .
+
+<source/scope_0001/entry/14> a :ScheduleEntry ;
+    :sourceIdentifier "13." ;
+    :sourceOrder "14"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 13.
+وصف العملية: العناية باي حيوان من فصيلة الخيل مصاب بمرض السقاوة ومعالجة جثة ذلك الحيوان.
+وصف المرض: مرض السقاوة (الرعام (Glanders)
+Unlabeled column 3: 13."""@ar .
+
+<source/scope_0001/entry/15> a :ScheduleEntry ;
+    :sourceIdentifier "14." ;
+    :sourceOrder "15"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 14.
+وصف العملية: معالجة الرصاص او مستحضراته او مركباته.
+وصف المرض: التسمم بالرصاص او ملحقاته.
+Unlabeled column 3: 14."""@ar .
+
+<source/scope_0001/entry/16> a :ScheduleEntry ;
+    :sourceIdentifier "15." ;
+    :sourceOrder "16"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 15.
+وصف العملية: اية عملية تنطوي على استعمال الزئبق او مستحضراته او
+مركباته.
+وصف المرض: التسمم بالزئبق.
+Unlabeled column 3: 15."""@ar .
+
+<source/scope_0001/entry/17> a :ScheduleEntry ;
+    :sourceIdentifier "16." ;
+    :sourceOrder "17"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 16.
+وصف العملية: معالجة المنغنيز او المواد التي تحتوي على المنغنيز.
+وصف المرض: التسمم بالمنغنيز
+Unlabeled column 3: 16."""@ar .
+
+<source/scope_0001/entry/18> a :ScheduleEntry ;
+    :sourceIdentifier "17." ;
+    :sourceOrder "18"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 17.
+وصف العملية: اية عملية تنطوي على استعمال الفسفور او مستحضراته او
+مركباته.
+وصف المرض: التسمم بالفسفور او ملحقاته
+Unlabeled column 3: 17."""@ar .
+
+<source/scope_0001/entry/19> a :ScheduleEntry ;
+    :sourceIdentifier "18." ;
+    :sourceOrder "19"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 18.
+وصف العملية: اية عملية يستنشق فيها ثاني اكسيد السيليكا.
+وصف المرض: تشرب الرئة (سيليكوسز Silicosis)
+Unlabeled column 3: 18."""@ar .
+
+<source/scope_0001/entry/20> a :ScheduleEntry ;
+    :sourceIdentifier "19." ;
+    :sourceOrder "20"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 19.
+وصف العملية: استعمال الالات التلغرافية.
+وصف المرض: تشنج عمال التلغراف.
+Unlabeled column 3: 19."""@ar .
+
+<source/scope_0001/entry/21> a :ScheduleEntry ;
+    :sourceIdentifier "2." ;
+    :sourceOrder "21"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 2.
+وصف العملية: اية عملية تجري في سياق صنع التراكلوريثين او الدايكلورثيلين
+او والدايكلورايد الاثلين وتنطوي على استعمال أي منها.
+وصف المرض: التسمم بترايكلوريثين او دايكلوريثلين او دايكلورايد
+الاثلين او ملحقاتها.
+Trichiorahene Dicgiorde Eihviene
+((Trichorethylend
+Unlabeled column 3: 2."""@ar .
+
+<source/scope_0001/entry/22> a :ScheduleEntry ;
+    :sourceIdentifier "21." ;
+    :sourceOrder "22"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 21.
+وصف العملية: استعمال او تداول الانتيموان او مركباته.
+وصف المرض: التسمم بالانتيموان ومضاعفاته.
+Unlabeled column 3: 21."""@ar .
+
+<source/scope_0001/entry/23> a :ScheduleEntry ;
+    :sourceIdentifier "22." ;
+    :sourceOrder "23"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 22.
+وصف العملية: استعمال او تداول الكبريت.
+وصف المرض: التسمم بالكبريت.
+Unlabeled column 3: 22."""@ar .
+
+<source/scope_0001/entry/24> a :ScheduleEntry ;
+    :sourceIdentifier "23." ;
+    :sourceOrder "24"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 23.
+وصف العملية: تحضير او استعمال او تداول النيكل او مركباته.
+وصف المرض: التاثر بالنيكل او ما ينشا عنه من مضاعفات وقروح.
+Unlabeled column 3: 23."""@ar .
+
+<source/scope_0001/entry/25> a :ScheduleEntry ;
+    :sourceIdentifier "24." ;
+    :sourceOrder "25"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 24.
+وصف العملية: كل عمل يستدعي التعرض لاول اكسيد الكربون.
+وصف المرض: التسمم باول اكسيد الكربون.
+Unlabeled column 3: 24."""@ar .
+
+<source/scope_0001/entry/26> a :ScheduleEntry ;
+    :sourceIdentifier "25." ;
+    :sourceOrder "26"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 25.
+وصف العملية: تحضير او استعمال او تداول حامض السيانور او مركباته.
+وصف المرض: التسمم بحامض السيانور.
+Unlabeled column 3: 25."""@ar .
+
+<source/scope_0001/entry/27> a :ScheduleEntry ;
+    :sourceIdentifier "26." ;
+    :sourceOrder "27"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 26.
+وصف العملية: تحضير او استعمال او تداول الكلور او البروم او مركباتهما.
+وصف المرض: التسمم بالكلوروالبروم او مشتقاتهما.
+Unlabeled column 3: 26."""@ar .
+
+<source/scope_0001/entry/28> a :ScheduleEntry ;
+    :sourceIdentifier "27." ;
+    :sourceOrder "28"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 27.
+وصف العملية: كل عمل يستدعي التعرض للراديوم واية مادة اخرى ذات نشاط
+اشعاعي او اشعة (X).
+وصف المرض: الامراض والاعراض الناشئة عن الراديوم او المواد ذات
+النشاط الاشعاعي او اشعة (X) اكس.
+Unlabeled column 3: 27."""@ar .
+
+<source/scope_0001/entry/29> a :ScheduleEntry ;
+    :sourceIdentifier "28." ;
+    :sourceOrder "29"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 28.
+وصف العملية: العمل في المستشفيات المخصصة لعلاج الحميات المعدية
+والامراض الوبائية.
+وصف المرض: امراض الحميات المعدية والوبائية.
+Unlabeled column 3: 28."""@ar .
+
+<source/scope_0001/entry/30> a :ScheduleEntry ;
+    :sourceIdentifier "29." ;
+    :sourceOrder "30"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 29.
+وصف العملية: كل عمل يستدعي التعرض المفاجئ او العمل تحت ضغط جوي
+مرتفع او التخلخل المفاجئ في الضغط الجوي او العمل تحت
+ضغط جوي منخفض لمدة طويلة.
+وصف المرض: الاعراض والامراض الناتجة عن التعرض لتغيرات
+الضغط الجوي.
+Unlabeled column 3: 29."""@ar .
+
+<source/scope_0001/entry/31> a :ScheduleEntry ;
+    :sourceIdentifier "3." ;
+    :sourceOrder "31"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: 3.
+وصف العملية: كل عمل يستدعي تداول او استعمال البترول او غازاته او
+مشتقاته وكذا أي عمل يستدعي التعرض لتلك المواد صلبة كانت
+او سائلة او غازية.
+وصف المرض: التسمم بالبترول او غاراته او مشتقاته ومضاعفاته.
+Unlabeled column 3: 3."""@ar .
+
+<source/scope_0001/entry/32> a :ScheduleEntry ;
+    :sourceIdentifier "أ." ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: أ.
+وصف العملية: أي عمل يستدعي التعرض لغبار حيث التولد لمادة السيليكا لمادة
+السيليكا او المواد التي تحتوي على مادة السيليكا بنسبة بنسبة
+تزيد على 5% كالعمل في المناجم او المحاجر او نحت او طحنها
+او في صناعة المسندات الحجرية او تلميع المعادن بالرمل أي
+عمليات اخرى تستدعي نفس التعرض.
+وصف المرض: تغبر الرئة (Pneumoconioses)
+Unlabeled column 3: أ."""@ar .
+
+<source/scope_0001/entry/33> a :ScheduleEntry ;
+    :sourceIdentifier ".ب" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .ب
+وصف العملية: أي عمل يستدعي التعرض لغبار الاسبستوس.
+وصف المرض: تغبر الرئة بالاسبستوس (اسبستوسز (Asbestosis)
+Unlabeled column 3: .ب"""@ar .
+
+<source/scope_0001/entry/34> a :ScheduleEntry ;
+    :sourceIdentifier ".ج" ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .ج
+وصف العملية: أي عمل يستدعي التعرض لغبار القطن.
+وصف المرض: تغبر الرئة بغبار القطن . (بسينوسز (Bessinosis)
+Unlabeled column 3: .ج"""@ar .
+
+<source/scope_0001/section/1> a :ScheduleSection ;
+    rdfs:label "المادة 1 من جدول الأمراض الصناعية"@ar ;
+    :sourceIdentifier "1" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :hasScheduleEntry <source/scope_0001/entry/01>,
+        <source/scope_0001/entry/02>,
+        <source/scope_0001/entry/03>,
+        <source/scope_0001/entry/04>,
+        <source/scope_0001/entry/05>,
+        <source/scope_0001/entry/06>,
+        <source/scope_0001/entry/07>,
+        <source/scope_0001/entry/08>,
+        <source/scope_0001/entry/09>,
+        <source/scope_0001/entry/10>,
+        <source/scope_0001/entry/11>,
+        <source/scope_0001/entry/12>,
+        <source/scope_0001/entry/13>,
+        <source/scope_0001/entry/14>,
+        <source/scope_0001/entry/15>,
+        <source/scope_0001/entry/16>,
+        <source/scope_0001/entry/17>,
+        <source/scope_0001/entry/18>,
+        <source/scope_0001/entry/19>,
+        <source/scope_0001/entry/20>,
+        <source/scope_0001/entry/21>,
+        <source/scope_0001/entry/22>,
+        <source/scope_0001/entry/23>,
+        <source/scope_0001/entry/24>,
+        <source/scope_0001/entry/25>,
+        <source/scope_0001/entry/26>,
+        <source/scope_0001/entry/27>,
+        <source/scope_0001/entry/28>,
+        <source/scope_0001/entry/29>,
+        <source/scope_0001/entry/30>,
+        <source/scope_0001/entry/31> ;
+    :hasScheduleSection <source/scope_0001/section/1/section/31> .
+
+<source/scope_0001/section/1/section/31> a :ScheduleSection ;
+    :sourceIdentifier "31" ;
+    :sourceOrder "32"^^xsd:nonNegativeInteger ;
+    :sourceText "Full-width context row (not a column value): . امراض تغير الرئة . 31"@ar ;
+    :hasScheduleEntry <source/scope_0001/entry/32>,
+        <source/scope_0001/entry/33>,
+        <source/scope_0001/entry/34> .
+
+<source/scope_0002/concept/01> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد سلامية الإبهام"@ar ;
+    :supportedBySource <source/scope_0002/entry/01>,
+        schedule:2 ;
+    rdfs:comment "النسبة المئوية: شمال 8، يمين 15؛ تقدير بديل بحسب الجانب، لا نسبتان لحالة واحدة بالضرورة."@ar .
+
+<source/scope_0002/concept/02> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد سلامية ونصف"@ar ;
+    :supportedBySource <source/scope_0002/entry/02>,
+        schedule:2 ;
+    rdfs:comment "ضمن الأطراف العليا: شمال 12%، يمين 15%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/03> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد جميع السلاميات"@ar ;
+    :supportedBySource <source/scope_0002/entry/03>,
+        schedule:2 ;
+    rdfs:comment "ضمن الأطراف العليا: شمال 20%، يمين 25%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/04> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد جميع سلاميات وعظمة مشط الإبهام"@ar ;
+    :supportedBySource <source/scope_0002/entry/04>,
+        schedule:2 ;
+    rdfs:comment "شمال 24%، يمين 30%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/05> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد السبابة"@ar ;
+    :supportedBySource <source/scope_0002/entry/05>,
+        schedule:2 ;
+    rdfs:comment "شمال 12%، يمين 15%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/06> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الوسطى"@ar ;
+    :supportedBySource <source/scope_0002/entry/06>,
+        schedule:2 ;
+    rdfs:comment "شمال 10%، يمين 12%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/07> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد البنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/07>,
+        schedule:2 ;
+    rdfs:comment "شمال 7%، يمين 9%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/08> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الخنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/08>,
+        schedule:2 ;
+    rdfs:comment "شمال 6%، يمين 8%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/09> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الإبهام والسبابة"@ar ;
+    :supportedBySource <source/scope_0002/entry/09>,
+        schedule:2 ;
+    rdfs:comment "شمال 33%، يمين 45%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/10> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد السبابة والوسطى"@ar ;
+    :supportedBySource <source/scope_0002/entry/10>,
+        schedule:2 ;
+    rdfs:comment "شمال 18%، يمين 22%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/11> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الوسطى والبنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/11>,
+        schedule:2 ;
+    rdfs:comment "شمال 15%، يمين 18%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/12> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الخنصر والبنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/12>,
+        schedule:2 ;
+    rdfs:comment "شمال 18%، يمين 22%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/13> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الوسطى والخنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/13>,
+        schedule:2 ;
+    rdfs:comment "شمال 30%، يمين 45%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/14> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الإبهام والبنصر والوسطى"@ar ;
+    :supportedBySource <source/scope_0002/entry/14>,
+        schedule:2 ;
+    rdfs:comment "شمال 33%، يمين 45%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/15> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد البنصر والوسطى والسبابة"@ar ;
+    :supportedBySource <source/scope_0002/entry/15>,
+        schedule:2 ;
+    rdfs:comment "شمال 25%، يمين 35%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/16> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الوسطى والبنصر والخنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/16>,
+        schedule:2 ;
+    rdfs:comment "شمال 27%، يمين 33%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/17> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد السبابة والخنصر والبنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/17>,
+        schedule:2 ;
+    rdfs:comment "شمال 36%، يمين 45%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/18> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الإبهام والسبابة والخنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/18>,
+        schedule:2 ;
+    rdfs:comment "شمال 36%، يمين 45%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/19> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد السبابة والوسطى والخنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/19>,
+        schedule:2 ;
+    rdfs:comment "شمال 33%، يمين 45%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/20> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الإبهام والبنصر والخنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/20>,
+        schedule:2 ;
+    rdfs:comment "شمال 33%، يمين 45%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/21> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد الإبهام والسبابة والوسطى والبنصر"@ar ;
+    :supportedBySource <source/scope_0002/entry/21>,
+        schedule:2 ;
+    rdfs:comment "شمال 45%، يمين 55%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/22> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد جميع الأصابع ما عدا الإبهام"@ar ;
+    :supportedBySource <source/scope_0002/entry/22>,
+        schedule:2 ;
+    rdfs:comment "شمال 45%، يمين 55%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/23> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد جميع الأصابع ما عدا السبابة"@ar ;
+    :supportedBySource <source/scope_0002/entry/23>,
+        schedule:2 ;
+    rdfs:comment "شمال 45%، يمين 55%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/24> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد أصابع اليد جميعها"@ar ;
+    :supportedBySource <source/scope_0002/entry/24>,
+        schedule:2 ;
+    rdfs:comment "شمال 55%، يمين 60%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/25> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد اليد جميعها"@ar ;
+    :supportedBySource <source/scope_0002/entry/25>,
+        schedule:2 ;
+    rdfs:comment "شمال 60%، يمين 65%، بحسب الجانب."@ar .
+
+<source/scope_0002/concept/26> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد لغاية ثلاثة أسنان"@ar ;
+    :supportedBySource <source/scope_0002/entry/26>,
+        schedule:2 ;
+    rdfs:comment "الخلية المدمجة تذكر «صفره% - 5%»؛ لا توزع على الشمال واليمين ولا تحول إلى نسبة دقيقة."@ar .
+
+<source/scope_0002/concept/27> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد نصف الأسنان مع إمكان طقم صناعي"@ar ;
+    :supportedBySource <source/scope_0002/entry/27>,
+        schedule:2 ;
+    rdfs:comment "10% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/28> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد نصف الأسنان مع عدم إمكان طقم صناعي"@ar ;
+    :supportedBySource <source/scope_0002/entry/28>,
+        schedule:2 ;
+    rdfs:comment "25% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/29> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد جميع الأسنان مع إمكان طقم صناعي"@ar ;
+    :supportedBySource <source/scope_0002/entry/29>,
+        schedule:2 ;
+    rdfs:comment "15% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/30> a :LaborDomainConcept ;
+    rdfs:label "تقدير حالة جميع الأسنان مع عدم إمكان طقم صناعي"@ar ;
+    :supportedBySource <source/scope_0002/entry/30>,
+        schedule:2 ;
+    rdfs:comment "النص «فقط الاسنان جميعها»؛ النطاق 40% - 50% في خلية مدمجة، دون تصحيح لفظ المصدر أو تخصيص جانب."@ar .
+
+<source/scope_0002/concept/31> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز إصابة الفك العلوي وتشوه الأنف بحسب الأنسجة الرخوة"@ar ;
+    :supportedBySource <source/scope_0002/entry/31>,
+        schedule:2 ;
+    rdfs:comment "80% - 90% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/32> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز إصابة الفك العلوي مع تشوه الوجه"@ar ;
+    :supportedBySource <source/scope_0002/entry/32>,
+        schedule:2 ;
+    rdfs:comment "90% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/33> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز إصابة الفك السفلي مع تشوه الوجه"@ar ;
+    :supportedBySource <source/scope_0002/entry/33>,
+        schedule:2 ;
+    rdfs:comment "60% - 80% لإصابة الفك السفلي بأكمله أو عندما لا يبقى خلاف الفرع المساعد، بحسب النص؛ خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/34> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز الفك العلوي عند عدم إمكان المضغ"@ar ;
+    :supportedBySource <source/scope_0002/entry/34>,
+        schedule:2 ;
+    rdfs:comment "40% - 50% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/35> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز الفك العلوي مع مضغ ممكن محدود"@ar ;
+    :supportedBySource <source/scope_0002/entry/35>,
+        schedule:2 ;
+    rdfs:comment "10% - 20% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/36> a :LaborDomainConcept ;
+    rdfs:label "تقدير عجز فقد بسقف الحلق"@ar ;
+    :supportedBySource <source/scope_0002/entry/36>,
+        schedule:2 ;
+    rdfs:comment "10% - 30% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/37> a :LaborDomainConcept ;
+    rdfs:label "تقدير حالة سقف الحلق المتحسنة بالعلاج الجراحي"@ar ;
+    :supportedBySource <source/scope_0002/entry/37>,
+        schedule:2 ;
+    rdfs:comment "النص «فقط بسقف الحلق بتحسن بالعلاج الجراحي»؛ «صفر - 10%» في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/38> a :LaborDomainConcept ;
+    rdfs:label "تقدير حالة سقف الحلق المتصل بالحفرة الأنفية مع تشوه الوجه"@ar ;
+    :supportedBySource <source/scope_0002/entry/38>,
+        schedule:2 ;
+    rdfs:comment "النص يبدأ بلفظ «فقط»؛ 30% - 50% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/39> a :LaborDomainConcept ;
+    rdfs:label "تقدير فقد سقف الحلق المتصل بالحفرة الأنفية والمتحسن بالعلاج"@ar ;
+    :supportedBySource <source/scope_0002/entry/39>,
+        schedule:2 ;
+    rdfs:comment "10% - 40% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/concept/40> a :LaborDomainConcept ;
+    rdfs:label "تقدير فقد سقف الحلق المتصل بالحفرة الأنفية وجيب الهواء الفكي"@ar ;
+    :supportedBySource <source/scope_0002/entry/40>,
+        schedule:2 ;
+    rdfs:comment "30% - 40% في خلية مدمجة غير مخصصة لجانب."@ar .
+
+<source/scope_0002/entry/01> a :ScheduleEntry ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 8
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد سلامية الابهام"""@ar .
+
+<source/scope_0002/entry/02> a :ScheduleEntry ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 12
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد سلامية ونصف"""@ar .
+
+<source/scope_0002/entry/03> a :ScheduleEntry ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 20
+النسبة المئوية / يمين: 25
+الاطراف / عضو او جزء من العضو: فقد جميع السلاميات"""@ar .
+
+<source/scope_0002/entry/04> a :ScheduleEntry ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 24
+النسبة المئوية / يمين: 30
+الاطراف / عضو او جزء من العضو: فقد جميع سلاميات وعظمة مشط الابهام"""@ar .
+
+<source/scope_0002/entry/05> a :ScheduleEntry ;
+    :sourceOrder "5"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 12
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد السبابة"""@ar .
+
+<source/scope_0002/entry/06> a :ScheduleEntry ;
+    :sourceOrder "6"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 10
+النسبة المئوية / يمين: 12
+الاطراف / عضو او جزء من العضو: فقد الوسطى"""@ar .
+
+<source/scope_0002/entry/07> a :ScheduleEntry ;
+    :sourceOrder "7"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 7
+النسبة المئوية / يمين: 9
+الاطراف / عضو او جزء من العضو: فقد البنصر"""@ar .
+
+<source/scope_0002/entry/08> a :ScheduleEntry ;
+    :sourceOrder "8"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 6
+النسبة المئوية / يمين: 8
+الاطراف / عضو او جزء من العضو: فقد الخنصر"""@ar .
+
+<source/scope_0002/entry/09> a :ScheduleEntry ;
+    :sourceOrder "9"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة"""@ar .
+
+<source/scope_0002/entry/10> a :ScheduleEntry ;
+    :sourceOrder "10"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 18
+النسبة المئوية / يمين: 22
+الاطراف / عضو او جزء من العضو: فقد السبابة والوسطى"""@ar .
+
+<source/scope_0002/entry/11> a :ScheduleEntry ;
+    :sourceOrder "11"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 15
+النسبة المئوية / يمين: 18
+الاطراف / عضو او جزء من العضو: فقد الوسطى والبنصر"""@ar .
+
+<source/scope_0002/entry/12> a :ScheduleEntry ;
+    :sourceOrder "12"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 18
+النسبة المئوية / يمين: 22
+الاطراف / عضو او جزء من العضو: فقد الخنصر والبنصر"""@ar .
+
+<source/scope_0002/entry/13> a :ScheduleEntry ;
+    :sourceOrder "13"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 30
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الوسطى والخنصر"""@ar .
+
+<source/scope_0002/entry/14> a :ScheduleEntry ;
+    :sourceOrder "14"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والبنصر والوسطى"""@ar .
+
+<source/scope_0002/entry/15> a :ScheduleEntry ;
+    :sourceOrder "15"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 25
+النسبة المئوية / يمين: 35
+الاطراف / عضو او جزء من العضو: فقد البنصر والوسطى والسبابة"""@ar .
+
+<source/scope_0002/entry/16> a :ScheduleEntry ;
+    :sourceOrder "16"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 27
+النسبة المئوية / يمين: 33
+الاطراف / عضو او جزء من العضو: فقد الوسطى والبنصر والخنصر"""@ar .
+
+<source/scope_0002/entry/17> a :ScheduleEntry ;
+    :sourceOrder "17"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 36
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد السبابة والخنصر والبنصر"""@ar .
+
+<source/scope_0002/entry/18> a :ScheduleEntry ;
+    :sourceOrder "18"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 36
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة والخنصر"""@ar .
+
+<source/scope_0002/entry/19> a :ScheduleEntry ;
+    :sourceOrder "19"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد السبابة والوسطى والخنصر"""@ar .
+
+<source/scope_0002/entry/20> a :ScheduleEntry ;
+    :sourceOrder "20"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والبنصر والخنصر"""@ar .
+
+<source/scope_0002/entry/21> a :ScheduleEntry ;
+    :sourceOrder "21"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة والوسطى والبنصر"""@ar .
+
+<source/scope_0002/entry/22> a :ScheduleEntry ;
+    :sourceOrder "22"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد جميع الاصابع ما عدا الابهام"""@ar .
+
+<source/scope_0002/entry/23> a :ScheduleEntry ;
+    :sourceOrder "23"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد جميع الاصابع ما عدا السبابة"""@ar .
+
+<source/scope_0002/entry/24> a :ScheduleEntry ;
+    :sourceOrder "24"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 55
+النسبة المئوية / يمين: 60
+الاطراف / عضو او جزء من العضو: فقد اصابع اليد جميعها"""@ar .
+
+<source/scope_0002/entry/25> a :ScheduleEntry ;
+    :sourceOrder "25"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+النسبة المئوية / شمال: 60
+النسبة المئوية / يمين: 65
+الاطراف / عضو او جزء من العضو: فقد اليد جميعها"""@ar .
+
+<source/scope_0002/entry/26> a :ScheduleEntry ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): صفره% - 5%
+الاطراف / عضو او جزء من العضو: فقد لغاية ثلاثة اسنان"""@ar .
+
+<source/scope_0002/entry/27> a :ScheduleEntry ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 10%
+الاطراف / عضو او جزء من العضو: فقد نصف الاسنان مع امكان تركيب طقم صناعي"""@ar .
+
+<source/scope_0002/entry/28> a :ScheduleEntry ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 25%
+الاطراف / عضو او جزء من العضو: فقد نصف الاسنان مع عدم امكان تركيب طقم صناعي"""@ar .
+
+<source/scope_0002/entry/29> a :ScheduleEntry ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 15%
+الاطراف / عضو او جزء من العضو: فقد الاسنان جميعها مع امكان تركيب طقم صناعي"""@ar .
+
+<source/scope_0002/entry/30> a :ScheduleEntry ;
+    :sourceOrder "5"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 40% - 50%
+الاطراف / عضو او جزء من العضو: فقط الاسنان جميعها مع عدم امكان تركيب طقم صناعي"""@ar .
+
+<source/scope_0002/entry/31> a :ScheduleEntry ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 80% - 90%
+الاطراف / عضو او جزء من العضو: اصابة الفك العلوي وتشوه الانف ( حسب حالة الانسجة الرخوة )"""@ar .
+
+<source/scope_0002/entry/32> a :ScheduleEntry ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 90%
+الاطراف / عضو او جزء من العضو: اصابة الفك العلوي مع تشوه الوجه"""@ar .
+
+<source/scope_0002/entry/33> a :ScheduleEntry ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 60% - 80%
+الاطراف / عضو او جزء من العضو: اصابة الفك السفلي باكمله او عندما لا يبقى خلاف الفرع المساعد مع تشوه الوجه"""@ar .
+
+<source/scope_0002/entry/34> a :ScheduleEntry ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 40% - 50%
+الاطراف / عضو او جزء من العضو: المضغ غير ممكن"""@ar .
+
+<source/scope_0002/entry/35> a :ScheduleEntry ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 10% - 20%
+الاطراف / عضو او جزء من العضو: المضغ ممكن ولكنه محدود"""@ar .
+
+<source/scope_0002/entry/36> a :ScheduleEntry ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 10% - 30%
+الاطراف / عضو او جزء من العضو: فقد بسقف الحلق"""@ar .
+
+<source/scope_0002/entry/37> a :ScheduleEntry ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): صفر - 10%
+الاطراف / عضو او جزء من العضو: فقط بسقف الحلق بتحسن بالعلاج الجراحي"""@ar .
+
+<source/scope_0002/entry/38> a :ScheduleEntry ;
+    :sourceOrder "5"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 30% - 50%
+الاطراف / عضو او جزء من العضو: فقط بسقف الحلق متصل بالحفرة الانفية مع تشوه بالوجه"""@ar .
+
+<source/scope_0002/entry/39> a :ScheduleEntry ;
+    :sourceOrder "6"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 10% - 40%
+الاطراف / عضو او جزء من العضو: فقد بسقف الحلق متصل بالحفرة الانفية بتحسن بالعلاج"""@ar .
+
+<source/scope_0002/entry/40> a :ScheduleEntry ;
+    :sourceOrder "7"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Merged cell across النسبة المئوية / شمال | النسبة المئوية / يمين (do not assign to individual columns): 30% - 40%
+الاطراف / عضو او جزء من العضو: فقد بسقف الحلق متصل بالحفرة الانفية وجيب الهواء الفكي"""@ar .
+
+<source/scope_0002/section/1> a :ScheduleSection ;
+    rdfs:label "الأطراف العليا: اليد والساعد والعضد"@ar ;
+    :sourceIdentifier "1" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """المادة 1
+
+قائمة بالاصابات المهنية وتقدير نسب العجز الذي ينشا عنها
+
+المنشور على الصفحة 1220 من عدد الجريدة الرسمية رقم 4113 بتاريخ 16/4/1996
+
+Full-width context row (not a column value): ( الاطراف العليا اليد والساعد والعضد)
+
+Row:
+النسبة المئوية / شمال: 8
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد سلامية الابهام
+
+Row:
+النسبة المئوية / شمال: 12
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد سلامية ونصف
+
+Row:
+النسبة المئوية / شمال: 20
+النسبة المئوية / يمين: 25
+الاطراف / عضو او جزء من العضو: فقد جميع السلاميات
+
+Row:
+النسبة المئوية / شمال: 24
+النسبة المئوية / يمين: 30
+الاطراف / عضو او جزء من العضو: فقد جميع سلاميات وعظمة مشط الابهام
+
+Row:
+النسبة المئوية / شمال: 12
+النسبة المئوية / يمين: 15
+الاطراف / عضو او جزء من العضو: فقد السبابة
+
+Row:
+النسبة المئوية / شمال: 10
+النسبة المئوية / يمين: 12
+الاطراف / عضو او جزء من العضو: فقد الوسطى
+
+Row:
+النسبة المئوية / شمال: 7
+النسبة المئوية / يمين: 9
+الاطراف / عضو او جزء من العضو: فقد البنصر
+
+Row:
+النسبة المئوية / شمال: 6
+النسبة المئوية / يمين: 8
+الاطراف / عضو او جزء من العضو: فقد الخنصر
+
+Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة
+
+Row:
+النسبة المئوية / شمال: 18
+النسبة المئوية / يمين: 22
+الاطراف / عضو او جزء من العضو: فقد السبابة والوسطى
+
+Row:
+النسبة المئوية / شمال: 15
+النسبة المئوية / يمين: 18
+الاطراف / عضو او جزء من العضو: فقد الوسطى والبنصر
+
+Row:
+النسبة المئوية / شمال: 18
+النسبة المئوية / يمين: 22
+الاطراف / عضو او جزء من العضو: فقد الخنصر والبنصر
+
+Row:
+النسبة المئوية / شمال: 30
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الوسطى والخنصر
+
+Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والبنصر والوسطى
+
+Row:
+النسبة المئوية / شمال: 25
+النسبة المئوية / يمين: 35
+الاطراف / عضو او جزء من العضو: فقد البنصر والوسطى والسبابة
+
+Row:
+النسبة المئوية / شمال: 27
+النسبة المئوية / يمين: 33
+الاطراف / عضو او جزء من العضو: فقد الوسطى والبنصر والخنصر
+
+Row:
+النسبة المئوية / شمال: 36
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد السبابة والخنصر والبنصر
+
+Row:
+النسبة المئوية / شمال: 36
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة والخنصر
+
+Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد السبابة والوسطى والخنصر
+
+Row:
+النسبة المئوية / شمال: 33
+النسبة المئوية / يمين: 45
+الاطراف / عضو او جزء من العضو: فقد الابهام والبنصر والخنصر
+
+Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد الابهام والسبابة والوسطى والبنصر
+
+Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد جميع الاصابع ما عدا الابهام
+
+Row:
+النسبة المئوية / شمال: 45
+النسبة المئوية / يمين: 55
+الاطراف / عضو او جزء من العضو: فقد جميع الاصابع ما عدا السبابة
+
+Row:
+النسبة المئوية / شمال: 55
+النسبة المئوية / يمين: 60
+الاطراف / عضو او جزء من العضو: فقد اصابع اليد جميعها
+
+Row:
+النسبة المئوية / شمال: 60
+النسبة المئوية / يمين: 65
+الاطراف / عضو او جزء من العضو: فقد اليد جميعها"""@ar ;
+    :hasScheduleEntry <source/scope_0002/entry/01>,
+        <source/scope_0002/entry/02>,
+        <source/scope_0002/entry/03>,
+        <source/scope_0002/entry/04>,
+        <source/scope_0002/entry/05>,
+        <source/scope_0002/entry/06>,
+        <source/scope_0002/entry/07>,
+        <source/scope_0002/entry/08>,
+        <source/scope_0002/entry/09>,
+        <source/scope_0002/entry/10>,
+        <source/scope_0002/entry/11>,
+        <source/scope_0002/entry/12>,
+        <source/scope_0002/entry/13>,
+        <source/scope_0002/entry/14>,
+        <source/scope_0002/entry/15>,
+        <source/scope_0002/entry/16>,
+        <source/scope_0002/entry/17>,
+        <source/scope_0002/entry/18>,
+        <source/scope_0002/entry/19>,
+        <source/scope_0002/entry/20>,
+        <source/scope_0002/entry/21>,
+        <source/scope_0002/entry/22>,
+        <source/scope_0002/entry/23>,
+        <source/scope_0002/entry/24>,
+        <source/scope_0002/entry/25> .
+
+<source/scope_0002/section/14> a :ScheduleSection ;
+    rdfs:label "الأسنان"@ar ;
+    :sourceIdentifier "14" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :hasScheduleEntry <source/scope_0002/entry/26>,
+        <source/scope_0002/entry/27>,
+        <source/scope_0002/entry/28>,
+        <source/scope_0002/entry/29>,
+        <source/scope_0002/entry/30> .
+
+<source/scope_0002/section/15> a :ScheduleSection ;
+    rdfs:label "الوجه: تشوهات الوجه"@ar ;
+    :sourceIdentifier "15" ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :hasScheduleEntry <source/scope_0002/entry/31>,
+        <source/scope_0002/entry/32>,
+        <source/scope_0002/entry/33> .
+
+<source/scope_0002/section/16> a :ScheduleSection ;
+    rdfs:label "الفك العلوي"@ar ;
+    :sourceIdentifier "16" ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :hasScheduleEntry <source/scope_0002/entry/34>,
+        <source/scope_0002/entry/35>,
+        <source/scope_0002/entry/36>,
+        <source/scope_0002/entry/37>,
+        <source/scope_0002/entry/38>,
+        <source/scope_0002/entry/39>,
+        <source/scope_0002/entry/40> .
+
+<source/scope_0003/concept/condition/1> a :LegalCondition ;
+    rdfs:label "أرملة أو أرامل أو زوج مستحق مع أكثر من ولد"@ar ;
+    :resultsIn <source/scope_0003/concept/share/1> ;
+    :supportedBySource <source/scope_0003/entry/1> .
+
+<source/scope_0003/concept/condition/10> a :LegalCondition ;
+    rdfs:label "أكثر من أخ أو أخت دون أرملة أو زوج مستحق أو أولاد أو والدين"@ar ;
+    :resultsIn <source/scope_0003/concept/share/10> ;
+    :supportedBySource <source/scope_0003/entry/10> .
+
+<source/scope_0003/concept/condition/2> a :LegalCondition ;
+    rdfs:label "أرملة أو أرامل أو زوج مستحق وولد واحد ووالدان"@ar ;
+    :resultsIn <source/scope_0003/concept/share/2> ;
+    :supportedBySource <source/scope_0003/entry/2> .
+
+<source/scope_0003/concept/condition/3> a :LegalCondition ;
+    rdfs:label "أرملة أو أرمل أو زوج مستحق وولد واحد"@ar ;
+    :resultsIn <source/scope_0003/concept/share/3> ;
+    :supportedBySource <source/scope_0003/entry/3> .
+
+<source/scope_0003/concept/condition/4> a :LegalCondition ;
+    rdfs:label "أرملة أو أرمل أو زوج مستحق وأكثر من ولد ووالدان"@ar ;
+    :resultsIn <source/scope_0003/concept/share/4> ;
+    :supportedBySource <source/scope_0003/entry/4> .
+
+<source/scope_0003/concept/condition/5> a :LegalCondition ;
+    rdfs:label "حالة المستحقين المسماة أرمل أو أرامل أو زوج مستحق"@ar ;
+    :resultsIn <source/scope_0003/concept/share/5> ;
+    :supportedBySource <source/scope_0003/entry/5> .
+
+<source/scope_0003/concept/condition/6> a :LegalCondition ;
+    rdfs:label "أكثر من ولد ووالدان دون أرملة أو زوج مستحق"@ar ;
+    :resultsIn <source/scope_0003/concept/share/6> ;
+    :supportedBySource <source/scope_0003/entry/6> .
+
+<source/scope_0003/concept/condition/7> a :LegalCondition ;
+    rdfs:label "ولد واحد ووالدان دون أرملة أو زوج مستحق"@ar ;
+    :resultsIn <source/scope_0003/concept/share/7> ;
+    :supportedBySource <source/scope_0003/entry/7> .
+
+<source/scope_0003/concept/condition/8> a :LegalCondition ;
+    rdfs:label "والدان مع عدم وجود أرملة أو زوج مستحق"@ar ;
+    :resultsIn <source/scope_0003/concept/share/8> ;
+    :supportedBySource <source/scope_0003/entry/8> .
+
+<source/scope_0003/concept/condition/9> a :LegalCondition ;
+    rdfs:label "أخ أو أخت دون أرملة أو زوج مستحق أو أولاد أو والدين"@ar ;
+    :resultsIn <source/scope_0003/concept/share/9> ;
+    :supportedBySource <source/scope_0003/entry/9> .
+
+<source/scope_0003/concept/note-1-condition> a :LegalCondition ;
+    rdfs:label "زواج الأرملة أو وفاتها بعد استحقاق المعاش أو وفاة الزوج المستحق"@ar ;
+    :resultsIn <source/scope_0003/concept/note-1-effect> ;
+    :supportedBySource <source/scope_0003/note/1> .
+
+<source/scope_0003/concept/note-1-effect> a :LegalConsequence ;
+    rdfs:label "أيلولة نصيب الأرملة أو الزوج المتوفى إلى الأولاد بشروطها"@ar ;
+    :supportedBySource <source/scope_0003/note/1>,
+        schedule:3 ;
+    rdfs:comment "إلى أولاد صاحب المعاش الذين يتقاضون معاشات وقت زواج الأرملة أو وفاتها، بالتساوي، دون تجاوز مجموع المستحق لهم نسب الحالة 6؛ يسري على الزوج المستحق عند وفاته، لا عند زواجه بحسب النص."@ar ;
+    skos:altLabel "إعادة توزيع نصيب الأرملة بعد الزواج أو الوفاة"@ar .
+
+<source/scope_0003/concept/note-2-condition> a :LegalCondition ;
+    rdfs:label "نقص نصيب الوالدين بالحالة الرابعة عن السدس نتيجة دخل"@ar ;
+    :resultsIn <source/scope_0003/concept/note-2-effect> ;
+    :supportedBySource <source/scope_0003/note/2> .
+
+<source/scope_0003/concept/note-2-effect> a :LegalConsequence ;
+    rdfs:label "رد باقي نصيب الوالدين إلى الأرملة بسبب الدخل"@ar ;
+    :supportedBySource <source/scope_0003/note/2>,
+        schedule:3 ;
+    rdfs:comment "يطبق عند نقص ما يمنح للوالدين في الحالة 4 عن السدس نتيجة وجود دخل."@ar ;
+    skos:altLabel "أثر دخل الوالدين على نصيب الأرملة في الحالة الرابعة"@ar .
+
+<source/scope_0003/concept/note-3a-condition> a :LegalCondition ;
+    rdfs:label "وفاة أحد الوالدين في الحالة الرابعة مع بقاء الأرملة غير متزوجة"@ar ;
+    :resultsIn <source/scope_0003/concept/note-3a-effect> ;
+    :supportedBySource <source/scope_0003/note/3> .
+
+<source/scope_0003/concept/note-3a-effect> a :LegalConsequence ;
+    rdfs:label "أيلولة نصيب الوالد المتوفى إلى الأرملة بالحالة الرابعة"@ar ;
+    :supportedBySource <source/scope_0003/note/3>,
+        schedule:3 .
+
+<source/scope_0003/concept/note-3b-condition> a :LegalCondition ;
+    rdfs:label "وفاة أحد الوالدين بالحالة الرابعة مع وفاة الأرملة أو زواجها"@ar ;
+    :resultsIn <source/scope_0003/concept/note-3b-effect> ;
+    :supportedBySource <source/scope_0003/note/3> .
+
+<source/scope_0003/concept/note-3b-effect> a :LegalConsequence ;
+    rdfs:label "أيلولة نصيب الوالد المتوفى للأولاد بسقف نسب الحالة السادسة"@ar ;
+    :supportedBySource <source/scope_0003/note/3>,
+        schedule:3 ;
+    rdfs:comment "إذا كانت الأرملة قد توفيت أو تزوجت، دون تجاوز مجموع المستحق للأولاد نسب الحالة 6."@ar .
+
+<source/scope_0003/concept/share/1> a :LegalConsequence ;
+    rdfs:label "نصف المعاش للأولاد ونصفه في عمود الأرامل بالحالة الأولى"@ar ;
+    :supportedBySource <source/scope_0003/entry/1>,
+        schedule:3 ;
+    rdfs:comment "توزيع الحالة المحددة في الصف؛ لا تعني الخلايا الفارغة صفرا أو عدم وجود مستحق."@ar .
+
+<source/scope_0003/concept/share/10> a :LegalConsequence ;
+    rdfs:label "ثلث المعاش للإخوة بالتساوي في الحالة العاشرة"@ar ;
+    :supportedBySource <source/scope_0003/entry/10>,
+        schedule:3 .
+
+<source/scope_0003/concept/share/2> a :LegalConsequence ;
+    rdfs:label "أنصبة المعاش مع ولد واحد ووالدين وزوج مستحق أو أرامل"@ar ;
+    :supportedBySource <source/scope_0003/entry/2>,
+        schedule:3 ;
+    rdfs:comment "الأولاد ثلث، وعمود الأرامل نصف، والوالدان سدس للواحد أو الاثنين بحسب النص؛ لا تفترض الخلايا الفارغة صفرا."@ar .
+
+<source/scope_0003/concept/share/3> a :LegalConsequence ;
+    rdfs:label "ثلث المعاش للأولاد ونصفه في عمود الأرامل بالحالة الثالثة"@ar ;
+    :supportedBySource <source/scope_0003/entry/3>,
+        schedule:3 ;
+    rdfs:comment "لا يستنتج توزيع الجزء غير المبين أو معنى صفري للخلايا الفارغة."@ar .
+
+<source/scope_0003/concept/share/4> a :LegalConsequence ;
+    rdfs:label "أنصبة المعاش مع أكثر من ولد ووالدين وزوج مستحق أو أرملة"@ar ;
+    :supportedBySource <source/scope_0003/entry/4>,
+        schedule:3 ;
+    rdfs:comment "الأولاد نصف، وعمود الأرامل ثلث، وخلية الوالدين «سدس للواحد مستحقين او الاثنين»؛ تحفظ الصياغة دون إصلاح افتراضي، مع ملاحظتي الجدول 2 و3."@ar .
+
+<source/scope_0003/concept/share/5> a :LegalConsequence ;
+    rdfs:label "نصف بعمود الأرامل وسدس لكل والد بالحالة الخامسة"@ar ;
+    :supportedBySource <source/scope_0003/entry/5>,
+        schedule:3 ;
+    rdfs:comment "تحفظ دلالة الصف كما وردت دون إضافة شرط انعدام الأولاد أو الإخوة استنادا للخلايا الفارغة."@ar .
+
+<source/scope_0003/concept/share/6> a :LegalConsequence ;
+    rdfs:label "ثلاثة أرباع للأولاد وسدس للوالدين في الحالة السادسة"@ar ;
+    :supportedBySource <source/scope_0003/entry/6>,
+        schedule:3 ;
+    rdfs:comment "الأولاد 3/4، والوالدان سدس للواحد أو الاثنين بحسب النص؛ لا تملأ بقية الأنصبة حسابيا."@ar .
+
+<source/scope_0003/concept/share/7> a :LegalConsequence ;
+    rdfs:label "نصف للولد وسدس لكل والد في الحالة السابعة"@ar ;
+    :supportedBySource <source/scope_0003/entry/7>,
+        schedule:3 .
+
+<source/scope_0003/concept/share/8> a :LegalConsequence ;
+    rdfs:label "ثلث المعاش للوالدين في الحالة الثامنة"@ar ;
+    :supportedBySource <source/scope_0003/entry/8>,
+        schedule:3 ;
+    rdfs:comment "لا يضيف الصف شرط انعدام الأولاد من خلية فارغة."@ar .
+
+<source/scope_0003/concept/share/9> a :LegalConsequence ;
+    rdfs:label "سدس المعاش للأخ أو الأخت في الحالة التاسعة"@ar ;
+    :supportedBySource <source/scope_0003/entry/9>,
+        schedule:3 .
+
+<source/scope_0003/entry/1> a :ScheduleEntry ;
+    :sourceIdentifier ".1" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .1
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: [empty cell]
+الانصبة المستحقة في المعاش / الاولاد: 1/2 (نصف)
+الانصبة المستحقة في المعاش / الارامل: 1/2 (نصف)
+الانصبة المستحقة في المعاش / المستحقون: ارملة او ارامل او زوج مستحق واكثر من ولد
+رقم / الحالة: .1"""@ar .
+
+<source/scope_0003/entry/10> a :ScheduleEntry ;
+    :sourceIdentifier ".10" ;
+    :sourceOrder "10"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .10
+الانصبة المستحقة في المعاش / الاخوة: 1/3 ثلث
+.بالتساوي
+الانصبة المستحقة في المعاش / الوالدان: [empty cell]
+الانصبة المستحقة في المعاش / الاولاد: [empty cell]
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: اكثر من اخ او اخت مع عدم وجود ارملة او
+زوج مستحق ولا اولاد ولا والدين
+رقم / الحالة: .10"""@ar .
+
+<source/scope_0003/entry/2> a :ScheduleEntry ;
+    :sourceIdentifier ".2" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .2
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس للواحد او
+الاثنين
+الانصبة المستحقة في المعاش / الاولاد: 1/3 (ثلث)
+الانصبة المستحقة في المعاش / الارامل: 1/2 (نصف)
+الانصبة المستحقة في المعاش / المستحقون: ارملة او ارامل او زوج مستحق وولد واحد
+ووالدين
+رقم / الحالة: .2"""@ar .
+
+<source/scope_0003/entry/3> a :ScheduleEntry ;
+    :sourceIdentifier ".3" ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .3
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: [empty cell]
+الانصبة المستحقة في المعاش / الاولاد: 1/3 (ثلث)
+الانصبة المستحقة في المعاش / الارامل: 1/2 (نصف)
+الانصبة المستحقة في المعاش / المستحقون: ارملة او ارمل او زوج مستحق وولد واحد
+رقم / الحالة: .3"""@ar .
+
+<source/scope_0003/entry/4> a :ScheduleEntry ;
+    :sourceIdentifier ".4" ;
+    :sourceOrder "4"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .4
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس للواحد
+مستحقين او الاثنين
+الانصبة المستحقة في المعاش / الاولاد: 1/2 (نصف)
+الانصبة المستحقة في المعاش / الارامل: 1/3 (ثلث)
+الانصبة المستحقة في المعاش / المستحقون: ارملة او ارمل او زوج مستحق واكثر من ولد
+ووالدين
+رقم / الحالة: .4"""@ar .
+
+<source/scope_0003/entry/5> a :ScheduleEntry ;
+    :sourceIdentifier ".5" ;
+    :sourceOrder "5"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .5
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس لكل منهما
+الانصبة المستحقة في المعاش / الاولاد: [empty cell]
+الانصبة المستحقة في المعاش / الارامل: 1/2 (نصف)
+الانصبة المستحقة في المعاش / المستحقون: ارمل او ارامل او زوج مستحق
+رقم / الحالة: .5"""@ar .
+
+<source/scope_0003/entry/6> a :ScheduleEntry ;
+    :sourceIdentifier ".6" ;
+    :sourceOrder "6"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .6
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس للواحد او
+الاثنين
+الانصبة المستحقة في المعاش / الاولاد: 3/4 .ارباغ
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: اكثر من ولد ووالدين مع عدم وجود ارملة او
+زوج مستحق
+رقم / الحالة: .6"""@ar .
+
+<source/scope_0003/entry/7> a :ScheduleEntry ;
+    :sourceIdentifier ".7" ;
+    :sourceOrder "7"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .7
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: سدس لكل منهما
+الانصبة المستحقة في المعاش / الاولاد: 1/2 (.نصف)
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: ولد واحد ووالدين مع عدم وجود ارملة او
+زوج مستحق
+رقم / الحالة: .7"""@ar .
+
+<source/scope_0003/entry/8> a :ScheduleEntry ;
+    :sourceIdentifier ".8" ;
+    :sourceOrder "8"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .8
+الانصبة المستحقة في المعاش / الاخوة: [empty cell]
+الانصبة المستحقة في المعاش / الوالدان: 1/3 (.ثلث)
+الانصبة المستحقة في المعاش / الاولاد: [empty cell]
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: والدان مع عدم وجود ارملة او زوج مستحق
+رقم / الحالة: .8"""@ar .
+
+<source/scope_0003/entry/9> a :ScheduleEntry ;
+    :sourceIdentifier ".9" ;
+    :sourceOrder "9"^^xsd:nonNegativeInteger ;
+    :sourceText """Row:
+Source row identifier: .9
+الانصبة المستحقة في المعاش / الاخوة: 1/6 سدس
+الانصبة المستحقة في المعاش / الوالدان: [empty cell]
+الانصبة المستحقة في المعاش / الاولاد: [empty cell]
+الانصبة المستحقة في المعاش / الارامل: [empty cell]
+الانصبة المستحقة في المعاش / المستحقون: اخ او اخت مع عدم وجود ارملة او زوج
+مستحق ولا اولاد ولا والدين .
+رقم / الحالة: .9"""@ar .
+
+<source/scope_0003/note/1> a :ScheduleNote ;
+    :sourceIdentifier "1" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :sourceText """1. في حالة زواج او وفاة ارملة بعد استحقاقها معاشا يؤول نصيبها الى اولاد صاحب المعاش الذي يقاضون معاشات وقت زواجها او
+وفاتها ويوزع بينهم بالتساوي ويشترط الا يجاوز مجموع المستحق لهم النسب الموضحة بالحالة رقم (6) ويسري هذا الحكم على الزوج
+المستحق في حالة وفاته ."""@ar ;
+    :referencesSource <source/scope_0003/entry/6> .
+
+<source/scope_0003/note/2> a :ScheduleNote ;
+    :sourceIdentifier "2" ;
+    :sourceOrder "2"^^xsd:nonNegativeInteger ;
+    :sourceText "2. اذا قل ما يمنح للوالدين في حالة رقم (4) عن السدس نتيجة وجود دخل يرد الباقي الى الارملة ."@ar ;
+    :referencesSource <source/scope_0003/entry/4> .
+
+<source/scope_0003/note/3> a :ScheduleNote ;
+    :sourceIdentifier "3" ;
+    :sourceOrder "3"^^xsd:nonNegativeInteger ;
+    :sourceText """3. عند وفاة احد الوالدين في الحالة رقم (4) يؤول نصيبه الى الارملة فاذا كانت قد توفيت او تزوجت آل هذا النصيب الى الاولاد على الا
+يجاوز مجموع المستحق لهم النسب الموضحة بالحالة رقم (6)."""@ar ;
+    :referencesSource <source/scope_0003/entry/4>,
+        <source/scope_0003/entry/6> .
+
+<source/scope_0003/section/1> a :ScheduleSection ;
+    rdfs:label "المادة 1 من جدول الأنصبة"@ar ;
+    :sourceIdentifier "1" ;
+    :sourceOrder "1"^^xsd:nonNegativeInteger ;
+    :hasScheduleEntry <source/scope_0003/entry/10>,
+        <source/scope_0003/entry/1>,
+        <source/scope_0003/entry/2>,
+        <source/scope_0003/entry/3>,
+        <source/scope_0003/entry/4>,
+        <source/scope_0003/entry/5>,
+        <source/scope_0003/entry/6>,
+        <source/scope_0003/entry/7>,
+        <source/scope_0003/entry/8>,
+        <source/scope_0003/entry/9> .
+
+source:social-security-law a :Law ;
+    rdfs:label "قانون الضمان الاجتماعي المعمول به"@ar .

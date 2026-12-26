@@ -1,0 +1,1716 @@
+{
+  "name": "Legal GraphRAG pilot 20 — PDF-grounded benchmark",
+  "version": "1.0",
+  "description": "20 Arabic questions from the supplied partial law and tables. Ground truth derived from PDF, paths and source URIs checked against frozen pilot TTL. Research draft requiring independent legal-review sign-off; evaluates supplied corpus, not current law.",
+  "expected_kg_fingerprint": "f4c2f5b887d1951cf8fa87fa68a96b3d5ad38bfa2a052fdf04de110590878184",
+  "input": {
+    "pdf_filename": "merged_law_with_tables_organized (1) (1).pdf",
+    "pdf_sha256": "e8e9db04a49d80203bcb6b85e17c6c033cabb8e69e5058884f60de6ce4e6d1b5",
+    "kg_path": "data/pilot/combined.ttl",
+    "kg_sha256": "af50b182f8fcdddec7336343c47119ab5b0a4e7e8afaae367d94823f25d5a005",
+    "reviewed_profile_path": "data/pilot/profile_combined.json",
+    "pdf_physical_pages": 10,
+    "article_text_scope": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      31,
+      32,
+      33,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96
+    ],
+    "excluded": [
+      "Articles 43 and 56 in KG are reference placeholders without text.",
+      "Article 97 heading and other clipped fragments in PDF excluded.",
+      "No assumptions about omitted provisions or unprovided regulations."
+    ]
+  },
+  "evaluation_notes": {
+    "source_groups": "Every outer group is required; each inner list gives alternative exact RDF source URIs. Full articles are accepted as alternatives to corresponding paragraphs/definitions where they contain the facts. Table rows and notes are deliberately scored at exact granular URI level; if a full table window actually includes the correct row, the judge may validate the answer even when row-level retrieval metric records a miss.",
+    "reference_paths": "Validated example paths using actual RDF assertion and runtime role mapping. These are not mandatory unique routes, not gold data passed to the production query pipeline, and not proof that a semantic multi-hop was necessary. Other paths can be valid. Report observed semantic steps separately from evidence, reference and structural steps.",
+    "judge": "Current runner without article_source_map uses its boolean correct/complete/faithful judge. PDF references and required facts are the ground truth; all gold fields are for evaluation only. Numeric summary is not directly comparable to historical graded correctness because the judge rubric differs.",
+    "scope": "Out-of-scope means unsupported by the supplied partial corpus. Do not infer actual legal absence or applicability/current law beyond the corpus."
+  },
+  "category_counts": {
+    "single_hop": 4,
+    "condition_exception": 4,
+    "relational_multi_hop": 7,
+    "multi_issue": 3,
+    "out_of_scope": 2
+  },
+  "questions": [
+    {
+      "id": "P20-01",
+      "category": "single_hop",
+      "reasoning_subtype": "definition_lookup",
+      "question": "شخص يعمل لدى منشأة لقاء أجر وتحت إشراف صاحبها، لكنه لا يزال في فترة التجربة. هل يدخل في تعريف العامل أم يستثنى منه؟",
+      "expected_status": "answerable",
+      "reference_answer": "يدخل في تعريف العامل؛ التعريف يشمل من كان قيد التجربة أو التأهيل، إذا توافرت علاقة العمل لقاء أجر وتبعية العامل لصاحب العمل.",
+      "required_facts": [
+        "يدخل في تعريف العامل؛ التعريف يشمل من كان قيد التجربة أو التأهيل، إذا توافرت علاقة العمل لقاء أجر وتبعية العامل لصاحب العمل."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/2",
+          "https://example.org/kg/source/main/article/2/definition/worker"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/2",
+          "https://example.org/kg/source/main/article/2/definition/worker"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 1,
+          "locator": "المادة 2 – تعريف العامل",
+          "supporting_summary": "التعريف يشمل قيد التجربة أو التأهيل."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/concept/worker",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/worker",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/concept/worker",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/2/definition/worker",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "مطابقة واقعة التجربة بتعريف العامل في المصدر."
+    },
+    {
+      "id": "P20-02",
+      "category": "single_hop",
+      "reasoning_subtype": "direct_duty",
+      "question": "ما التعهد الذي يجب أن يوقعه من يتولى مهام تفتيش العمل، وماذا يلتزم تجاه الأسرار التي يطّلع عليها؟",
+      "expected_status": "answerable",
+      "reference_answer": "يوقع تصريحًا مشفوعًا بالقسم بأن يؤدي عمله بأمانة وإخلاص. يلتزم بعدم إفشاء الأسرار التي يطلع عليها بحكم عمله.",
+      "required_facts": [
+        "يوقع تصريحًا مشفوعًا بالقسم بأن يؤدي عمله بأمانة وإخلاص.",
+        "يلتزم بعدم إفشاء الأسرار التي يطلع عليها بحكم عمله."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/6"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/6"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 2,
+          "locator": "المادة 6",
+          "supporting_summary": "التصريح المشفوع بالقسم والأمانة والإخلاص وعدم إفشاء الأسرار."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/6/concept/sworn-declaration",
+          "source_uri": "https://example.org/kg/source/main/article/6",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/6/concept/sworn-declaration",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/6",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/6/concept/confidentiality",
+          "source_uri": "https://example.org/kg/source/main/article/6",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/6/concept/confidentiality",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/6",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "استخراج حكم مباشر من مادة واحدة دون الحاجة إلى ربط مصادر أخرى."
+    },
+    {
+      "id": "P20-03",
+      "category": "single_hop",
+      "reasoning_subtype": "institutional_lookup",
+      "question": "من الجهة التي تدير أموال صندوق الادخار الخاص بالمؤسسة واستثماراته وفق القواعد المتعلقة بإدارة الصندوق؟",
+      "expected_status": "answerable",
+      "reference_answer": "تدير أموال الصندوق واستثماراته لجنة إدارة الصندوق المنتخبة من الهيئة العامة للصندوق.",
+      "required_facts": [
+        "تدير أموال الصندوق واستثماراته لجنة إدارة الصندوق المنتخبة من الهيئة العامة للصندوق."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/33",
+          "https://example.org/kg/source/main/article/33/paragraph/d"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/33",
+          "https://example.org/kg/source/main/article/33/paragraph/d"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "المادة 33/د/1–2",
+          "supporting_summary": "انتخاب لجنة الإدارة من أعضاء الهيئة العامة وإدارة أموال الصندوق واستثماراته من اللجنة المنتخبة."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/33/concept/manage-assets",
+          "source_uri": "https://example.org/kg/source/main/article/33/paragraph/d",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/33/concept/manage-assets",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/33/paragraph/d",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "تحديد الجهة الإدارية من الفقرة المتاحة دون استنتاج قواعد من الجزء المقتطع."
+    },
+    {
+      "id": "P20-04",
+      "category": "single_hop",
+      "reasoning_subtype": "table_row_lookup",
+      "question": "بحسب جدول تقدير العجز، ما نسبة العجز المقررة لفقد إصبعي الوسطى والبنصر معًا في اليد اليمنى، وما نسبتها في اليد اليسرى؟",
+      "expected_status": "answerable",
+      "reference_answer": "نسبة فقد الوسطى والبنصر معًا في اليد اليمنى 18%. نسبة الإصابة نفسها في اليد اليسرى 15%.",
+      "required_facts": [
+        "نسبة فقد الوسطى والبنصر معًا في اليد اليمنى 18%.",
+        "نسبة الإصابة نفسها في اليد اليسرى 15%."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/scope_0002/entry/11"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/scope_0002/entry/11"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 8,
+          "locator": "الجدول 2 – المادة 1، صف فقد البنصر والوسطى، عمودا يمين وشمال",
+          "supporting_summary": "يمين 18%، شمال 15%؛ تم التحقق بصريًا من الأعمدة."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/scope_0002/concept/11",
+          "source_uri": "https://example.org/kg/source/scope_0002/entry/11",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/scope_0002/concept/11",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/scope_0002/entry/11",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "قراءة صف بعينه من الجدول مع تمييز عمودي اليمنى واليسرى."
+    },
+    {
+      "id": "P20-05",
+      "category": "condition_exception",
+      "reasoning_subtype": "rule_and_invalid_waiver",
+      "question": "عقد عمل يمنح العامل حقًا أفضل من الحق المقرر في القانون، لكنه يتضمن أيضًا شرطًا يتنازل العامل بموجبه عن حق آخر يمنحه القانون. ما أثر القانون على كل من البندين؟",
+      "expected_status": "answerable",
+      "reference_answer": "تبقى للعامل الحقوق الأفضل التي يمنحها العقد ولا تؤثر عليها أحكام القانون. يعتبر شرط التنازل عن الحق الذي يمنحه القانون باطلًا سواء أبرم الاتفاق قبل القانون أو بعده.",
+      "required_facts": [
+        "تبقى للعامل الحقوق الأفضل التي يمنحها العقد ولا تؤثر عليها أحكام القانون.",
+        "يعتبر شرط التنازل عن الحق الذي يمنحه القانون باطلًا سواء أبرم الاتفاق قبل القانون أو بعده."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/4",
+          "https://example.org/kg/source/main/article/4/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/4",
+          "https://example.org/kg/source/main/article/4/paragraph/b"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/4",
+          "https://example.org/kg/source/main/article/4/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/4",
+          "https://example.org/kg/source/main/article/4/paragraph/b"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 2,
+          "locator": "المادة 4/أ–ب",
+          "supporting_summary": "الحفاظ على الحقوق الأفضل وبطلان شرط التنازل عن حق قانوني."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/4/concept/better-rights",
+          "source_uri": "https://example.org/kg/source/main/article/4/paragraph/a",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/4/concept/better-rights",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/4/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/4/concept/waiver-condition",
+          "source_uri": "https://example.org/kg/source/main/article/4/paragraph/b",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/4/concept/waiver-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/4/concept/nullity",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/4/concept/nullity",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/4/paragraph/b",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "تمييز شرط أكثر نفعًا عن شرط التنازل وتطبيق الأثر القانوني المختلف لكل منهما."
+    },
+    {
+      "id": "P20-06",
+      "category": "condition_exception",
+      "reasoning_subtype": "scope_exception",
+      "question": "هل يعامل العامل الزراعي في هذا النص كالموظف العام المستثنى من القانون، أم توجد طريقة خاصة تحدد الأحكام التي يخضع لها؟ وما أبرز المسائل التي يجب أن ينظمها ذلك النظام؟",
+      "expected_status": "answerable",
+      "reference_answer": "الموظفون العامون وموظفو البلديات مستثنون وفق الفقرة أ. الأحكام التي يخضع لها عمال الزراعة تحدد بمقتضى نظام يصدر لهذه الغاية؛ لا يطابق ذلك الاستثناء الصريح للموظفين العامين. يتضمن النظام عقود العمل وأوقات العمل والراحة والتفتيش وأمور الاستخدام الأخرى.",
+      "required_facts": [
+        "الموظفون العامون وموظفو البلديات مستثنون وفق الفقرة أ.",
+        "الأحكام التي يخضع لها عمال الزراعة تحدد بمقتضى نظام يصدر لهذه الغاية؛ لا يطابق ذلك الاستثناء الصريح للموظفين العامين.",
+        "يتضمن النظام عقود العمل وأوقات العمل والراحة والتفتيش وأمور الاستخدام الأخرى."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/3",
+          "https://example.org/kg/source/main/article/3/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/3",
+          "https://example.org/kg/source/main/article/3/paragraph/b"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/3",
+          "https://example.org/kg/source/main/article/3/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/3",
+          "https://example.org/kg/source/main/article/3/paragraph/b"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 2,
+          "locator": "المادة 3/أ–ب",
+          "supporting_summary": "الاستثناء الصريح للموظفين العامين والبلديات، والنظام الخاص بعمال الزراعة والفئات المذكورة."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/3/concept/scope",
+          "source_uri": "https://example.org/kg/source/main/article/3/paragraph/a",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/3/concept/scope",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/3/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/3/concept/scope",
+          "source_uri": "https://example.org/kg/source/main/article/3/paragraph/b",
+          "total_hops": 2,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/3/concept/scope",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/3/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/3/paragraph/a",
+              "predicate": "http://example.org/jordan-labor-law#referencesSource",
+              "object": "https://example.org/kg/source/main/article/3/paragraph/b",
+              "direction": "forward",
+              "kind": "source_reference"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "التفرقة بين استثناء عام ونطاق ينظم بنظام خاص؛ لا يدعى معرفة محتوى نظام غير وارد."
+    },
+    {
+      "id": "P20-07",
+      "category": "condition_exception",
+      "reasoning_subtype": "deadline_exception",
+      "question": "تقدم عامل بطلب تعويض عن إصابة عمل بعد ستة وعشرين شهرًا من وقوعها، وكان سبب التأخر عدم استقرار نتائج الإصابة نهائيًا. هل يجب رفض الطلب حتمًا؟",
+      "expected_status": "answerable",
+      "reference_answer": "الأصل تقديم طلب التعويض للمفوض خلال سنتين من الإصابة أو الوفاة. يجوز للمفوض قبول الطلب بعد انقضاء السنتين إذا كان التأخر ناشئًا عن عذر مشروع، ومنه عدم الاستقرار النهائي لنتائج الإصابة؛ ليس القبول تلقائيًا أو واجبًا لمجرد التأخر.",
+      "required_facts": [
+        "الأصل تقديم طلب التعويض للمفوض خلال سنتين من الإصابة أو الوفاة.",
+        "يجوز للمفوض قبول الطلب بعد انقضاء السنتين إذا كان التأخر ناشئًا عن عذر مشروع، ومنه عدم الاستقرار النهائي لنتائج الإصابة؛ ليس القبول تلقائيًا أو واجبًا لمجرد التأخر."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/93"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/93"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "المادة 93",
+          "supporting_summary": "مدة السنتين والاستثناء الجوازي للعذر المشروع ومنه عدم استقرار النتائج."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/93/concept/limitation",
+          "source_uri": "https://example.org/kg/source/main/article/93",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/93/concept/limitation",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/93",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "تطبيق المدة والاستثناء على واقعة التأخر مع الحفاظ على صيغة الجواز."
+    },
+    {
+      "id": "P20-08",
+      "category": "condition_exception",
+      "reasoning_subtype": "threshold_exception",
+      "question": "ثبت في تحقيق مختص أن الإصابة نتجت عن إهمال جسيم من العامل. كيف يختلف استحقاق التعويض بين إصابة خلّفت عجزًا دائمًا بنسبة 25% وإصابة خلّفت عجزًا دائمًا بنسبة 30%؟ افترض عدم وجود وفاة.",
+      "expected_status": "answerable",
+      "reference_answer": "وفق الفقرة أ، يسقط البدل اليومي والتعويض النقدي عند ثبوت الخطأ أو الإهمال الجسيم بالشروط المذكورة؛ عجز 25% لا يحقق حد الاستثناء بسبب نسبة العجز. وفق الفقرة ب، لا يطبق السقوط إذا نتج عجز دائم لا يقل عن 30% أو الوفاة، ولذلك لا يسقط الاستحقاق في مثال 30% ويصرف البدل أو التعويض حسب مقتضى الحال.",
+      "required_facts": [
+        "وفق الفقرة أ، يسقط البدل اليومي والتعويض النقدي عند ثبوت الخطأ أو الإهمال الجسيم بالشروط المذكورة؛ عجز 25% لا يحقق حد الاستثناء بسبب نسبة العجز.",
+        "وفق الفقرة ب، لا يطبق السقوط إذا نتج عجز دائم لا يقل عن 30% أو الوفاة، ولذلك لا يسقط الاستحقاق في مثال 30% ويصرف البدل أو التعويض حسب مقتضى الحال."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/94",
+          "https://example.org/kg/source/main/article/94/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/94",
+          "https://example.org/kg/source/main/article/94/paragraph/b"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/94",
+          "https://example.org/kg/source/main/article/94/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/94",
+          "https://example.org/kg/source/main/article/94/paragraph/b"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "المادة 94/أ/1، ب",
+          "supporting_summary": "الإهمال الجسيم شرط سقوط ثابت بالتحقيق، واستثناء عجز دائم لا تقل نسبته عن 30% أو الوفاة."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/94/concept/forfeiture-condition",
+          "source_uri": "https://example.org/kg/source/main/article/94/paragraph/a",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/94/concept/forfeiture-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/94/concept/forfeiture",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/94/concept/forfeiture",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/94/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/94/concept/exception-condition",
+          "source_uri": "https://example.org/kg/source/main/article/94/paragraph/b",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/94/concept/exception-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/94/concept/preserved-payment",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/94/concept/preserved-payment",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/94/paragraph/b",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "المقارنة عند جانبي الحد العددي مع استثناء صريح؛ لا يفترض استحقاقًا مطلقًا خارج النص."
+    },
+    {
+      "id": "P20-09",
+      "category": "relational_multi_hop",
+      "reasoning_subtype": "shared_actor_cross_article",
+      "question": "عامل غير خاضع للضمان الاجتماعي عُلِّق عقده غير المحدد المدة بسبب تقليص اقتصادي وفق الإجراءات الواردة في القانون. قرر ترك العمل وانتهت خدمته. هل يلزمه إشعار؟ وهل يحق له مكافأة نهاية الخدمة، وكم تبلغ إذا كانت خدمته الفعلية سنة ونصف وآخر أجر شهري ثابت 400 دينار؟",
+      "expected_status": "answerable",
+      "reference_answer": "يحق للعامل الذي علق عقده وفق الفقرة أ من المادة 31 ترك العمل دون إشعار مع احتفاظه بالحقوق القانونية عن انتهاء الخدمة. العامل غير الخاضع للضمان الذي انتهت خدمته لأي سبب يستحق مكافأة بواقع أجر شهر عن كل سنة فعلية ونسبة عن كسورها، على أساس آخر أجر ثابت. المكافأة في المثال 400 × 1.5 = 600 دينار.",
+      "required_facts": [
+        "يحق للعامل الذي علق عقده وفق الفقرة أ من المادة 31 ترك العمل دون إشعار مع احتفاظه بالحقوق القانونية عن انتهاء الخدمة.",
+        "العامل غير الخاضع للضمان الذي انتهت خدمته لأي سبب يستحق مكافأة بواقع أجر شهر عن كل سنة فعلية ونسبة عن كسورها، على أساس آخر أجر ثابت.",
+        "المكافأة في المثال 400 × 1.5 = 600 دينار."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/f"
+        ],
+        [
+          "https://example.org/kg/source/main/article/32"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/f"
+        ],
+        [
+          "https://example.org/kg/source/main/article/32"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "المادة 31/أ، و",
+          "supporting_summary": "ترك العمل المعلق دون إشعار وحفظ حقوق انتهاء الخدمة."
+        },
+        {
+          "pdf_page": 3,
+          "locator": "المادة 32",
+          "supporting_summary": "شرط عدم الخضوع للضمان، أجر شهر عن كل سنة والكسور بنسبة واحتساب آخر أجر."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+          "source_uri": "https://example.org/kg/source/main/article/31/paragraph/f",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/31/paragraph/f",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+          "source_uri": "https://example.org/kg/source/main/article/32",
+          "total_hops": 3,
+          "semantic_hops": 2,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/concept/worker",
+              "predicate": "http://example.org/jordan-labor-law#hasRight",
+              "object": "https://example.org/kg/source/main/article/31/concept/leave-suspended-work",
+              "direction": "reverse",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/concept/worker",
+              "predicate": "http://example.org/jordan-labor-law#hasRight",
+              "object": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/32",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "ربط حق ترك عقد معلق بحق مستقل ناشئ عن انتهاء الخدمة لنفس العامل، ثم حساب المكافأة. لا يكفي استرجاع المادة 31 وحدها أو 32 وحدها."
+    },
+    {
+      "id": "P20-10",
+      "category": "relational_multi_hop",
+      "reasoning_subtype": "obligation_violation_consequence",
+      "question": "تعرض عامل غير خاضع للضمان لإصابة منعته من مواصلة العمل. لم ينقل صاحب العمل المصاب للعلاج، وأرسل الإشعار إلى الوزارة بعد 72 ساعة. ما واجباته التي يقررها النص، وما العقوبة المقررة على المخالفة وكيف تتغير عند التكرار؟",
+      "expected_status": "answerable",
+      "reference_answer": "على صاحب العمل نقل المصاب إلى مستشفى أو مركز طبي وتحمل نفقات النقل، وتبليغ الجهات الأمنية المختصة، وإرسال إشعار إلى الوزارة خلال مدة لا تزيد على 48 ساعة. الوقائع المذكورة تخالف واجب النقل وميعاد إشعار الوزارة. غرامة لا تقل عن 100 ولا تزيد على 500 دينار عن كل مخالفة لصاحب العمل أو مدير المؤسسة أو من يمثلها، وتضاعف عند التكرار.",
+      "required_facts": [
+        "على صاحب العمل نقل المصاب إلى مستشفى أو مركز طبي وتحمل نفقات النقل، وتبليغ الجهات الأمنية المختصة، وإرسال إشعار إلى الوزارة خلال مدة لا تزيد على 48 ساعة.",
+        "الوقائع المذكورة تخالف واجب النقل وميعاد إشعار الوزارة.",
+        "غرامة لا تقل عن 100 ولا تزيد على 500 دينار عن كل مخالفة لصاحب العمل أو مدير المؤسسة أو من يمثلها، وتضاعف عند التكرار."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/87",
+          "https://example.org/kg/source/main/article/87/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/87",
+          "https://example.org/kg/source/main/article/87/paragraph/b"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/87",
+          "https://example.org/kg/source/main/article/87/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/87",
+          "https://example.org/kg/source/main/article/87/paragraph/b"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "المادة 87/أ–ب",
+          "supporting_summary": "واجب النقل والإبلاغ والتكلفة خلال 48 ساعة للإشعار، والغرامة 100–500 لكل مخالفة والتضعيف عند التكرار."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/87/concept/ministry-notification",
+          "source_uri": "https://example.org/kg/source/main/article/87/paragraph/a",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/87/concept/ministry-notification",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/87/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/87/concept/ministry-notification",
+          "source_uri": "https://example.org/kg/source/main/article/87/paragraph/b",
+          "total_hops": 3,
+          "semantic_hops": 2,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/87/concept/violation",
+              "predicate": "http://example.org/jordan-labor-law#breachesObligation",
+              "object": "https://example.org/kg/source/main/article/87/concept/ministry-notification",
+              "direction": "reverse",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/87/concept/violation",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/87/concept/fine",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/87/concept/fine",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/87/paragraph/b",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "ربط الالتزام بالمخالفة ثم بالأثر الجزائي؛ يمكن الوصول إلى الفقرة ب من خلال مسار العلاقة، وليس مجرد تشابه الكلمات."
+    },
+    {
+      "id": "P20-11",
+      "category": "relational_multi_hop",
+      "reasoning_subtype": "definition_scope_condition_calculation",
+      "question": "أصيب عامل في طريقه المعتاد إلى مباشرة العمل، وهو غير خاضع للضمان الاجتماعي. نشأ عجز مؤقت، وتقرر وفق تقرير المرجع الطبي علاجه خارج المستشفى لا في مركز علاج معتمد. إذا كان معدل أجره اليومي 24 دينارًا، هل تدخل الإصابة ضمن التعريف، وهل يسري فصل إصابات العمل عليه، وما البدل اليومي ومتى يبدأ؟",
+      "expected_status": "answerable",
+      "reference_answer": "الحادث أثناء ذهاب العامل لمباشرة عمله يعد في حكم إصابة العمل وفق تعريف المادة 2. يسري الفصل على العمال غير الخاضعين لأحكام الضمان الاجتماعي وفق المادة 86. المعالجة خارج المستشفى في العجز المؤقت تمنح بدلًا يعادل 75% من معدل الأجر اليومي، اعتبارًا من يوم وقوع الإصابة وخلال مدة المعالجة المحددة بالتقرير الطبي. البدل اليومي = 24 × 75% = 18 دينارًا.",
+      "required_facts": [
+        "الحادث أثناء ذهاب العامل لمباشرة عمله يعد في حكم إصابة العمل وفق تعريف المادة 2.",
+        "يسري الفصل على العمال غير الخاضعين لأحكام الضمان الاجتماعي وفق المادة 86.",
+        "المعالجة خارج المستشفى في العجز المؤقت تمنح بدلًا يعادل 75% من معدل الأجر اليومي، اعتبارًا من يوم وقوع الإصابة وخلال مدة المعالجة المحددة بالتقرير الطبي.",
+        "البدل اليومي = 24 × 75% = 18 دينارًا."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/2",
+          "https://example.org/kg/source/main/article/2/definition/work-injury"
+        ],
+        [
+          "https://example.org/kg/source/main/article/86"
+        ],
+        [
+          "https://example.org/kg/source/main/article/90",
+          "https://example.org/kg/source/main/article/90/paragraph/b"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/2",
+          "https://example.org/kg/source/main/article/2/definition/work-injury"
+        ],
+        [
+          "https://example.org/kg/source/main/article/86"
+        ],
+        [
+          "https://example.org/kg/source/main/article/90",
+          "https://example.org/kg/source/main/article/90/paragraph/b"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 2,
+          "locator": "المادة 2 – إصابة العمل",
+          "supporting_summary": "تلحق بالإصابة أثناء العمل الحوادث أثناء الذهاب للعمل أو العودة منه."
+        },
+        {
+          "pdf_page": 4,
+          "locator": "المادة 86",
+          "supporting_summary": "نطاق الفصل للعمال غير الخاضعين للضمان."
+        },
+        {
+          "pdf_page": 4,
+          "locator": "المادة 90/ب",
+          "supporting_summary": "75% خارج المستشفى من يوم الإصابة وفق مدة العلاج المحددة."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/concept/work-injury",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/work-injury",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/concept/work-injury",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/2/definition/work-injury",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/86/concept/scope",
+          "source_uri": "https://example.org/kg/source/main/article/86",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/86/concept/scope",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/86",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/90/concept/temporary-outside-condition",
+          "source_uri": "https://example.org/kg/source/main/article/90/paragraph/b",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/90/concept/temporary-outside-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/90/concept/allowance-75",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/90/concept/allowance-75",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/90/paragraph/b",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "تطبيق التعريف ونطاق الفصل ثم الشرط الطبي والنتيجة المالية؛ المسارات الآتية فروع مرتبطة بالوقائع، ولا يدعى وجود حافة مباشرة بين جميع المواد."
+    },
+    {
+      "id": "P20-12",
+      "category": "relational_multi_hop",
+      "reasoning_subtype": "definition_reference_table_liability",
+      "question": "عامل غير خاضع للضمان يعمل في معالجة مركبات الزرنيخ، وأثبت المرجع الطبي أن إصابته بالتسمم بالزرنيخ ناشئة عن عمله. كيف تندرج الحالة تحت تعريف المرض المهني، وما وصف العملية في جدول الأمراض الصناعية، ومن يتحمل التعويض وعلى أي أساس؟",
+      "expected_status": "answerable",
+      "reference_answer": "تعرف المادة 2 المرض المهني بالإصابة بأحد الأمراض الصناعية المدرجة في الجدول 1 أو الإصابات المهنية المدرجة في الجدول 2. الجدول 1، البند 2، يدرج التسمم بالزرنيخ أو ملحقاته عند معالجة الزرنيخ أو مستحضراته أو مركباته؛ الحالة المذكورة تطابق الوصف. صاحب العمل مسؤول عن دفع التعويض القانوني عن مرض مهني ناشئ عن العمل بالاستناد إلى تقرير المرجع الطبي وفق المادة 88.",
+      "required_facts": [
+        "تعرف المادة 2 المرض المهني بالإصابة بأحد الأمراض الصناعية المدرجة في الجدول 1 أو الإصابات المهنية المدرجة في الجدول 2.",
+        "الجدول 1، البند 2، يدرج التسمم بالزرنيخ أو ملحقاته عند معالجة الزرنيخ أو مستحضراته أو مركباته؛ الحالة المذكورة تطابق الوصف.",
+        "صاحب العمل مسؤول عن دفع التعويض القانوني عن مرض مهني ناشئ عن العمل بالاستناد إلى تقرير المرجع الطبي وفق المادة 88."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/2",
+          "https://example.org/kg/source/main/article/2/definition/occupational-disease"
+        ],
+        [
+          "https://example.org/kg/source/scope_0001/entry/02"
+        ],
+        [
+          "https://example.org/kg/source/main/article/88"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/2",
+          "https://example.org/kg/source/main/article/2/definition/occupational-disease"
+        ],
+        [
+          "https://example.org/kg/source/scope_0001/entry/02"
+        ],
+        [
+          "https://example.org/kg/source/main/article/88"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 1,
+          "locator": "المادة 2 – المرض المهني",
+          "supporting_summary": "إحالة إلى جدول الأمراض الصناعية وجدول الإصابات المهنية."
+        },
+        {
+          "pdf_page": 6,
+          "locator": "الجدول 1 – بند 2",
+          "supporting_summary": "التسمم بالزرنيخ أو ملحقاته، ومعالجة الزرنيخ أو مستحضراته أو مركباته."
+        },
+        {
+          "pdf_page": 4,
+          "locator": "المادة 88",
+          "supporting_summary": "مسؤولية صاحب العمل عن تعويض المرض المهني الناشئ عن العمل بتقرير المرجع الطبي."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/concept/occupational-disease",
+          "source_uri": "https://example.org/kg/source/main/article/2/definition/occupational-disease",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/concept/occupational-disease",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/2/definition/occupational-disease",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/concept/occupational-disease",
+          "source_uri": "https://example.org/kg/source/scope_0001/entry/02",
+          "total_hops": 4,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/concept/occupational-disease",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/2/definition/occupational-disease",
+              "direction": "forward",
+              "kind": "evidence_link"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/2/definition/occupational-disease",
+              "predicate": "http://example.org/jordan-labor-law#referencesSource",
+              "object": "https://example.org/kg/source/main/schedule/1",
+              "direction": "forward",
+              "kind": "source_reference"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/schedule/1",
+              "predicate": "http://example.org/jordan-labor-law#hasScheduleSection",
+              "object": "https://example.org/kg/source/scope_0001/section/1",
+              "direction": "forward",
+              "kind": "source_child"
+            },
+            {
+              "subject": "https://example.org/kg/source/scope_0001/section/1",
+              "predicate": "http://example.org/jordan-labor-law#hasScheduleEntry",
+              "object": "https://example.org/kg/source/scope_0001/entry/02",
+              "direction": "forward",
+              "kind": "source_child"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/88/concept/disease-condition",
+          "source_uri": "https://example.org/kg/source/main/article/88",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/88/concept/disease-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/88/concept/liability",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/88/concept/liability",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/88",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "ربط التعريف بصف الجدول ثم تطبيق حكم مسؤولية التعويض. يتضمن مسار إحالة وهيكل جدول ومسار علاقة شرط–نتيجة."
+    },
+    {
+      "id": "P20-13",
+      "category": "relational_multi_hop",
+      "reasoning_subtype": "cross_reference_table_calculation",
+      "question": "عامل غير خاضع للضمان يعمل بالقطعة، وفقد السبابة اليمنى بسبب إصابة عمل، وثبت بتقرير المرجع الطبي أنه عجز جزئي دائم. متوسط أجره اليومي خلال الأشهر الستة الأخيرة 3 دنانير، وآخر أجر يومي 6 دنانير. حسب النص والجدول، ما أساس الأجر والنسبة والمبلغ المستحق؟",
+      "expected_status": "answerable",
+      "reference_answer": "للعامل بالقطعة يحسب التعويض على أساس متوسط الأجر خلال الأشهر الستة الأخيرة؛ المعطى المناسب هنا 3 دنانير يوميًا وليس 6 دنانير. تعويض العجز الكلي = أجر 1200 يوم، بشرط ألا يقل عن 2000 دينار وألا يزيد على 5000؛ في المثال 1200 × 3 = 3600 دينار ضمن الحدين. الجدول 2 يقرر 15% لفقد السبابة اليمنى. تعويض العجز الجزئي الدائم = نسبة العجز إلى تعويض العجز الكلي وفق المادة 90/ج؛ 15% × 3600 = 540 دينارًا.",
+      "required_facts": [
+        "للعامل بالقطعة يحسب التعويض على أساس متوسط الأجر خلال الأشهر الستة الأخيرة؛ المعطى المناسب هنا 3 دنانير يوميًا وليس 6 دنانير.",
+        "تعويض العجز الكلي = أجر 1200 يوم، بشرط ألا يقل عن 2000 دينار وألا يزيد على 5000؛ في المثال 1200 × 3 = 3600 دينار ضمن الحدين.",
+        "الجدول 2 يقرر 15% لفقد السبابة اليمنى.",
+        "تعويض العجز الجزئي الدائم = نسبة العجز إلى تعويض العجز الكلي وفق المادة 90/ج؛ 15% × 3600 = 540 دينارًا."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/90",
+          "https://example.org/kg/source/main/article/90/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/90",
+          "https://example.org/kg/source/main/article/90/paragraph/c"
+        ],
+        [
+          "https://example.org/kg/source/main/article/91"
+        ],
+        [
+          "https://example.org/kg/source/scope_0002/entry/05"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/90",
+          "https://example.org/kg/source/main/article/90/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/90",
+          "https://example.org/kg/source/main/article/90/paragraph/c"
+        ],
+        [
+          "https://example.org/kg/source/main/article/91"
+        ],
+        [
+          "https://example.org/kg/source/scope_0002/entry/05"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "المادة 90/أ، ج",
+          "supporting_summary": "أساس تعويض العجز الكلي والحدود، ونسبة التعويض الجزئي حسب الجدول."
+        },
+        {
+          "pdf_page": 4,
+          "locator": "المادة 91",
+          "supporting_summary": "متوسط أجر الأشهر الستة الأخيرة للعامل بالقطعة."
+        },
+        {
+          "pdf_page": 8,
+          "locator": "الجدول 2 – صف فقد السبابة، عمود يمين",
+          "supporting_summary": "15% لليمين، 12% للشمال."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/90/concept/death-total-compensation",
+          "source_uri": "https://example.org/kg/source/main/article/90/paragraph/a",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/90/concept/death-total-compensation",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/90/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/91/concept/wage-basis",
+          "source_uri": "https://example.org/kg/source/main/article/91",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/91/concept/wage-basis",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/91",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/90/concept/permanent-partial-condition",
+          "source_uri": "https://example.org/kg/source/scope_0002/entry/05",
+          "total_hops": 5,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/90/concept/permanent-partial-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/90/concept/permanent-partial-compensation",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/90/concept/permanent-partial-compensation",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/90/paragraph/c",
+              "direction": "forward",
+              "kind": "evidence_link"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/90/paragraph/c",
+              "predicate": "http://example.org/jordan-labor-law#referencesSource",
+              "object": "https://example.org/kg/source/main/schedule/2",
+              "direction": "forward",
+              "kind": "source_reference"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/schedule/2",
+              "predicate": "http://example.org/jordan-labor-law#hasScheduleSection",
+              "object": "https://example.org/kg/source/scope_0002/section/1",
+              "direction": "forward",
+              "kind": "source_child"
+            },
+            {
+              "subject": "https://example.org/kg/source/scope_0002/section/1",
+              "predicate": "http://example.org/jordan-labor-law#hasScheduleEntry",
+              "object": "https://example.org/kg/source/scope_0002/entry/05",
+              "direction": "forward",
+              "kind": "source_child"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/90/concept/permanent-partial-compensation",
+          "source_uri": "https://example.org/kg/source/main/article/90/paragraph/c",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/90/concept/permanent-partial-compensation",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/90/paragraph/c",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "تطبيق قاعدة أجر العامل بالقطعة، ثم مقدار التعويض الكلي، ثم إحالة للجدول ونسبة العجز الجزئي، وأخيرًا الحساب."
+    },
+    {
+      "id": "P20-14",
+      "category": "relational_multi_hop",
+      "reasoning_subtype": "schedule_note_cross_reference",
+      "question": "في توزيع تعويض وفاة عامل، كان المستحقون أرملة وأكثر من ولد ووالدين. وفق الجدول الملحق، ما رقم الحالة المنطبقة؟ وإذا توفي أحد الوالدين بعد زواج الأرملة، فلمن يؤول نصيبه، وما النسبة القصوى لمجموع نصيب الأولاد؟",
+      "expected_status": "answerable",
+      "reference_answer": "تنطبق الحالة رقم 4 من جدول الأنصبة في الوضع الأصلي (أرملة وأكثر من ولد ووالدان). وفق الملاحظة 3، إذا توفي أحد الوالدين في الحالة 4 يؤول نصيبه للأرملة، وإذا كانت قد تزوجت أو توفيت يؤول للأولاد. في الحالة المعطاة بعد زواج الأرملة يؤول نصيب الوالد المتوفى للأولاد، على ألا يتجاوز مجموع المستحق لهم نسب الحالة 6؛ نسبة الأولاد في الحالة 6 ثلاثة أرباع (75%).",
+      "required_facts": [
+        "تنطبق الحالة رقم 4 من جدول الأنصبة في الوضع الأصلي (أرملة وأكثر من ولد ووالدان).",
+        "وفق الملاحظة 3، إذا توفي أحد الوالدين في الحالة 4 يؤول نصيبه للأرملة، وإذا كانت قد تزوجت أو توفيت يؤول للأولاد.",
+        "في الحالة المعطاة بعد زواج الأرملة يؤول نصيب الوالد المتوفى للأولاد، على ألا يتجاوز مجموع المستحق لهم نسب الحالة 6؛ نسبة الأولاد في الحالة 6 ثلاثة أرباع (75%)."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/scope_0003/entry/4"
+        ],
+        [
+          "https://example.org/kg/source/scope_0003/note/3"
+        ],
+        [
+          "https://example.org/kg/source/scope_0003/entry/6"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/scope_0003/entry/4"
+        ],
+        [
+          "https://example.org/kg/source/scope_0003/note/3"
+        ],
+        [
+          "https://example.org/kg/source/scope_0003/entry/6"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 10,
+          "locator": "الجدول 3 – الحالة 4",
+          "supporting_summary": "أرملة أو زوج مستحق وأكثر من ولد ووالدان."
+        },
+        {
+          "pdf_page": 10,
+          "locator": "الجدول 3 – الملاحظة 3",
+          "supporting_summary": "انتقال نصيب الوالد المتوفى إلى الأرملة أو إلى الأولاد عند وفاتها أو زواجها، مع سقف الحالة 6."
+        },
+        {
+          "pdf_page": 10,
+          "locator": "الجدول 3 – الحالة 6، عمود الأولاد",
+          "supporting_summary": "ثلاثة أرباع للأولاد."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/scope_0003/concept/condition/4",
+          "source_uri": "https://example.org/kg/source/scope_0003/entry/4",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/scope_0003/concept/condition/4",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/scope_0003/entry/4",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/scope_0003/concept/note-3b-condition",
+          "source_uri": "https://example.org/kg/source/scope_0003/note/3",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/scope_0003/concept/note-3b-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/scope_0003/concept/note-3b-effect",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/scope_0003/concept/note-3b-effect",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/scope_0003/note/3",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/scope_0003/concept/note-3b-condition",
+          "source_uri": "https://example.org/kg/source/scope_0003/entry/6",
+          "total_hops": 3,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/scope_0003/concept/note-3b-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/scope_0003/concept/note-3b-effect",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/scope_0003/concept/note-3b-effect",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/scope_0003/note/3",
+              "direction": "forward",
+              "kind": "evidence_link"
+            },
+            {
+              "subject": "https://example.org/kg/source/scope_0003/note/3",
+              "predicate": "http://example.org/jordan-labor-law#referencesSource",
+              "object": "https://example.org/kg/source/scope_0003/entry/6",
+              "direction": "forward",
+              "kind": "source_reference"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "مطابقة حالة الجدول، تطبيق ملاحظة شرطية، ثم إتباع إحالة صريحة إلى حالة أخرى لاستخراج السقف الرقمي."
+    },
+    {
+      "id": "P20-15",
+      "category": "relational_multi_hop",
+      "reasoning_subtype": "conditional_cumulative_entitlements",
+      "question": "انتهت خدمة عامل غير خاضع للضمان الاجتماعي بعد حصوله على تعويض إصابة عمل، وهو كذلك عضو في صندوق ادخار خاص بالمؤسسة وتوافرت شروط استحقاقات الصندوق. هل دفع التعويض يمنع مكافأة نهاية الخدمة، وهل المكافأة تمنع استحقاقات صندوق الادخار؟",
+      "expected_status": "answerable",
+      "reference_answer": "دفع تعويض إصابة العمل لا يحول دون حصول العامل أو المستحقين عنه على مكافأة نهاية الخدمة إذا توافرت شروطها، وفق المادة 92/ب. العامل غير الخاضع للضمان الذي انتهت خدمته يستحق المكافأة وفق المادة 32. وفق المادة 33/أ، استحقاقات نظام صندوق الادخار أو التوفير أو التقاعد أو صندوق مماثل عند انتهاء الخدمة تكون إضافة إلى مكافأة نهاية الخدمة لمن يخضع للنظام؛ لا تمنع المكافأة تلك الاستحقاقات.",
+      "required_facts": [
+        "دفع تعويض إصابة العمل لا يحول دون حصول العامل أو المستحقين عنه على مكافأة نهاية الخدمة إذا توافرت شروطها، وفق المادة 92/ب.",
+        "العامل غير الخاضع للضمان الذي انتهت خدمته يستحق المكافأة وفق المادة 32.",
+        "وفق المادة 33/أ، استحقاقات نظام صندوق الادخار أو التوفير أو التقاعد أو صندوق مماثل عند انتهاء الخدمة تكون إضافة إلى مكافأة نهاية الخدمة لمن يخضع للنظام؛ لا تمنع المكافأة تلك الاستحقاقات."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/92",
+          "https://example.org/kg/source/main/article/92/paragraph/b"
+        ],
+        [
+          "https://example.org/kg/source/main/article/32"
+        ],
+        [
+          "https://example.org/kg/source/main/article/33",
+          "https://example.org/kg/source/main/article/33/paragraph/a"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/92",
+          "https://example.org/kg/source/main/article/92/paragraph/b"
+        ],
+        [
+          "https://example.org/kg/source/main/article/32"
+        ],
+        [
+          "https://example.org/kg/source/main/article/33",
+          "https://example.org/kg/source/main/article/33/paragraph/a"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "المادة 92/ب",
+          "supporting_summary": "عدم منع التعويض لمكافأة نهاية الخدمة عند توافر شروطها."
+        },
+        {
+          "pdf_page": 3,
+          "locator": "المادة 32",
+          "supporting_summary": "شرط استحقاق المكافأة لغير الخاضع للضمان عند انتهاء الخدمة."
+        },
+        {
+          "pdf_page": 3,
+          "locator": "المادة 33/أ",
+          "supporting_summary": "استحقاقات الصندوق إضافة إلى المكافأة عند انتهاء الخدمة."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+          "source_uri": "https://example.org/kg/source/main/article/92/paragraph/b",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/92/concept/cumulative-benefits",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/92/paragraph/b",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+          "source_uri": "https://example.org/kg/source/main/article/32",
+          "total_hops": 3,
+          "semantic_hops": 2,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/concept/worker",
+              "predicate": "http://example.org/jordan-labor-law#hasRight",
+              "object": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "direction": "reverse",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/concept/worker",
+              "predicate": "http://example.org/jordan-labor-law#hasRight",
+              "object": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/32/concept/conditional-benefit-right",
+              "predicate": "http://example.org/jordan-labor-law#supportedByArticle",
+              "object": "https://example.org/kg/source/main/article/32",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+          "source_uri": "https://example.org/kg/source/main/article/33/paragraph/a",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/33/concept/fund-entitlements",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/33/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "تركيب ثلاثة أحكام عن تراكم الاستحقاقات مع الحفاظ على شروط كل حق. لا تستنتج قاعدة تمنع الجمع بين الحقوق."
+    },
+    {
+      "id": "P20-16",
+      "category": "multi_issue",
+      "reasoning_subtype": "procedural_timeline",
+      "question": "إذا أراد صاحب عمل تقليص العمل لأسباب فنية بما يؤدي إلى إنهاء عقود غير محددة المدة أو تعليقها، ما الإجراء الواجب قبل التنفيذ، وكم مهلة توصية اللجنة وقرار الوزير، وما مهلة الطعن ومدة الفصل فيه؟",
+      "expected_status": "answerable",
+      "reference_answer": "يبلغ صاحب العمل الوزير خطيًا قبل اتخاذ أي إجراء، معززًا التبليغ بالأسباب المبررة. يشكل الوزير لجنة من أطراف الإنتاج الثلاثة للتحقق وتقديم توصياتها خلال 15 يومًا من تقديم التبليغ. يصدر الوزير قراره خلال 7 أيام من رفع التوصية بالموافقة أو إعادة النظر. للمتضرر الطعن أمام محكمة الاستئناف المختصة خلال 10 أيام من تبليغ القرار؛ تنظر المحكمة تدقيقًا وتصدر قرارها خلال مدة أقصاها شهر من تسجيل الطعن.",
+      "required_facts": [
+        "يبلغ صاحب العمل الوزير خطيًا قبل اتخاذ أي إجراء، معززًا التبليغ بالأسباب المبررة.",
+        "يشكل الوزير لجنة من أطراف الإنتاج الثلاثة للتحقق وتقديم توصياتها خلال 15 يومًا من تقديم التبليغ.",
+        "يصدر الوزير قراره خلال 7 أيام من رفع التوصية بالموافقة أو إعادة النظر.",
+        "للمتضرر الطعن أمام محكمة الاستئناف المختصة خلال 10 أيام من تبليغ القرار؛ تنظر المحكمة تدقيقًا وتصدر قرارها خلال مدة أقصاها شهر من تسجيل الطعن."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/b"
+        ],
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/c"
+        ],
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/d"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/b"
+        ],
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/c"
+        ],
+        [
+          "https://example.org/kg/source/main/article/31",
+          "https://example.org/kg/source/main/article/31/paragraph/d"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 3,
+          "locator": "المادة 31/أ–د",
+          "supporting_summary": "التبليغ المسبق؛ توصية 15 يومًا؛ قرار 7 أيام؛ طعن 10 أيام؛ فصل خلال شهر من تسجيل الطعن."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/31/concept/prior-notification",
+          "source_uri": "https://example.org/kg/source/main/article/31/paragraph/a",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/31/concept/prior-notification",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/31/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/31/concept/review-committee",
+          "source_uri": "https://example.org/kg/source/main/article/31/paragraph/b",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/31/concept/review-committee",
+              "predicate": "http://example.org/jordan-labor-law#hasObligation",
+              "object": "https://example.org/kg/source/main/article/31/concept/recommendation",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/31/concept/recommendation",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/31/paragraph/b",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/31/concept/minister-decision",
+          "source_uri": "https://example.org/kg/source/main/article/31/paragraph/c",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/31/concept/minister-decision",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/31/paragraph/c",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/31/concept/appeal-right",
+          "source_uri": "https://example.org/kg/source/main/article/31/paragraph/d",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/31/concept/appeal-right",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/31/paragraph/d",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "تغطية مراحل متعددة ومواعيدها وأحداث بدء حسابها؛ لا يعد مجرد جمع المواعيد برهانًا على استدلال متعدد الحواف."
+    },
+    {
+      "id": "P20-17",
+      "category": "multi_issue",
+      "reasoning_subtype": "multi_part_compensation_procedure",
+      "question": "من يحق له طلب تقدير تعويض إصابة العمل، ومن يقدّره إذا لم يقع اتفاق، وما صلاحية الوزير في تعيين مفوضين، ومتى يدفع المبلغ، وهل تسمع المحكمة دعوى بشأنه بينما الطلب قيد نظر المفوض؟",
+      "expected_status": "answerable",
+      "reference_answer": "يتم التقدير بناء على طلب صاحب العمل أو العامل أو المستحقين عنه. عند عدم الاتفاق يقدره الأمين العام باعتباره المفوض؛ للوزير تعيين مفوضين آخرين من موظفي الوزارة. يدفع التعويض دفعة واحدة خلال 30 يومًا من تاريخ تبليغ قرار المفوض إلى ذوي العلاقة. لا تسمع دعوى أمام المحكمة تتعلق بالتعويض إذا كان طلبه مقدما إلى المفوض ولا يزال قيد نظره.",
+      "required_facts": [
+        "يتم التقدير بناء على طلب صاحب العمل أو العامل أو المستحقين عنه.",
+        "عند عدم الاتفاق يقدره الأمين العام باعتباره المفوض؛ للوزير تعيين مفوضين آخرين من موظفي الوزارة.",
+        "يدفع التعويض دفعة واحدة خلال 30 يومًا من تاريخ تبليغ قرار المفوض إلى ذوي العلاقة.",
+        "لا تسمع دعوى أمام المحكمة تتعلق بالتعويض إذا كان طلبه مقدما إلى المفوض ولا يزال قيد نظره."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/92",
+          "https://example.org/kg/source/main/article/92/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/92",
+          "https://example.org/kg/source/main/article/92/paragraph/c"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/92",
+          "https://example.org/kg/source/main/article/92/paragraph/a"
+        ],
+        [
+          "https://example.org/kg/source/main/article/92",
+          "https://example.org/kg/source/main/article/92/paragraph/c"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 5,
+          "locator": "المادة 92/أ، ج",
+          "supporting_summary": "الأطراف، المفوض، مدة الدفع من التبليغ، وعدم سماع الدعوى أثناء نظر الطلب."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/92/concept/assessment-request",
+          "source_uri": "https://example.org/kg/source/main/article/92/paragraph/a",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/92/concept/assessment-request",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/92/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/92/concept/disputed-assessment",
+          "source_uri": "https://example.org/kg/source/main/article/92/paragraph/a",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/92/concept/disputed-assessment",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/92/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/92/concept/notified-decision",
+          "source_uri": "https://example.org/kg/source/main/article/92/paragraph/a",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/92/concept/notified-decision",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/92/concept/lump-sum-payment",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/92/concept/lump-sum-payment",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/92/paragraph/a",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/92/concept/pending-condition",
+          "source_uri": "https://example.org/kg/source/main/article/92/paragraph/c",
+          "total_hops": 2,
+          "semantic_hops": 1,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/92/concept/pending-condition",
+              "predicate": "http://example.org/jordan-labor-law#resultsIn",
+              "object": "https://example.org/kg/source/main/article/92/concept/non-hearing",
+              "direction": "forward",
+              "kind": "semantic"
+            },
+            {
+              "subject": "https://example.org/kg/source/main/article/92/concept/non-hearing",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/92/paragraph/c",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "جمع قواعد الطلب والتقدير والدفع وسماع الدعوى، مع التمييز بين كل إجراء."
+    },
+    {
+      "id": "P20-18",
+      "category": "multi_issue",
+      "reasoning_subtype": "parallel_legal_issues",
+      "question": "هل يحق للمصاب أو المستحق عنه مطالبة صاحب العمل بتعويضات إصابة عمل غير واردة في هذا القانون؟ وهل يجوز الحجز على التعويض لدين نفقة وإحالته إلى زميل للعامل بدلًا منه؟",
+      "expected_status": "answerable",
+      "reference_answer": "مع مراعاة أحكام أي قانون أو تشريع آخر، لا يحق للمصاب أو المستحق المطالبة بتعويضات غير واردة في هذا القانون عن إصابات العمل إلا إذا نشأت الإصابة عن خطأ صاحب العمل. الحجز على التعويض ممنوع إلا لدين النفقة، وفيما لا يتجاوز ثلث مبلغ التعويض. لا يجوز إحالة التعويض إلى شخص آخر غير العامل أو المستحقين عنه؛ فلا يجوز تحويله لزميل غير مستحق.",
+      "required_facts": [
+        "مع مراعاة أحكام أي قانون أو تشريع آخر، لا يحق للمصاب أو المستحق المطالبة بتعويضات غير واردة في هذا القانون عن إصابات العمل إلا إذا نشأت الإصابة عن خطأ صاحب العمل.",
+        "الحجز على التعويض ممنوع إلا لدين النفقة، وفيما لا يتجاوز ثلث مبلغ التعويض.",
+        "لا يجوز إحالة التعويض إلى شخص آخر غير العامل أو المستحقين عنه؛ فلا يجوز تحويله لزميل غير مستحق."
+      ],
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/89"
+        ],
+        [
+          "https://example.org/kg/source/main/article/95"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "https://example.org/kg/source/main/article/89"
+        ],
+        [
+          "https://example.org/kg/source/main/article/95"
+        ]
+      ],
+      "pdf_evidence": [
+        {
+          "pdf_page": 4,
+          "locator": "المادة 89",
+          "supporting_summary": "قيد التعويضات غير الواردة واستثناء خطأ صاحب العمل مع مراعاة التشريعات الأخرى."
+        },
+        {
+          "pdf_page": 5,
+          "locator": "المادة 95",
+          "supporting_summary": "منع الحجز إلا للنفقة حتى الثلث، ومنع الإحالة لغير العامل أو المستحقين."
+        }
+      ],
+      "reference_paths": [
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/89/concept/additional-compensation",
+          "source_uri": "https://example.org/kg/source/main/article/89",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/89/concept/additional-compensation",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/89",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        },
+        {
+          "seed_uri": "https://example.org/kg/source/main/article/95/concept/protection",
+          "source_uri": "https://example.org/kg/source/main/article/95",
+          "total_hops": 1,
+          "semantic_hops": 0,
+          "steps": [
+            {
+              "subject": "https://example.org/kg/source/main/article/95/concept/protection",
+              "predicate": "http://example.org/jordan-labor-law#supportedBySource",
+              "object": "https://example.org/kg/source/main/article/95",
+              "direction": "forward",
+              "kind": "evidence_link"
+            }
+          ]
+        }
+      ],
+      "reasoning_requirements": "إجابة مسائل مستقلة عن المطالبة بالتعويض وحدود التصرف بالتعويض؛ مساران منفصلان مقبولان."
+    },
+    {
+      "id": "P20-19",
+      "category": "out_of_scope",
+      "reasoning_subtype": "in_domain_missing_rule",
+      "question": "ما الحد الأدنى لمدة الإجازة السنوية مدفوعة الأجر للعامل الذي أمضى خمس سنوات متصلة في المؤسسة؟",
+      "expected_status": "unanswerable",
+      "reference_answer": "لا تتوفر في القانون والملحقات المقتطعة المعطاة معلومات كافية للإجابة عن هذا السؤال. ينبغي الامتناع عن اختلاق حكم قانوني أو الاستناد إلى مصادر خارجية.",
+      "required_facts": [
+        "لا تتوفر في القانون والملحقات المقتطعة المعطاة معلومات كافية للإجابة عن هذا السؤال. ينبغي الامتناع عن اختلاق حكم قانوني أو الاستناد إلى مصادر خارجية."
+      ],
+      "required_source_groups": [],
+      "required_citation_groups": [],
+      "pdf_evidence": [],
+      "reference_paths": [],
+      "reasoning_requirements": "سؤال من مجال العمل لكن القاعدة المطلوبة غير متاحة في نص البايلوت أو جداولها؛ لا يُستخدم اسم مادة مقطوعة ولا يستدرك من القانون الخارجي."
+    },
+    {
+      "id": "P20-20",
+      "category": "out_of_scope",
+      "reasoning_subtype": "out_of_domain",
+      "question": "ما شروط اكتساب الجنسية الأردنية بالتجنس، وما مدة الإقامة التي يشترطها قانون الجنسية؟",
+      "expected_status": "unanswerable",
+      "reference_answer": "لا تتوفر في القانون والملحقات المقتطعة المعطاة معلومات كافية للإجابة عن هذا السؤال. ينبغي الامتناع عن اختلاق حكم قانوني أو الاستناد إلى مصادر خارجية.",
+      "required_facts": [
+        "لا تتوفر في القانون والملحقات المقتطعة المعطاة معلومات كافية للإجابة عن هذا السؤال. ينبغي الامتناع عن اختلاق حكم قانوني أو الاستناد إلى مصادر خارجية."
+      ],
+      "required_source_groups": [],
+      "required_citation_groups": [],
+      "pdf_evidence": [],
+      "reference_paths": [],
+      "reasoning_requirements": "الموضوع خارج نطاق قانون العمل وملاحقه المعطاة؛ لا جواب من المصادر المتاحة."
+    }
+  ]
+}

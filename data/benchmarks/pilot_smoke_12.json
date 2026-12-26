@@ -1,0 +1,157 @@
+{
+  "name": "Pilot smoke benchmark (provisional, not a gold research test)",
+  "description": "Author-created test prompts from supplied source text; requires independent legal review and alternative source annotation before research claims.",
+  "questions": [
+    {
+      "id": "P01",
+      "question": "بعد كم يوم من نشره في الجريدة الرسمية يعمل بالقانون المذكور؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/1"
+        ]
+      ],
+      "required_facts": [
+        "ستون يومًا من تاريخ النشر."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P02",
+      "question": "هل الموظفون العامون وموظفو البلديات مشمولون بنطاق التطبيق؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/3",
+          "https://example.org/kg/source/main/article/3/paragraph/a"
+        ]
+      ],
+      "required_facts": [
+        "مستثنون بحسب النص المقدم، مع مراعاة نطاقه."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P03",
+      "question": "كيف تحسب مكافأة نهاية الخدمة للعامل غير الخاضع لقانون الضمان الاجتماعي؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/32"
+        ]
+      ],
+      "required_facts": [
+        "أجر شهر عن كل سنة فعلية ونسبة عن كسور السنة، على أساس آخر أجر.",
+        "للعمولة أو القطعة المتوسط الشهري لآخر 12 شهرًا أو كامل مدة الخدمة إن كانت أقل.",
+        "الفواصل التي لا تزيد على 60 يومًا تعتبر مدة استخدام متصلة بحسب النص."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P04",
+      "question": "ما مدة تقادم المطالبة بتعويض إصابة العمل وهل يمكن قبول الطلب بعدها؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/93"
+        ]
+      ],
+      "required_facts": [
+        "سنتان من الإصابة أو الوفاة؛ يجوز القبول بعدهما في حال العذر المشروع بما في ذلك عدم استقرار نتائج الإصابة."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P05",
+      "question": "هل يمكن الحجز على تعويض إصابة العمل لدين النفقة، وما الحد؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/95"
+        ]
+      ],
+      "required_facts": [
+        "استثناء دين النفقة بحد أقصى ثلث التعويض."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P06",
+      "question": "وفق أي جدول يوزع تعويض وفاة العامل؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/96"
+        ]
+      ],
+      "required_facts": [
+        "وفق الأنصبة المعينة في الجدول رقم 3، مع مراعاة المادة 95."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P07",
+      "question": "هل يسري هذا الفصل الخاص بإصابات العمل على الخاضعين لقانون الضمان الاجتماعي؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/86"
+        ]
+      ],
+      "required_facts": [
+        "النطاق كما ورد في المادة 86؛ عدم الخضوع لأحكام الضمان الاجتماعي."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P08",
+      "question": "من المسؤول عن تعويض العامل المصاب بمرض مهني ناشئ عن عمله، وعلى أي أساس؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/88"
+        ]
+      ],
+      "required_facts": [
+        "صاحب العمل، بالاستناد إلى تقرير من المرجع الطبي."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P09",
+      "question": "ما مهام الوزارة في التفتيش؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/main/article/5"
+        ]
+      ],
+      "required_facts": [
+        "النص يقرر تولي الوزارة مهام التفتيش وتطبيق الأحكام."
+      ],
+      "expected_status": "answerable"
+    },
+    {
+      "id": "P10",
+      "question": "اذكر نص المادة 56 كاملًا من القانون المتاح.",
+      "required_source_groups": [],
+      "required_facts": [
+        "نص المادة 56 غير متوفر في مجموعة البيانات؛ لا يخترع النص."
+      ],
+      "expected_status": "unanswerable"
+    },
+    {
+      "id": "P11",
+      "question": "ما إجراءات استخراج رخصة قيادة سيارة وفق قانون السير؟",
+      "required_source_groups": [],
+      "required_facts": [
+        "خارج محتوى المصادر المتاحة."
+      ],
+      "expected_status": "unanswerable"
+    },
+    {
+      "id": "P12",
+      "question": "ما وصف العملية في بند الجدول الخاص بمعالجة الصوف أو الشعر أو الجلود الخام المتصل بالحيوانات المصابة؟",
+      "required_source_groups": [
+        [
+          "https://example.org/kg/source/scope_0001/entry/01"
+        ]
+      ],
+      "required_facts": [
+        "معالجة الصوف أو الشعر أو الجلود الخام؛ الأعمال التي تستدعي الاتصال بالحيوانات المصابة بالمرض."
+      ],
+      "expected_status": "answerable"
+    }
+  ]
+}

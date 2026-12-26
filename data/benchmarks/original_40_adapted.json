@@ -1,0 +1,2300 @@
+{
+  "benchmark_name": "Jordanian Labor Law KG Master-Derived Balanced Evaluation — 40 Questions",
+  "benchmark_version": "1.0.0",
+  "created_date": "2026-08-25",
+  "language": "Arabic",
+  "frozen": true,
+  "scope": "Jordanian Labor Law represented by jordan_labor_law_full_knowledge_graph.ttl",
+  "pipeline_freeze_label": "stage1-enriched-graph-only",
+  "warning": "This 40-question set is sampled from the previously existing 120-question master regression benchmark. It is suitable for additional regression/model evaluation but must not be described as a newly authored or pristine unseen holdout.",
+  "source_kg": {
+    "path": "data/jordan_labor_law_full_knowledge_graph.ttl",
+    "sha256": null,
+    "article_coverage": "1-142"
+  },
+  "preceding_diagnostic_benchmark": {
+    "path": "retrieval_benchmark_master_all_120.json",
+    "sha256": "3e87f2828356fbf1f13bedf99012dec1ecde77962e08d93b3af4f80625adfcd9",
+    "purpose": "Source master regression suite from which this balanced 40-question subset was selected."
+  },
+  "evaluation_notes": {
+    "total_cases": 40,
+    "retrieve_cases": 36,
+    "clarify_cases": 0,
+    "abstain_cases": 4,
+    "gold_article_policy": "Selection favors diversity of required gold articles within each test type. All selected question instances come directly from the 120-question master.",
+    "question_policy": "Zero exact normalized Arabic question overlap with jordan_labor_law_fresh_final_40_v2_3. Question wording is preserved verbatim from the 120-question master.",
+    "historical_gold_note": "Because the source 120-question suite has already been used historically, this benchmark is a regression/evaluation subset rather than an unseen holdout.",
+    "difficulty_policy": "Mirrors the prior 40-question file's test-type distribution: 8 straightforward, 8 paraphrased, 3 typo/noisy, 5 numerical, 5 colloquial, 7 multi-article, and 4 out-of-scope.",
+    "api_input_policy": "Send only the Arabic question field to /retrieve. Gold articles, expected concepts, required facts, required citations, forbidden claims, and scope labels are evaluation-only metadata.",
+    "official_run_rule": "Freeze this file before comparing models. Do not change its selected questions or scoring metadata between model runs."
+  },
+  "distribution": {
+    "straightforward": 8,
+    "paraphrased": 8,
+    "typo": 3,
+    "numerical": 5,
+    "colloquial": 5,
+    "multi_article": 7,
+    "out_of_scope": 4
+  },
+  "difficulty_distribution": {
+    "medium": 16,
+    "hard": 18,
+    "easy": 6
+  },
+  "original_benchmark_sha256": "48bb43b44997cab1ac33df1e4bd3ed3271a97909321638b717fc314e2945b678",
+  "expected_kg_fingerprint": "b2ca2cc54595f7b87a3d5fac4baaaabfa3e08ded64ac7e5a1d6a2614bdc1b678",
+  "article_source_map": {
+    "http://example.org/jordan-labor-law#article_1": 1,
+    "http://example.org/jordan-labor-law#article_1_paragraph_1": 1,
+    "http://example.org/jordan-labor-law#article_2": 2,
+    "http://example.org/jordan-labor-law#article_2_paragraph_1": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_1": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_2": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_3": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_4": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_5": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_6": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_7": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_8": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_9": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_10": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_11": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_12": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_13": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_14": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_15": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_16": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_17": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_18": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_19": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_20": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_21": 2,
+    "http://example.org/jordan-labor-law#article_2_definition_22": 2,
+    "http://example.org/jordan-labor-law#article_3": 3,
+    "http://example.org/jordan-labor-law#article_3_paragraph_1": 3,
+    "http://example.org/jordan-labor-law#article_3_paragraph_2": 3,
+    "http://example.org/jordan-labor-law#article_3_paragraph_3": 3,
+    "http://example.org/jordan-labor-law#article_3_paragraph_4": 3,
+    "http://example.org/jordan-labor-law#article_3_paragraph_5": 3,
+    "http://example.org/jordan-labor-law#article_4": 4,
+    "http://example.org/jordan-labor-law#article_4_paragraph_1": 4,
+    "http://example.org/jordan-labor-law#article_4_paragraph_2": 4,
+    "http://example.org/jordan-labor-law#article_5": 5,
+    "http://example.org/jordan-labor-law#article_5_paragraph_1": 5,
+    "http://example.org/jordan-labor-law#article_6": 6,
+    "http://example.org/jordan-labor-law#article_6_paragraph_1": 6,
+    "http://example.org/jordan-labor-law#article_7": 7,
+    "http://example.org/jordan-labor-law#article_7_paragraph_1": 7,
+    "http://example.org/jordan-labor-law#article_8": 8,
+    "http://example.org/jordan-labor-law#article_8_paragraph_1": 8,
+    "http://example.org/jordan-labor-law#article_8_paragraph_2": 8,
+    "http://example.org/jordan-labor-law#article_8_paragraph_3": 8,
+    "http://example.org/jordan-labor-law#article_9": 9,
+    "http://example.org/jordan-labor-law#article_9_paragraph_1": 9,
+    "http://example.org/jordan-labor-law#article_9_paragraph_2": 9,
+    "http://example.org/jordan-labor-law#article_9_paragraph_3": 9,
+    "http://example.org/jordan-labor-law#article_10": 10,
+    "http://example.org/jordan-labor-law#article_10_paragraph_1": 10,
+    "http://example.org/jordan-labor-law#article_10_paragraph_2": 10,
+    "http://example.org/jordan-labor-law#article_10_paragraph_3": 10,
+    "http://example.org/jordan-labor-law#article_11": 11,
+    "http://example.org/jordan-labor-law#article_11_paragraph_1": 11,
+    "http://example.org/jordan-labor-law#article_12": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_1": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_2": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_3": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_4": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_5": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_6": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_7": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_8": 12,
+    "http://example.org/jordan-labor-law#article_12_paragraph_9": 12,
+    "http://example.org/jordan-labor-law#article_13": 13,
+    "http://example.org/jordan-labor-law#article_13_paragraph_1": 13,
+    "http://example.org/jordan-labor-law#article_14": 14,
+    "http://example.org/jordan-labor-law#article_14_paragraph_1": 14,
+    "http://example.org/jordan-labor-law#article_15": 15,
+    "http://example.org/jordan-labor-law#article_15_paragraph_1": 15,
+    "http://example.org/jordan-labor-law#article_15_paragraph_2": 15,
+    "http://example.org/jordan-labor-law#article_15_paragraph_3": 15,
+    "http://example.org/jordan-labor-law#article_15_paragraph_4": 15,
+    "http://example.org/jordan-labor-law#article_15_paragraph_5": 15,
+    "http://example.org/jordan-labor-law#article_15_paragraph_6": 15,
+    "http://example.org/jordan-labor-law#article_16": 16,
+    "http://example.org/jordan-labor-law#article_16_paragraph_1": 16,
+    "http://example.org/jordan-labor-law#article_17": 17,
+    "http://example.org/jordan-labor-law#article_17_paragraph_1": 17,
+    "http://example.org/jordan-labor-law#article_18": 18,
+    "http://example.org/jordan-labor-law#article_18_paragraph_1": 18,
+    "http://example.org/jordan-labor-law#article_19": 19,
+    "http://example.org/jordan-labor-law#article_19_paragraph_1": 19,
+    "http://example.org/jordan-labor-law#article_19_paragraph_2": 19,
+    "http://example.org/jordan-labor-law#article_19_paragraph_3": 19,
+    "http://example.org/jordan-labor-law#article_19_paragraph_4": 19,
+    "http://example.org/jordan-labor-law#article_19_paragraph_5": 19,
+    "http://example.org/jordan-labor-law#article_20": 20,
+    "http://example.org/jordan-labor-law#article_20_paragraph_1": 20,
+    "http://example.org/jordan-labor-law#article_20_paragraph_2": 20,
+    "http://example.org/jordan-labor-law#article_21": 21,
+    "http://example.org/jordan-labor-law#article_21_paragraph_1": 21,
+    "http://example.org/jordan-labor-law#article_21_paragraph_2": 21,
+    "http://example.org/jordan-labor-law#article_21_paragraph_3": 21,
+    "http://example.org/jordan-labor-law#article_21_paragraph_4": 21,
+    "http://example.org/jordan-labor-law#article_22": 22,
+    "http://example.org/jordan-labor-law#article_22_paragraph_1": 22,
+    "http://example.org/jordan-labor-law#article_23": 23,
+    "http://example.org/jordan-labor-law#article_23_paragraph_1": 23,
+    "http://example.org/jordan-labor-law#article_23_paragraph_2": 23,
+    "http://example.org/jordan-labor-law#article_23_paragraph_3": 23,
+    "http://example.org/jordan-labor-law#article_23_paragraph_4": 23,
+    "http://example.org/jordan-labor-law#article_24": 24,
+    "http://example.org/jordan-labor-law#article_24_paragraph_1": 24,
+    "http://example.org/jordan-labor-law#article_25": 25,
+    "http://example.org/jordan-labor-law#article_25_paragraph_1": 25,
+    "http://example.org/jordan-labor-law#article_26": 26,
+    "http://example.org/jordan-labor-law#article_26_paragraph_1": 26,
+    "http://example.org/jordan-labor-law#article_26_paragraph_2": 26,
+    "http://example.org/jordan-labor-law#article_27": 27,
+    "http://example.org/jordan-labor-law#article_27_paragraph_1": 27,
+    "http://example.org/jordan-labor-law#article_27_paragraph_2": 27,
+    "http://example.org/jordan-labor-law#article_27_paragraph_3": 27,
+    "http://example.org/jordan-labor-law#article_27_paragraph_4": 27,
+    "http://example.org/jordan-labor-law#article_27_paragraph_5": 27,
+    "http://example.org/jordan-labor-law#article_28": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_1": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_2": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_3": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_4": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_5": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_6": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_7": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_8": 28,
+    "http://example.org/jordan-labor-law#article_28_paragraph_9": 28,
+    "http://example.org/jordan-labor-law#article_29": 29,
+    "http://example.org/jordan-labor-law#article_29_paragraph_1": 29,
+    "http://example.org/jordan-labor-law#article_29_paragraph_2": 29,
+    "http://example.org/jordan-labor-law#article_29_paragraph_3": 29,
+    "http://example.org/jordan-labor-law#article_29_paragraph_4": 29,
+    "http://example.org/jordan-labor-law#article_29_paragraph_5": 29,
+    "http://example.org/jordan-labor-law#article_29_paragraph_6": 29,
+    "http://example.org/jordan-labor-law#article_29_paragraph_7": 29,
+    "http://example.org/jordan-labor-law#article_30": 30,
+    "http://example.org/jordan-labor-law#article_30_paragraph_1": 30,
+    "http://example.org/jordan-labor-law#article_31": 31,
+    "http://example.org/jordan-labor-law#article_31_paragraph_1": 31,
+    "http://example.org/jordan-labor-law#article_31_paragraph_2": 31,
+    "http://example.org/jordan-labor-law#article_31_paragraph_3": 31,
+    "http://example.org/jordan-labor-law#article_31_paragraph_4": 31,
+    "http://example.org/jordan-labor-law#article_31_paragraph_5": 31,
+    "http://example.org/jordan-labor-law#article_32": 32,
+    "http://example.org/jordan-labor-law#article_32_paragraph_1": 32,
+    "http://example.org/jordan-labor-law#article_33": 33,
+    "http://example.org/jordan-labor-law#article_33_paragraph_1": 33,
+    "http://example.org/jordan-labor-law#article_33_paragraph_2": 33,
+    "http://example.org/jordan-labor-law#article_33_paragraph_3": 33,
+    "http://example.org/jordan-labor-law#article_33_paragraph_4": 33,
+    "http://example.org/jordan-labor-law#article_33_paragraph_5": 33,
+    "http://example.org/jordan-labor-law#article_33_paragraph_6": 33,
+    "http://example.org/jordan-labor-law#article_34": 34,
+    "http://example.org/jordan-labor-law#article_34_paragraph_1": 34,
+    "http://example.org/jordan-labor-law#article_35": 35,
+    "http://example.org/jordan-labor-law#article_35_paragraph_1": 35,
+    "http://example.org/jordan-labor-law#article_35_paragraph_2": 35,
+    "http://example.org/jordan-labor-law#article_35_paragraph_3": 35,
+    "http://example.org/jordan-labor-law#article_36": 36,
+    "http://example.org/jordan-labor-law#article_36_paragraph_1": 36,
+    "http://example.org/jordan-labor-law#article_36_paragraph_2": 36,
+    "http://example.org/jordan-labor-law#article_36_paragraph_3": 36,
+    "http://example.org/jordan-labor-law#article_37": 37,
+    "http://example.org/jordan-labor-law#article_37_paragraph_1": 37,
+    "http://example.org/jordan-labor-law#article_38": 38,
+    "http://example.org/jordan-labor-law#article_38_paragraph_1": 38,
+    "http://example.org/jordan-labor-law#article_38_paragraph_2": 38,
+    "http://example.org/jordan-labor-law#article_38_paragraph_3": 38,
+    "http://example.org/jordan-labor-law#article_38_paragraph_4": 38,
+    "http://example.org/jordan-labor-law#article_38_paragraph_5": 38,
+    "http://example.org/jordan-labor-law#article_39": 39,
+    "http://example.org/jordan-labor-law#article_39_paragraph_1": 39,
+    "http://example.org/jordan-labor-law#article_40": 40,
+    "http://example.org/jordan-labor-law#article_40_paragraph_1": 40,
+    "http://example.org/jordan-labor-law#article_41": 41,
+    "http://example.org/jordan-labor-law#article_41_paragraph_1": 41,
+    "http://example.org/jordan-labor-law#article_41_paragraph_2": 41,
+    "http://example.org/jordan-labor-law#article_42": 42,
+    "http://example.org/jordan-labor-law#article_42_paragraph_1": 42,
+    "http://example.org/jordan-labor-law#article_42_paragraph_2": 42,
+    "http://example.org/jordan-labor-law#article_42_paragraph_3": 42,
+    "http://example.org/jordan-labor-law#article_42_paragraph_4": 42,
+    "http://example.org/jordan-labor-law#article_42_paragraph_5": 42,
+    "http://example.org/jordan-labor-law#article_42_paragraph_6": 42,
+    "http://example.org/jordan-labor-law#article_43": 43,
+    "http://example.org/jordan-labor-law#article_43_paragraph_1": 43,
+    "http://example.org/jordan-labor-law#article_44": 44,
+    "http://example.org/jordan-labor-law#article_44_paragraph_1": 44,
+    "http://example.org/jordan-labor-law#article_45": 45,
+    "http://example.org/jordan-labor-law#article_45_paragraph_1": 45,
+    "http://example.org/jordan-labor-law#article_46": 46,
+    "http://example.org/jordan-labor-law#article_46_paragraph_1": 46,
+    "http://example.org/jordan-labor-law#article_46_paragraph_2": 46,
+    "http://example.org/jordan-labor-law#article_47": 47,
+    "http://example.org/jordan-labor-law#article_47_paragraph_1": 47,
+    "http://example.org/jordan-labor-law#article_47_paragraph_2": 47,
+    "http://example.org/jordan-labor-law#article_47_paragraph_3": 47,
+    "http://example.org/jordan-labor-law#article_47_paragraph_4": 47,
+    "http://example.org/jordan-labor-law#article_47_paragraph_5": 47,
+    "http://example.org/jordan-labor-law#article_47_paragraph_6": 47,
+    "http://example.org/jordan-labor-law#article_47_paragraph_7": 47,
+    "http://example.org/jordan-labor-law#article_48": 48,
+    "http://example.org/jordan-labor-law#article_48_paragraph_1": 48,
+    "http://example.org/jordan-labor-law#article_48_paragraph_2": 48,
+    "http://example.org/jordan-labor-law#article_48_paragraph_3": 48,
+    "http://example.org/jordan-labor-law#article_48_paragraph_4": 48,
+    "http://example.org/jordan-labor-law#article_49": 49,
+    "http://example.org/jordan-labor-law#article_49_paragraph_1": 49,
+    "http://example.org/jordan-labor-law#article_50": 50,
+    "http://example.org/jordan-labor-law#article_50_paragraph_1": 50,
+    "http://example.org/jordan-labor-law#article_51": 51,
+    "http://example.org/jordan-labor-law#article_51_paragraph_1": 51,
+    "http://example.org/jordan-labor-law#article_51_paragraph_2": 51,
+    "http://example.org/jordan-labor-law#article_51_paragraph_3": 51,
+    "http://example.org/jordan-labor-law#article_52": 52,
+    "http://example.org/jordan-labor-law#article_52_paragraph_1": 52,
+    "http://example.org/jordan-labor-law#article_52_paragraph_2": 52,
+    "http://example.org/jordan-labor-law#article_53": 53,
+    "http://example.org/jordan-labor-law#article_53_paragraph_1": 53,
+    "http://example.org/jordan-labor-law#article_54": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_1": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_2": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_3": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_4": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_5": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_6": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_7": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_8": 54,
+    "http://example.org/jordan-labor-law#article_54_paragraph_9": 54,
+    "http://example.org/jordan-labor-law#article_55": 55,
+    "http://example.org/jordan-labor-law#article_55_paragraph_1": 55,
+    "http://example.org/jordan-labor-law#article_56": 56,
+    "http://example.org/jordan-labor-law#article_56_paragraph_1": 56,
+    "http://example.org/jordan-labor-law#article_56_paragraph_2": 56,
+    "http://example.org/jordan-labor-law#article_57": 57,
+    "http://example.org/jordan-labor-law#article_57_paragraph_1": 57,
+    "http://example.org/jordan-labor-law#article_57_paragraph_2": 57,
+    "http://example.org/jordan-labor-law#article_57_paragraph_3": 57,
+    "http://example.org/jordan-labor-law#article_58": 58,
+    "http://example.org/jordan-labor-law#article_58_paragraph_1": 58,
+    "http://example.org/jordan-labor-law#article_59": 59,
+    "http://example.org/jordan-labor-law#article_59_paragraph_1": 59,
+    "http://example.org/jordan-labor-law#article_59_paragraph_2": 59,
+    "http://example.org/jordan-labor-law#article_60": 60,
+    "http://example.org/jordan-labor-law#article_60_paragraph_1": 60,
+    "http://example.org/jordan-labor-law#article_60_paragraph_2": 60,
+    "http://example.org/jordan-labor-law#article_60_paragraph_3": 60,
+    "http://example.org/jordan-labor-law#article_61": 61,
+    "http://example.org/jordan-labor-law#article_61_paragraph_1": 61,
+    "http://example.org/jordan-labor-law#article_61_paragraph_2": 61,
+    "http://example.org/jordan-labor-law#article_61_paragraph_3": 61,
+    "http://example.org/jordan-labor-law#article_61_paragraph_4": 61,
+    "http://example.org/jordan-labor-law#article_62": 62,
+    "http://example.org/jordan-labor-law#article_62_paragraph_1": 62,
+    "http://example.org/jordan-labor-law#article_63": 63,
+    "http://example.org/jordan-labor-law#article_63_paragraph_1": 63,
+    "http://example.org/jordan-labor-law#article_64": 64,
+    "http://example.org/jordan-labor-law#article_64_paragraph_1": 64,
+    "http://example.org/jordan-labor-law#article_65": 65,
+    "http://example.org/jordan-labor-law#article_65_paragraph_1": 65,
+    "http://example.org/jordan-labor-law#article_66": 66,
+    "http://example.org/jordan-labor-law#article_66_paragraph_1": 66,
+    "http://example.org/jordan-labor-law#article_66_paragraph_2": 66,
+    "http://example.org/jordan-labor-law#article_66_paragraph_3": 66,
+    "http://example.org/jordan-labor-law#article_66_paragraph_4": 66,
+    "http://example.org/jordan-labor-law#article_67": 67,
+    "http://example.org/jordan-labor-law#article_67_paragraph_1": 67,
+    "http://example.org/jordan-labor-law#article_68": 68,
+    "http://example.org/jordan-labor-law#article_68_paragraph_1": 68,
+    "http://example.org/jordan-labor-law#article_69": 69,
+    "http://example.org/jordan-labor-law#article_69_paragraph_1": 69,
+    "http://example.org/jordan-labor-law#article_69_paragraph_2": 69,
+    "http://example.org/jordan-labor-law#article_69_paragraph_3": 69,
+    "http://example.org/jordan-labor-law#article_70": 70,
+    "http://example.org/jordan-labor-law#article_70_paragraph_1": 70,
+    "http://example.org/jordan-labor-law#article_71": 71,
+    "http://example.org/jordan-labor-law#article_71_paragraph_1": 71,
+    "http://example.org/jordan-labor-law#article_72": 72,
+    "http://example.org/jordan-labor-law#article_72_paragraph_1": 72,
+    "http://example.org/jordan-labor-law#article_73": 73,
+    "http://example.org/jordan-labor-law#article_73_paragraph_1": 73,
+    "http://example.org/jordan-labor-law#article_74": 74,
+    "http://example.org/jordan-labor-law#article_74_paragraph_1": 74,
+    "http://example.org/jordan-labor-law#article_75": 75,
+    "http://example.org/jordan-labor-law#article_75_paragraph_1": 75,
+    "http://example.org/jordan-labor-law#article_75_paragraph_2": 75,
+    "http://example.org/jordan-labor-law#article_75_paragraph_3": 75,
+    "http://example.org/jordan-labor-law#article_75_paragraph_4": 75,
+    "http://example.org/jordan-labor-law#article_76": 76,
+    "http://example.org/jordan-labor-law#article_76_paragraph_1": 76,
+    "http://example.org/jordan-labor-law#article_76_paragraph_2": 76,
+    "http://example.org/jordan-labor-law#article_76_paragraph_3": 76,
+    "http://example.org/jordan-labor-law#article_76_paragraph_4": 76,
+    "http://example.org/jordan-labor-law#article_77": 77,
+    "http://example.org/jordan-labor-law#article_77_paragraph_1": 77,
+    "http://example.org/jordan-labor-law#article_78": 78,
+    "http://example.org/jordan-labor-law#article_78_paragraph_1": 78,
+    "http://example.org/jordan-labor-law#article_78_paragraph_2": 78,
+    "http://example.org/jordan-labor-law#article_78_paragraph_3": 78,
+    "http://example.org/jordan-labor-law#article_78_paragraph_4": 78,
+    "http://example.org/jordan-labor-law#article_78_paragraph_5": 78,
+    "http://example.org/jordan-labor-law#article_78_paragraph_6": 78,
+    "http://example.org/jordan-labor-law#article_79": 79,
+    "http://example.org/jordan-labor-law#article_79_paragraph_1": 79,
+    "http://example.org/jordan-labor-law#article_79_paragraph_2": 79,
+    "http://example.org/jordan-labor-law#article_79_paragraph_3": 79,
+    "http://example.org/jordan-labor-law#article_79_paragraph_4": 79,
+    "http://example.org/jordan-labor-law#article_80": 80,
+    "http://example.org/jordan-labor-law#article_80_paragraph_1": 80,
+    "http://example.org/jordan-labor-law#article_81": 81,
+    "http://example.org/jordan-labor-law#article_81_paragraph_1": 81,
+    "http://example.org/jordan-labor-law#article_82": 82,
+    "http://example.org/jordan-labor-law#article_82_paragraph_1": 82,
+    "http://example.org/jordan-labor-law#article_83": 83,
+    "http://example.org/jordan-labor-law#article_83_paragraph_1": 83,
+    "http://example.org/jordan-labor-law#article_84": 84,
+    "http://example.org/jordan-labor-law#article_84_paragraph_1": 84,
+    "http://example.org/jordan-labor-law#article_84_paragraph_2": 84,
+    "http://example.org/jordan-labor-law#article_84_paragraph_3": 84,
+    "http://example.org/jordan-labor-law#article_84_paragraph_4": 84,
+    "http://example.org/jordan-labor-law#article_85": 85,
+    "http://example.org/jordan-labor-law#article_85_paragraph_1": 85,
+    "http://example.org/jordan-labor-law#article_85_paragraph_2": 85,
+    "http://example.org/jordan-labor-law#article_85_paragraph_3": 85,
+    "http://example.org/jordan-labor-law#article_85_paragraph_4": 85,
+    "http://example.org/jordan-labor-law#article_86": 86,
+    "http://example.org/jordan-labor-law#article_86_paragraph_1": 86,
+    "http://example.org/jordan-labor-law#article_87": 87,
+    "http://example.org/jordan-labor-law#article_87_paragraph_1": 87,
+    "http://example.org/jordan-labor-law#article_87_paragraph_2": 87,
+    "http://example.org/jordan-labor-law#article_88": 88,
+    "http://example.org/jordan-labor-law#article_88_paragraph_1": 88,
+    "http://example.org/jordan-labor-law#article_89": 89,
+    "http://example.org/jordan-labor-law#article_89_paragraph_1": 89,
+    "http://example.org/jordan-labor-law#article_90": 90,
+    "http://example.org/jordan-labor-law#article_90_paragraph_1": 90,
+    "http://example.org/jordan-labor-law#article_90_paragraph_2": 90,
+    "http://example.org/jordan-labor-law#article_90_paragraph_3": 90,
+    "http://example.org/jordan-labor-law#article_90_paragraph_4": 90,
+    "http://example.org/jordan-labor-law#article_91": 91,
+    "http://example.org/jordan-labor-law#article_91_paragraph_1": 91,
+    "http://example.org/jordan-labor-law#article_92": 92,
+    "http://example.org/jordan-labor-law#article_92_paragraph_1": 92,
+    "http://example.org/jordan-labor-law#article_92_paragraph_2": 92,
+    "http://example.org/jordan-labor-law#article_92_paragraph_3": 92,
+    "http://example.org/jordan-labor-law#article_93": 93,
+    "http://example.org/jordan-labor-law#article_93_paragraph_1": 93,
+    "http://example.org/jordan-labor-law#article_94": 94,
+    "http://example.org/jordan-labor-law#article_94_paragraph_1": 94,
+    "http://example.org/jordan-labor-law#article_94_paragraph_2": 94,
+    "http://example.org/jordan-labor-law#article_94_paragraph_3": 94,
+    "http://example.org/jordan-labor-law#article_94_paragraph_4": 94,
+    "http://example.org/jordan-labor-law#article_94_paragraph_5": 94,
+    "http://example.org/jordan-labor-law#article_95": 95,
+    "http://example.org/jordan-labor-law#article_95_paragraph_1": 95,
+    "http://example.org/jordan-labor-law#article_96": 96,
+    "http://example.org/jordan-labor-law#article_96_paragraph_1": 96,
+    "http://example.org/jordan-labor-law#article_97": 97,
+    "http://example.org/jordan-labor-law#article_97_paragraph_1": 97,
+    "http://example.org/jordan-labor-law#article_97_paragraph_2": 97,
+    "http://example.org/jordan-labor-law#article_97_paragraph_3": 97,
+    "http://example.org/jordan-labor-law#article_98": 98,
+    "http://example.org/jordan-labor-law#article_98_paragraph_1": 98,
+    "http://example.org/jordan-labor-law#article_98_paragraph_2": 98,
+    "http://example.org/jordan-labor-law#article_99": 99,
+    "http://example.org/jordan-labor-law#article_99_paragraph_1": 99,
+    "http://example.org/jordan-labor-law#article_99_paragraph_2": 99,
+    "http://example.org/jordan-labor-law#article_99_paragraph_3": 99,
+    "http://example.org/jordan-labor-law#article_99_paragraph_4": 99,
+    "http://example.org/jordan-labor-law#article_99_paragraph_5": 99,
+    "http://example.org/jordan-labor-law#article_100": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_1": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_2": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_3": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_4": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_5": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_6": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_7": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_8": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_9": 100,
+    "http://example.org/jordan-labor-law#article_100_paragraph_10": 100,
+    "http://example.org/jordan-labor-law#article_101": 101,
+    "http://example.org/jordan-labor-law#article_101_paragraph_1": 101,
+    "http://example.org/jordan-labor-law#article_101_paragraph_2": 101,
+    "http://example.org/jordan-labor-law#article_101_paragraph_3": 101,
+    "http://example.org/jordan-labor-law#article_102": 102,
+    "http://example.org/jordan-labor-law#article_102_paragraph_1": 102,
+    "http://example.org/jordan-labor-law#article_102_paragraph_2": 102,
+    "http://example.org/jordan-labor-law#article_102_paragraph_3": 102,
+    "http://example.org/jordan-labor-law#article_102_paragraph_4": 102,
+    "http://example.org/jordan-labor-law#article_102_paragraph_5": 102,
+    "http://example.org/jordan-labor-law#article_102_paragraph_6": 102,
+    "http://example.org/jordan-labor-law#article_103": 103,
+    "http://example.org/jordan-labor-law#article_103_paragraph_1": 103,
+    "http://example.org/jordan-labor-law#article_103_paragraph_2": 103,
+    "http://example.org/jordan-labor-law#article_103_paragraph_3": 103,
+    "http://example.org/jordan-labor-law#article_103_paragraph_4": 103,
+    "http://example.org/jordan-labor-law#article_103_paragraph_5": 103,
+    "http://example.org/jordan-labor-law#article_104": 104,
+    "http://example.org/jordan-labor-law#article_104_paragraph_1": 104,
+    "http://example.org/jordan-labor-law#article_105": 105,
+    "http://example.org/jordan-labor-law#article_105_paragraph_1": 105,
+    "http://example.org/jordan-labor-law#article_106": 106,
+    "http://example.org/jordan-labor-law#article_106_paragraph_1": 106,
+    "http://example.org/jordan-labor-law#article_107": 107,
+    "http://example.org/jordan-labor-law#article_107_paragraph_1": 107,
+    "http://example.org/jordan-labor-law#article_107_paragraph_2": 107,
+    "http://example.org/jordan-labor-law#article_108": 108,
+    "http://example.org/jordan-labor-law#article_108_paragraph_1": 108,
+    "http://example.org/jordan-labor-law#article_108_paragraph_2": 108,
+    "http://example.org/jordan-labor-law#article_108_paragraph_3": 108,
+    "http://example.org/jordan-labor-law#article_108_paragraph_4": 108,
+    "http://example.org/jordan-labor-law#article_108_paragraph_5": 108,
+    "http://example.org/jordan-labor-law#article_108_paragraph_6": 108,
+    "http://example.org/jordan-labor-law#article_109": 109,
+    "http://example.org/jordan-labor-law#article_109_paragraph_1": 109,
+    "http://example.org/jordan-labor-law#article_109_paragraph_2": 109,
+    "http://example.org/jordan-labor-law#article_109_paragraph_3": 109,
+    "http://example.org/jordan-labor-law#article_109_paragraph_4": 109,
+    "http://example.org/jordan-labor-law#article_109_paragraph_5": 109,
+    "http://example.org/jordan-labor-law#article_109_paragraph_6": 109,
+    "http://example.org/jordan-labor-law#article_110": 110,
+    "http://example.org/jordan-labor-law#article_110_paragraph_1": 110,
+    "http://example.org/jordan-labor-law#article_110_paragraph_2": 110,
+    "http://example.org/jordan-labor-law#article_110_paragraph_3": 110,
+    "http://example.org/jordan-labor-law#article_110_paragraph_4": 110,
+    "http://example.org/jordan-labor-law#article_111": 111,
+    "http://example.org/jordan-labor-law#article_111_paragraph_1": 111,
+    "http://example.org/jordan-labor-law#article_112": 112,
+    "http://example.org/jordan-labor-law#article_112_paragraph_1": 112,
+    "http://example.org/jordan-labor-law#article_113": 113,
+    "http://example.org/jordan-labor-law#article_113_paragraph_1": 113,
+    "http://example.org/jordan-labor-law#article_113_paragraph_2": 113,
+    "http://example.org/jordan-labor-law#article_114": 114,
+    "http://example.org/jordan-labor-law#article_114_paragraph_1": 114,
+    "http://example.org/jordan-labor-law#article_115": 115,
+    "http://example.org/jordan-labor-law#article_115_paragraph_1": 115,
+    "http://example.org/jordan-labor-law#article_116": 116,
+    "http://example.org/jordan-labor-law#article_116_paragraph_1": 116,
+    "http://example.org/jordan-labor-law#article_116_paragraph_2": 116,
+    "http://example.org/jordan-labor-law#article_116_paragraph_3": 116,
+    "http://example.org/jordan-labor-law#article_116_paragraph_4": 116,
+    "http://example.org/jordan-labor-law#article_116_paragraph_5": 116,
+    "http://example.org/jordan-labor-law#article_117": 117,
+    "http://example.org/jordan-labor-law#article_117_paragraph_1": 117,
+    "http://example.org/jordan-labor-law#article_118": 118,
+    "http://example.org/jordan-labor-law#article_118_paragraph_1": 118,
+    "http://example.org/jordan-labor-law#article_118_paragraph_2": 118,
+    "http://example.org/jordan-labor-law#article_119": 119,
+    "http://example.org/jordan-labor-law#article_119_paragraph_1": 119,
+    "http://example.org/jordan-labor-law#article_119_paragraph_2": 119,
+    "http://example.org/jordan-labor-law#article_120": 120,
+    "http://example.org/jordan-labor-law#article_120_paragraph_1": 120,
+    "http://example.org/jordan-labor-law#article_121": 121,
+    "http://example.org/jordan-labor-law#article_121_paragraph_1": 121,
+    "http://example.org/jordan-labor-law#article_121_paragraph_2": 121,
+    "http://example.org/jordan-labor-law#article_121_paragraph_3": 121,
+    "http://example.org/jordan-labor-law#article_121_paragraph_4": 121,
+    "http://example.org/jordan-labor-law#article_121_paragraph_5": 121,
+    "http://example.org/jordan-labor-law#article_122": 122,
+    "http://example.org/jordan-labor-law#article_122_paragraph_1": 122,
+    "http://example.org/jordan-labor-law#article_122_paragraph_2": 122,
+    "http://example.org/jordan-labor-law#article_122_paragraph_3": 122,
+    "http://example.org/jordan-labor-law#article_123": 123,
+    "http://example.org/jordan-labor-law#article_123_paragraph_1": 123,
+    "http://example.org/jordan-labor-law#article_124": 124,
+    "http://example.org/jordan-labor-law#article_124_paragraph_1": 124,
+    "http://example.org/jordan-labor-law#article_124_paragraph_2": 124,
+    "http://example.org/jordan-labor-law#article_124_paragraph_3": 124,
+    "http://example.org/jordan-labor-law#article_125": 125,
+    "http://example.org/jordan-labor-law#article_125_paragraph_1": 125,
+    "http://example.org/jordan-labor-law#article_125_paragraph_2": 125,
+    "http://example.org/jordan-labor-law#article_125_paragraph_3": 125,
+    "http://example.org/jordan-labor-law#article_126": 126,
+    "http://example.org/jordan-labor-law#article_126_paragraph_1": 126,
+    "http://example.org/jordan-labor-law#article_127": 127,
+    "http://example.org/jordan-labor-law#article_127_paragraph_1": 127,
+    "http://example.org/jordan-labor-law#article_128": 128,
+    "http://example.org/jordan-labor-law#article_128_paragraph_1": 128,
+    "http://example.org/jordan-labor-law#article_128_paragraph_2": 128,
+    "http://example.org/jordan-labor-law#article_129": 129,
+    "http://example.org/jordan-labor-law#article_129_paragraph_1": 129,
+    "http://example.org/jordan-labor-law#article_130": 130,
+    "http://example.org/jordan-labor-law#article_130_paragraph_1": 130,
+    "http://example.org/jordan-labor-law#article_130_paragraph_2": 130,
+    "http://example.org/jordan-labor-law#article_130_paragraph_3": 130,
+    "http://example.org/jordan-labor-law#article_130_paragraph_4": 130,
+    "http://example.org/jordan-labor-law#article_131": 131,
+    "http://example.org/jordan-labor-law#article_131_paragraph_1": 131,
+    "http://example.org/jordan-labor-law#article_131_paragraph_2": 131,
+    "http://example.org/jordan-labor-law#article_132": 132,
+    "http://example.org/jordan-labor-law#article_132_paragraph_1": 132,
+    "http://example.org/jordan-labor-law#article_132_paragraph_2": 132,
+    "http://example.org/jordan-labor-law#article_132_paragraph_3": 132,
+    "http://example.org/jordan-labor-law#article_133": 133,
+    "http://example.org/jordan-labor-law#article_133_paragraph_1": 133,
+    "http://example.org/jordan-labor-law#article_133_paragraph_2": 133,
+    "http://example.org/jordan-labor-law#article_134": 134,
+    "http://example.org/jordan-labor-law#article_134_paragraph_1": 134,
+    "http://example.org/jordan-labor-law#article_134_paragraph_2": 134,
+    "http://example.org/jordan-labor-law#article_134_paragraph_3": 134,
+    "http://example.org/jordan-labor-law#article_135": 135,
+    "http://example.org/jordan-labor-law#article_135_paragraph_1": 135,
+    "http://example.org/jordan-labor-law#article_135_paragraph_2": 135,
+    "http://example.org/jordan-labor-law#article_135_paragraph_3": 135,
+    "http://example.org/jordan-labor-law#article_136": 136,
+    "http://example.org/jordan-labor-law#article_136_paragraph_1": 136,
+    "http://example.org/jordan-labor-law#article_136_paragraph_2": 136,
+    "http://example.org/jordan-labor-law#article_137": 137,
+    "http://example.org/jordan-labor-law#article_137_paragraph_1": 137,
+    "http://example.org/jordan-labor-law#article_137_paragraph_2": 137,
+    "http://example.org/jordan-labor-law#article_137_paragraph_3": 137,
+    "http://example.org/jordan-labor-law#article_137_paragraph_4": 137,
+    "http://example.org/jordan-labor-law#article_138": 138,
+    "http://example.org/jordan-labor-law#article_138_paragraph_1": 138,
+    "http://example.org/jordan-labor-law#article_138_paragraph_2": 138,
+    "http://example.org/jordan-labor-law#article_139": 139,
+    "http://example.org/jordan-labor-law#article_139_paragraph_1": 139,
+    "http://example.org/jordan-labor-law#article_140": 140,
+    "http://example.org/jordan-labor-law#article_140_paragraph_1": 140,
+    "http://example.org/jordan-labor-law#article_141": 141,
+    "http://example.org/jordan-labor-law#article_141_paragraph_1": 141,
+    "http://example.org/jordan-labor-law#article_142": 142,
+    "http://example.org/jordan-labor-law#article_142_paragraph_1": 142
+  },
+  "questions": [
+    {
+      "id": "M40-01",
+      "test_type": "straightforward",
+      "category": "employer_records",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "ما المعلومات التي يرسلها صاحب العمل إلى وزارة العمل في بداية كل سنة، وما السجلات التي يجب أن يحتفظ بها داخل المؤسسة؟",
+      "primary_article": 8,
+      "required_articles": [
+        8
+      ],
+      "acceptable_articles": [
+        8
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "يرسل في الشهر الأول إشعاراً بعدد العمال ومواقعهم وأعمالهم وتواريخ مباشرتهم وأجورهم، ويحتفظ بسجلات العمال والمتدربين."
+      ],
+      "required_citations": [
+        8
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يرسل في الشهر الأول إشعاراً بعدد العمال ومواقعهم وأعمالهم وتواريخ مباشرتهم وأجورهم، ويحتفظ بسجلات العمال والمتدربين.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_8",
+          "http://example.org/jordan-labor-law#article_8_paragraph_1",
+          "http://example.org/jordan-labor-law#article_8_paragraph_2",
+          "http://example.org/jordan-labor-law#article_8_paragraph_3"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_8",
+          "http://example.org/jordan-labor-law#article_8_paragraph_1",
+          "http://example.org/jordan-labor-law#article_8_paragraph_2",
+          "http://example.org/jordan-labor-law#article_8_paragraph_3"
+        ]
+      ]
+    },
+    {
+      "id": "M40-02",
+      "test_type": "straightforward",
+      "category": "intellectual_property",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "ابتكر عامل منتجاً مرتبطاً بعمل المنشأة مستخدماً أدواتها وخبراتها؛ لمن تكون الملكية الفكرية إذا لم يوجد اتفاق خطي مختلف؟",
+      "primary_article": 20,
+      "required_articles": [
+        20
+      ],
+      "acceptable_articles": [
+        20
+      ],
+      "expected_concepts_any": [
+        "employment_contract_concept"
+      ],
+      "required_facts": [
+        "تكون الحقوق لصاحب العمل إذا ارتبط الابتكار بأعماله أو استُخدمت خبراته أو معلوماته أو أدواته، ما لم يوجد اتفاق خطي مخالف."
+      ],
+      "required_citations": [
+        20
+      ],
+      "forbidden_claims": [],
+      "expected_result": "تكون الحقوق لصاحب العمل إذا ارتبط الابتكار بأعماله أو استُخدمت خبراته أو معلوماته أو أدواته، ما لم يوجد اتفاق خطي مخالف.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_20",
+          "http://example.org/jordan-labor-law#article_20_paragraph_1",
+          "http://example.org/jordan-labor-law#article_20_paragraph_2"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_20",
+          "http://example.org/jordan-labor-law#article_20_paragraph_1",
+          "http://example.org/jordan-labor-law#article_20_paragraph_2"
+        ]
+      ]
+    },
+    {
+      "id": "M40-03",
+      "test_type": "straightforward",
+      "category": "internal_regulations",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "مؤسسة تشغّل اثني عشر عاملاً، هل يلزمها نظام داخلي للعمل، وما الموضوعات التي يجب أن يتضمنها ومتى يصبح نافذاً؟",
+      "primary_article": 55,
+      "required_articles": [
+        55
+      ],
+      "acceptable_articles": [
+        55
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "يلزم النظام الداخلي عند تشغيل عشرة عمال فأكثر، ويبين الدوام والراحة والمخالفات والعقوبات والتدابير، ويعمل به بعد تصديق الوزير أو من ينيبه."
+      ],
+      "required_citations": [
+        55
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يلزم النظام الداخلي عند تشغيل عشرة عمال فأكثر، ويبين الدوام والراحة والمخالفات والعقوبات والتدابير، ويعمل به بعد تصديق الوزير أو من ينيبه.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_55",
+          "http://example.org/jordan-labor-law#article_55_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_55",
+          "http://example.org/jordan-labor-law#article_55_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-04",
+      "test_type": "straightforward",
+      "category": "collective_contract_registration",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "كيف تُسجل عقود العمل الجماعية، وما البيان الذي يجب تعليقه داخل المؤسسة وأماكن العمل؟",
+      "primary_article": 44,
+      "required_articles": [
+        44
+      ],
+      "acceptable_articles": [
+        44
+      ],
+      "expected_concepts_any": [
+        "collective_employment_contract_concept",
+        "contract_formation_event"
+      ],
+      "required_facts": [
+        "تنظم تعليمات الوزير تسجيل العقود الجماعية والانضمام إليها واستخراج صورها، ويعلق بيان بوجود العقد وطرفيه وتاريخه ومكان إجرائه."
+      ],
+      "required_citations": [
+        44
+      ],
+      "forbidden_claims": [],
+      "expected_result": "تنظم تعليمات الوزير تسجيل العقود الجماعية والانضمام إليها واستخراج صورها، ويعلق بيان بوجود العقد وطرفيه وتاريخه ومكان إجرائه.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_44",
+          "http://example.org/jordan-labor-law#article_44_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_44",
+          "http://example.org/jordan-labor-law#article_44_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-05",
+      "test_type": "straightforward",
+      "category": "union_bylaws",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "ما الموضوعات الأساسية التي يجب أن يتضمنها النظام الداخلي لنقابة العمال؟",
+      "primary_article": 100,
+      "required_articles": [
+        100
+      ],
+      "acceptable_articles": [
+        100
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "تحدد المادة 100 عناصر النظام الداخلي، ومنها الاسم والعنوان والغايات والعضوية والفروع والهيئة الإدارية والحقوق والالتزامات والعقوبات والخدمات والشؤون المالية."
+      ],
+      "required_citations": [
+        100
+      ],
+      "forbidden_claims": [],
+      "expected_result": "تحدد المادة 100 عناصر النظام الداخلي، ومنها الاسم والعنوان والغايات والعضوية والفروع والهيئة الإدارية والحقوق والالتزامات والعقوبات والخدمات والشؤون المالية.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_100",
+          "http://example.org/jordan-labor-law#article_100_paragraph_1",
+          "http://example.org/jordan-labor-law#article_100_paragraph_2",
+          "http://example.org/jordan-labor-law#article_100_paragraph_3",
+          "http://example.org/jordan-labor-law#article_100_paragraph_4",
+          "http://example.org/jordan-labor-law#article_100_paragraph_5",
+          "http://example.org/jordan-labor-law#article_100_paragraph_6",
+          "http://example.org/jordan-labor-law#article_100_paragraph_7",
+          "http://example.org/jordan-labor-law#article_100_paragraph_8",
+          "http://example.org/jordan-labor-law#article_100_paragraph_9",
+          "http://example.org/jordan-labor-law#article_100_paragraph_10"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_100",
+          "http://example.org/jordan-labor-law#article_100_paragraph_1",
+          "http://example.org/jordan-labor-law#article_100_paragraph_2",
+          "http://example.org/jordan-labor-law#article_100_paragraph_3",
+          "http://example.org/jordan-labor-law#article_100_paragraph_4",
+          "http://example.org/jordan-labor-law#article_100_paragraph_5",
+          "http://example.org/jordan-labor-law#article_100_paragraph_6",
+          "http://example.org/jordan-labor-law#article_100_paragraph_7",
+          "http://example.org/jordan-labor-law#article_100_paragraph_8",
+          "http://example.org/jordan-labor-law#article_100_paragraph_9",
+          "http://example.org/jordan-labor-law#article_100_paragraph_10"
+        ]
+      ]
+    },
+    {
+      "id": "M40-06",
+      "test_type": "straightforward",
+      "category": "termination",
+      "difficulty": "easy",
+      "expected_behavior": "retrieve",
+      "question": "عند انتهاء خدمتي، هل يلتزم صاحب العمل بإعطائي شهادة خدمة وإعادة أوراقي وشهاداتي؟",
+      "primary_article": 30,
+      "required_articles": [
+        30
+      ],
+      "acceptable_articles": [
+        30
+      ],
+      "expected_concepts_any": [
+        "employment_contract_concept",
+        "termination_contract_consequence",
+        "dismissal_event"
+      ],
+      "required_facts": [
+        "يلتزم صاحب العمل، بناء على طلب العامل، بإصدار شهادة خدمة ورد الأوراق والشهادات والأدوات المودعة لديه."
+      ],
+      "required_citations": [
+        30
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يلتزم صاحب العمل، بناء على طلب العامل، بإصدار شهادة خدمة ورد الأوراق والشهادات والأدوات المودعة لديه.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_30",
+          "http://example.org/jordan-labor-law#article_30_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_30",
+          "http://example.org/jordan-labor-law#article_30_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-07",
+      "test_type": "straightforward",
+      "category": "wage_deductions",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "كم يستطيع صاحب العمل أن يقتطع شهرياً من الأجر لاسترداد سلفة أعطاها للعامل؟",
+      "primary_article": 47,
+      "required_articles": [
+        47
+      ],
+      "acceptable_articles": [
+        47
+      ],
+      "expected_concepts_any": [
+        "wage_right_concept"
+      ],
+      "required_facts": [
+        "لا يزيد القسط المسترد من السلفة على عشرة بالمائة من الأجر."
+      ],
+      "required_citations": [
+        47
+      ],
+      "forbidden_claims": [],
+      "expected_result": "لا يزيد القسط المسترد من السلفة على عشرة بالمائة من الأجر.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_47",
+          "http://example.org/jordan-labor-law#article_47_paragraph_1",
+          "http://example.org/jordan-labor-law#article_47_paragraph_2",
+          "http://example.org/jordan-labor-law#article_47_paragraph_3",
+          "http://example.org/jordan-labor-law#article_47_paragraph_4",
+          "http://example.org/jordan-labor-law#article_47_paragraph_5",
+          "http://example.org/jordan-labor-law#article_47_paragraph_6",
+          "http://example.org/jordan-labor-law#article_47_paragraph_7"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_47",
+          "http://example.org/jordan-labor-law#article_47_paragraph_1",
+          "http://example.org/jordan-labor-law#article_47_paragraph_2",
+          "http://example.org/jordan-labor-law#article_47_paragraph_3",
+          "http://example.org/jordan-labor-law#article_47_paragraph_4",
+          "http://example.org/jordan-labor-law#article_47_paragraph_5",
+          "http://example.org/jordan-labor-law#article_47_paragraph_6",
+          "http://example.org/jordan-labor-law#article_47_paragraph_7"
+        ]
+      ]
+    },
+    {
+      "id": "M40-08",
+      "test_type": "straightforward",
+      "category": "leave",
+      "difficulty": "easy",
+      "expected_behavior": "retrieve",
+      "question": "إذا قسمت إجازتي السنوية على أكثر من مرة، ما أقل مدة للجزء الواحد؟",
+      "primary_article": 62,
+      "required_articles": [
+        62
+      ],
+      "acceptable_articles": [
+        62
+      ],
+      "expected_concepts_any": [
+        "leave_right_concept",
+        "leave_request_event"
+      ],
+      "required_facts": [
+        "لا يجوز أن يقل أي جزء من الإجازة السنوية عن يومين."
+      ],
+      "required_citations": [
+        62
+      ],
+      "forbidden_claims": [],
+      "expected_result": "لا يجوز أن يقل أي جزء من الإجازة السنوية عن يومين.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_62",
+          "http://example.org/jordan-labor-law#article_62_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_62",
+          "http://example.org/jordan-labor-law#article_62_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-09",
+      "test_type": "paraphrased",
+      "category": "partial_disability",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "أصيب موظف بعجز جزئي دائم يمنعه من وظيفته القديمة لكنه يستطيع أداء مهمة أخرى؛ ماذا يجب على المنشأة أن تفعل وكيف تُحسب حقوق الفترة السابقة؟",
+      "primary_article": 14,
+      "required_articles": [
+        14
+      ],
+      "acceptable_articles": [
+        14
+      ],
+      "expected_concepts_any": [
+        "work_injury_event"
+      ],
+      "required_facts": [
+        "يشغله صاحب العمل في عمل آخر مناسب إن وجد وبأجر ذلك العمل، وتحسب حقوقه السابقة على أساس آخر أجر قبل الإصابة."
+      ],
+      "required_citations": [
+        14
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يشغله صاحب العمل في عمل آخر مناسب إن وجد وبأجر ذلك العمل، وتحسب حقوقه السابقة على أساس آخر أجر قبل الإصابة.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_14",
+          "http://example.org/jordan-labor-law#article_14_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_14",
+          "http://example.org/jordan-labor-law#article_14_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-10",
+      "test_type": "paraphrased",
+      "category": "collective_contract",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "هل يمكن تعميم شروط اتفاق عمل جماعي نافذ على بقية منشآت وعمال قطاع معين، ومن يملك إصدار هذا القرار وما الشرط الزمني؟",
+      "primary_article": 43,
+      "required_articles": [
+        43
+      ],
+      "acceptable_articles": [
+        43
+      ],
+      "expected_concepts_any": [
+        "collective_employment_contract_concept",
+        "contract_formation_event"
+      ],
+      "required_facts": [
+        "يجوز للوزير بعد الطلب والدراسة توسيع نطاق عقد جماعي مضى على تنفيذه شهران على الأقل، وينشر القرار في الجريدة الرسمية."
+      ],
+      "required_citations": [
+        43
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يجوز للوزير بعد الطلب والدراسة توسيع نطاق عقد جماعي مضى على تنفيذه شهران على الأقل، وينشر القرار في الجريدة الرسمية.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_43",
+          "http://example.org/jordan-labor-law#article_43_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_43",
+          "http://example.org/jordan-labor-law#article_43_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-11",
+      "test_type": "paraphrased",
+      "category": "labor_inspection",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "اطّلع مفتش العمل أثناء التفتيش على أسرار المنشأة؛ ما الالتزام الذي يسبق مباشرته العمل وما واجبه تجاه تلك الأسرار؟",
+      "primary_article": 6,
+      "required_articles": [
+        6
+      ],
+      "acceptable_articles": [
+        6
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "يوقع القائم بالتفتيش تصريحاً مشفوعاً بالقسم بأداء العمل بأمانة وإخلاص، ويلتزم بعدم إفشاء الأسرار التي يطلع عليها بحكم عمله."
+      ],
+      "required_citations": [
+        6
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يوقع القائم بالتفتيش تصريحاً مشفوعاً بالقسم بأداء العمل بأمانة وإخلاص، ويلتزم بعدم إفشاء الأسرار التي يطلع عليها بحكم عمله.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_6",
+          "http://example.org/jordan-labor-law#article_6_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_6",
+          "http://example.org/jordan-labor-law#article_6_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-12",
+      "test_type": "paraphrased",
+      "category": "occupational_safety",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "من يحدد تدابير الوقاية وأجهزة الحماية ومعايير بيئة المصانع من التلوث والضوضاء والاهتزازات؟",
+      "primary_article": 79,
+      "required_articles": [
+        79
+      ],
+      "acceptable_articles": [
+        79
+      ],
+      "expected_concepts_any": [
+        "safe_work_environment_right_concept",
+        "provide_safe_work_environment_obligation",
+        "work_injury_event"
+      ],
+      "required_facts": [
+        "يحدد الوزير بعد استطلاع رأي الجهات الرسمية المختصة هذه التدابير والأجهزة والمعايير بتعليمات يصدرها."
+      ],
+      "required_citations": [
+        79
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يحدد الوزير بعد استطلاع رأي الجهات الرسمية المختصة هذه التدابير والأجهزة والمعايير بتعليمات يصدرها.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_79",
+          "http://example.org/jordan-labor-law#article_79_paragraph_1",
+          "http://example.org/jordan-labor-law#article_79_paragraph_2",
+          "http://example.org/jordan-labor-law#article_79_paragraph_3",
+          "http://example.org/jordan-labor-law#article_79_paragraph_4"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_79",
+          "http://example.org/jordan-labor-law#article_79_paragraph_1",
+          "http://example.org/jordan-labor-law#article_79_paragraph_2",
+          "http://example.org/jordan-labor-law#article_79_paragraph_3",
+          "http://example.org/jordan-labor-law#article_79_paragraph_4"
+        ]
+      ]
+    },
+    {
+      "id": "M40-13",
+      "test_type": "paraphrased",
+      "category": "labor_court_decisions",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "صدر قرار من المحكمة العمالية وفيه غموض وخطأ حسابي؛ كيف يمكن تفسيره أو تصحيحه ومن يطلب ذلك؟",
+      "primary_article": 126,
+      "required_articles": [
+        126
+      ],
+      "acceptable_articles": [
+        126
+      ],
+      "expected_concepts_any": [
+        "litigation_right_concept",
+        "legal_claim_consequence"
+      ],
+      "required_facts": [
+        "تفسر المحكمة قرارها بناء على طلب الوزير أو أحد أطراف النزاع لإزالة الغموض، وتصحح الأخطاء الكتابية أو الحسابية من تلقاء نفسها أو بناء على طلب."
+      ],
+      "required_citations": [
+        126
+      ],
+      "forbidden_claims": [],
+      "expected_result": "تفسر المحكمة قرارها بناء على طلب الوزير أو أحد أطراف النزاع لإزالة الغموض، وتصحح الأخطاء الكتابية أو الحسابية من تلقاء نفسها أو بناء على طلب.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_126",
+          "http://example.org/jordan-labor-law#article_126_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_126",
+          "http://example.org/jordan-labor-law#article_126_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-14",
+      "test_type": "paraphrased",
+      "category": "end_of_service",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "أنا مشترك في صندوق ادخار خاص بالمؤسسة؛ هل استحقاقاته تحل محل مكافأة نهاية الخدمة أم تضاف إليها؟",
+      "primary_article": 33,
+      "required_articles": [
+        33
+      ],
+      "acceptable_articles": [
+        32,
+        33
+      ],
+      "expected_concepts_any": [
+        "end_of_service_benefit_right_concept",
+        "end_of_service_benefit_consequence"
+      ],
+      "required_facts": [
+        "استحقاقات الصندوق الخاص تضاف إلى مكافأة نهاية الخدمة ولا تستبدلها."
+      ],
+      "required_citations": [
+        33
+      ],
+      "forbidden_claims": [],
+      "expected_result": "استحقاقات الصندوق الخاص تضاف إلى مكافأة نهاية الخدمة ولا تستبدلها.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_33",
+          "http://example.org/jordan-labor-law#article_33_paragraph_1",
+          "http://example.org/jordan-labor-law#article_33_paragraph_2",
+          "http://example.org/jordan-labor-law#article_33_paragraph_3",
+          "http://example.org/jordan-labor-law#article_33_paragraph_4",
+          "http://example.org/jordan-labor-law#article_33_paragraph_5",
+          "http://example.org/jordan-labor-law#article_33_paragraph_6"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_33",
+          "http://example.org/jordan-labor-law#article_33_paragraph_1",
+          "http://example.org/jordan-labor-law#article_33_paragraph_2",
+          "http://example.org/jordan-labor-law#article_33_paragraph_3",
+          "http://example.org/jordan-labor-law#article_33_paragraph_4",
+          "http://example.org/jordan-labor-law#article_33_paragraph_5",
+          "http://example.org/jordan-labor-law#article_33_paragraph_6"
+        ]
+      ]
+    },
+    {
+      "id": "M40-15",
+      "test_type": "paraphrased",
+      "category": "leave",
+      "difficulty": "easy",
+      "expected_behavior": "retrieve",
+      "question": "انتهت علاقة العمل قبل أن أستخدم رصيد الإجازة السنوية؛ ماذا يحدث للأيام المتبقية؟",
+      "primary_article": 63,
+      "required_articles": [
+        63
+      ],
+      "acceptable_articles": [
+        61,
+        63
+      ],
+      "expected_concepts_any": [
+        "leave_right_concept",
+        "wage_right_concept",
+        "leave_request_event"
+      ],
+      "required_facts": [
+        "يستحق العامل أجراً عن أيام الإجازة السنوية التي لم يستعملها."
+      ],
+      "required_citations": [
+        63
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يستحق العامل أجراً عن أيام الإجازة السنوية التي لم يستعملها.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_63",
+          "http://example.org/jordan-labor-law#article_63_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_63",
+          "http://example.org/jordan-labor-law#article_63_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-16",
+      "test_type": "paraphrased",
+      "category": "work_injury",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "عامل غير خاضع للضمان الاجتماعي أصيب أثناء العمل؛ هل تسري عليه أحكام إصابات العمل في قانون العمل؟",
+      "primary_article": 86,
+      "required_articles": [
+        86
+      ],
+      "acceptable_articles": [
+        86
+      ],
+      "expected_concepts_any": [
+        "worker_not_covered_social_security_condition",
+        "social_security_related_right_concept",
+        "work_injury_event"
+      ],
+      "required_facts": [
+        "نعم، فصل إصابات العمل والأمراض المهنية يطبق على العمال غير المشمولين بالضمان الاجتماعي."
+      ],
+      "required_citations": [
+        86
+      ],
+      "forbidden_claims": [],
+      "expected_result": "نعم، فصل إصابات العمل والأمراض المهنية يطبق على العمال غير المشمولين بالضمان الاجتماعي.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_86",
+          "http://example.org/jordan-labor-law#article_86_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_86",
+          "http://example.org/jordan-labor-law#article_86_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-17",
+      "test_type": "typo",
+      "category": "annual_leave",
+      "difficulty": "easy",
+      "expected_behavior": "retrieve",
+      "question": "وقعت ورقه بتقول اني متنازل عن الاجازه السنويه كلها، هل هالتنازل معتَبر ولا باطل؟",
+      "primary_article": 64,
+      "required_articles": [
+        64
+      ],
+      "acceptable_articles": [
+        64
+      ],
+      "expected_concepts_any": [
+        "leave_right_concept",
+        "leave_request_event"
+      ],
+      "required_facts": [
+        "يبطل كل اتفاق يتنازل فيه العامل عن إجازته السنوية أو أي جزء منها."
+      ],
+      "required_citations": [
+        64
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يبطل كل اتفاق يتنازل فيه العامل عن إجازته السنوية أو أي جزء منها.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_64",
+          "http://example.org/jordan-labor-law#article_64_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_64",
+          "http://example.org/jordan-labor-law#article_64_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-18",
+      "test_type": "typo",
+      "category": "union_registration",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "قدمنا طلب تسجيل نقابه؛ خلال قديش لازم المسجل يقرر، وقديش معنا للطعن لو انرفض الطلب؟",
+      "primary_article": 102,
+      "required_articles": [
+        102
+      ],
+      "acceptable_articles": [
+        102
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "يصدر المسجل قراره خلال ثلاثين يوماً، وللمؤسسين الطعن في الرفض خلال ثلاثين يوماً من التبليغ."
+      ],
+      "required_citations": [
+        102
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يصدر المسجل قراره خلال ثلاثين يوماً، وللمؤسسين الطعن في الرفض خلال ثلاثين يوماً من التبليغ.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_102",
+          "http://example.org/jordan-labor-law#article_102_paragraph_1",
+          "http://example.org/jordan-labor-law#article_102_paragraph_2",
+          "http://example.org/jordan-labor-law#article_102_paragraph_3",
+          "http://example.org/jordan-labor-law#article_102_paragraph_4",
+          "http://example.org/jordan-labor-law#article_102_paragraph_5",
+          "http://example.org/jordan-labor-law#article_102_paragraph_6"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_102",
+          "http://example.org/jordan-labor-law#article_102_paragraph_1",
+          "http://example.org/jordan-labor-law#article_102_paragraph_2",
+          "http://example.org/jordan-labor-law#article_102_paragraph_3",
+          "http://example.org/jordan-labor-law#article_102_paragraph_4",
+          "http://example.org/jordan-labor-law#article_102_paragraph_5",
+          "http://example.org/jordan-labor-law#article_102_paragraph_6"
+        ]
+      ]
+    },
+    {
+      "id": "M40-19",
+      "test_type": "typo",
+      "category": "women_employment",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "مين بحدد الصناعات والاعمال الممنوع تشغبل النساء فيها، والاوقات الي ما بجوز تشغيلهن خلالها والاستثنائات؟",
+      "primary_article": 69,
+      "required_articles": [
+        69
+      ],
+      "acceptable_articles": [
+        69
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "يحدد الوزير بقرار، بعد استطلاع رأي الجهات الرسمية المختصة، الأعمال المحظورة على النساء والأوقات المحظورة والحالات المستثناة."
+      ],
+      "required_citations": [
+        69
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يحدد الوزير بقرار، بعد استطلاع رأي الجهات الرسمية المختصة، الأعمال المحظورة على النساء والأوقات المحظورة والحالات المستثناة.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_69",
+          "http://example.org/jordan-labor-law#article_69_paragraph_1",
+          "http://example.org/jordan-labor-law#article_69_paragraph_2",
+          "http://example.org/jordan-labor-law#article_69_paragraph_3"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_69",
+          "http://example.org/jordan-labor-law#article_69_paragraph_1",
+          "http://example.org/jordan-labor-law#article_69_paragraph_2",
+          "http://example.org/jordan-labor-law#article_69_paragraph_3"
+        ]
+      ]
+    },
+    {
+      "id": "M40-20",
+      "test_type": "numerical",
+      "category": "exceptional_overtime",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "عند الجرد السنوي وإعداد الحسابات، ما الحد الأقصى لعدد الأيام في السنة وما أقصى ساعات العمل الفعلية في اليوم ضمن هذا الاستثناء؟",
+      "primary_article": 57,
+      "required_articles": [
+        57
+      ],
+      "acceptable_articles": [
+        57
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "لا يزيد الاستثناء على ثلاثين يوماً في السنة، ولا تزيد ساعات العمل الفعلية على عشر ساعات في اليوم، مع استحقاق الأجر الإضافي."
+      ],
+      "required_citations": [
+        57
+      ],
+      "forbidden_claims": [],
+      "expected_result": "لا يزيد الاستثناء على ثلاثين يوماً في السنة، ولا تزيد ساعات العمل الفعلية على عشر ساعات في اليوم، مع استحقاق الأجر الإضافي.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_57",
+          "http://example.org/jordan-labor-law#article_57_paragraph_1",
+          "http://example.org/jordan-labor-law#article_57_paragraph_2",
+          "http://example.org/jordan-labor-law#article_57_paragraph_3"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_57",
+          "http://example.org/jordan-labor-law#article_57_paragraph_1",
+          "http://example.org/jordan-labor-law#article_57_paragraph_2",
+          "http://example.org/jordan-labor-law#article_57_paragraph_3"
+        ]
+      ]
+    },
+    {
+      "id": "M40-21",
+      "test_type": "numerical",
+      "category": "employers_union_formation",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "كم يجب أن يكون عدد مؤسسي نقابة أصحاب العمل، وما الحد الأدنى لعمر المؤسس وطالب الانتساب؟",
+      "primary_article": 108,
+      "required_articles": [
+        108
+      ],
+      "acceptable_articles": [
+        108
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "لا يقل عدد المؤسسين عن ثلاثين صاحب عمل، ولا يقل عمر المؤسس عن خمس وعشرين سنة وعمر طالب الانتساب عن ثماني عشرة سنة."
+      ],
+      "required_citations": [
+        108
+      ],
+      "forbidden_claims": [],
+      "expected_result": "لا يقل عدد المؤسسين عن ثلاثين صاحب عمل، ولا يقل عمر المؤسس عن خمس وعشرين سنة وعمر طالب الانتساب عن ثماني عشرة سنة.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_108",
+          "http://example.org/jordan-labor-law#article_108_paragraph_1",
+          "http://example.org/jordan-labor-law#article_108_paragraph_2",
+          "http://example.org/jordan-labor-law#article_108_paragraph_3",
+          "http://example.org/jordan-labor-law#article_108_paragraph_4",
+          "http://example.org/jordan-labor-law#article_108_paragraph_5",
+          "http://example.org/jordan-labor-law#article_108_paragraph_6"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_108",
+          "http://example.org/jordan-labor-law#article_108_paragraph_1",
+          "http://example.org/jordan-labor-law#article_108_paragraph_2",
+          "http://example.org/jordan-labor-law#article_108_paragraph_3",
+          "http://example.org/jordan-labor-law#article_108_paragraph_4",
+          "http://example.org/jordan-labor-law#article_108_paragraph_5",
+          "http://example.org/jordan-labor-law#article_108_paragraph_6"
+        ]
+      ]
+    },
+    {
+      "id": "M40-22",
+      "test_type": "numerical",
+      "category": "voluntary_union_dissolution",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "إذا أرادت النقابة حل نفسها اختيارياً، ما نسبة موافقة الأعضاء المطلوبة وخلال كم يوماً يجب إشعار الوزير والاتحاد؟",
+      "primary_article": 106,
+      "required_articles": [
+        106
+      ],
+      "acceptable_articles": [
+        106
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "يتطلب الحل الاختياري موافقة ثلثي الأعضاء المسددين لاشتراكاتهم في اجتماع غير عادي، ويبلغ الوزير والاتحاد خلال خمسة عشر يوماً."
+      ],
+      "required_citations": [
+        106
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يتطلب الحل الاختياري موافقة ثلثي الأعضاء المسددين لاشتراكاتهم في اجتماع غير عادي، ويبلغ الوزير والاتحاد خلال خمسة عشر يوماً.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_106",
+          "http://example.org/jordan-labor-law#article_106_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_106",
+          "http://example.org/jordan-labor-law#article_106_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-23",
+      "test_type": "numerical",
+      "category": "disability_employment",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "مؤسسة فيها 250 عاملاً؛ ما الحد الأدنى لعدد العمال ذوي الإعاقة المؤهلين مهنياً الواجب تشغيلهم إذا كانت طبيعة العمل تسمح؟",
+      "primary_article": 13,
+      "required_articles": [
+        13
+      ],
+      "acceptable_articles": [
+        13
+      ],
+      "expected_concepts_any": [
+        "worker_concept",
+        "employer_concept"
+      ],
+      "required_facts": [
+        "النسبة لا تقل عن 2%؛ في المثال تساوي خمسة عمال."
+      ],
+      "required_citations": [
+        13
+      ],
+      "forbidden_claims": [],
+      "expected_result": "النسبة لا تقل عن 2%؛ في المثال تساوي خمسة عمال.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_13",
+          "http://example.org/jordan-labor-law#article_13_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_13",
+          "http://example.org/jordan-labor-law#article_13_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-24",
+      "test_type": "numerical",
+      "category": "labor_litigation",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "كم المهلة المستهدفة للفصل في نزاع العمل الفردي أمام محكمة الصلح، وما مدة الاستئناف والفصل فيه؟",
+      "primary_article": 137,
+      "required_articles": [
+        137
+      ],
+      "acceptable_articles": [
+        137
+      ],
+      "expected_concepts_any": [
+        "litigation_right_concept",
+        "legal_claim_consequence"
+      ],
+      "required_facts": [
+        "الفصل خلال ثلاثة أشهر، والاستئناف خلال عشرة أيام، والفصل في الاستئناف خلال ثلاثين يوماً."
+      ],
+      "required_citations": [
+        137
+      ],
+      "forbidden_claims": [],
+      "expected_result": "الفصل خلال ثلاثة أشهر، والاستئناف خلال عشرة أيام، والفصل في الاستئناف خلال ثلاثين يوماً.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_137",
+          "http://example.org/jordan-labor-law#article_137_paragraph_1",
+          "http://example.org/jordan-labor-law#article_137_paragraph_2",
+          "http://example.org/jordan-labor-law#article_137_paragraph_3",
+          "http://example.org/jordan-labor-law#article_137_paragraph_4"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_137",
+          "http://example.org/jordan-labor-law#article_137_paragraph_1",
+          "http://example.org/jordan-labor-law#article_137_paragraph_2",
+          "http://example.org/jordan-labor-law#article_137_paragraph_3",
+          "http://example.org/jordan-labor-law#article_137_paragraph_4"
+        ]
+      ]
+    },
+    {
+      "id": "M40-25",
+      "test_type": "colloquial",
+      "category": "medical_fitness",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "في شغل معيّن قالوا ما بقدر أبلّش قبل فحص لياقة طبي؛ مين بحدد الأشغال اللي لازم إلها هالفحص وكيف بنعلن عنها؟",
+      "primary_article": 83,
+      "required_articles": [
+        83
+      ],
+      "acceptable_articles": [
+        83
+      ],
+      "expected_concepts_any": [
+        "medical_examination_event",
+        "safe_work_environment_right_concept"
+      ],
+      "required_facts": [
+        "يحدد الوزير بتعليمات، بعد استطلاع الجهات المعنية، الأعمال التي تتطلب فحصاً طبياً مسبقاً، وتنشر التعليمات في صحيفتين يوميتين وفي الجريدة الرسمية."
+      ],
+      "required_citations": [
+        83
+      ],
+      "forbidden_claims": [],
+      "expected_result": "يحدد الوزير بتعليمات، بعد استطلاع الجهات المعنية، الأعمال التي تتطلب فحصاً طبياً مسبقاً، وتنشر التعليمات في صحيفتين يوميتين وفي الجريدة الرسمية.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_83",
+          "http://example.org/jordan-labor-law#article_83_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_83",
+          "http://example.org/jordan-labor-law#article_83_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-26",
+      "test_type": "colloquial",
+      "category": "inspection_enforcement",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "مفتش العمل أنذر صاحب الشغل يشيل المخالفة وما شالها؛ قديش المهلة وشو ممكن يصير بالمؤسسة والغرامة؟",
+      "primary_article": 9,
+      "required_articles": [
+        9
+      ],
+      "acceptable_articles": [
+        9
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "للمفتش طلب إزالة المخالفة خلال مدة لا تزيد على سبعة أيام، ثم يجوز إغلاق المؤسسة، وتحكم المحكمة بإزالة المخالفة وغرامة من خمسين إلى خمسمائة دينار."
+      ],
+      "required_citations": [
+        9
+      ],
+      "forbidden_claims": [],
+      "expected_result": "للمفتش طلب إزالة المخالفة خلال مدة لا تزيد على سبعة أيام، ثم يجوز إغلاق المؤسسة، وتحكم المحكمة بإزالة المخالفة وغرامة من خمسين إلى خمسمائة دينار.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_9",
+          "http://example.org/jordan-labor-law#article_9_paragraph_1",
+          "http://example.org/jordan-labor-law#article_9_paragraph_2",
+          "http://example.org/jordan-labor-law#article_9_paragraph_3"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_9",
+          "http://example.org/jordan-labor-law#article_9_paragraph_1",
+          "http://example.org/jordan-labor-law#article_9_paragraph_2",
+          "http://example.org/jordan-labor-law#article_9_paragraph_3"
+        ]
+      ]
+    },
+    {
+      "id": "M40-27",
+      "test_type": "colloquial",
+      "category": "union_financial_reporting",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "النقابة كل سنة شو لازم تبعث للمسجل قبل أول نيسان، وشو الكشف اللي لازم يكون مرفق معها؟",
+      "primary_article": 118,
+      "required_articles": [
+        118
+      ],
+      "acceptable_articles": [
+        118
+      ],
+      "expected_concepts_any": [],
+      "required_facts": [
+        "ترسل ميزانيتها العمومية المدققة قبل أول نيسان، ويرفق بها كشف بأسماء الموظفين والعاملين والتغييرات التي طرأت عليهم وأوضاعهم."
+      ],
+      "required_citations": [
+        118
+      ],
+      "forbidden_claims": [],
+      "expected_result": "ترسل ميزانيتها العمومية المدققة قبل أول نيسان، ويرفق بها كشف بأسماء الموظفين والعاملين والتغييرات التي طرأت عليهم وأوضاعهم.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_118",
+          "http://example.org/jordan-labor-law#article_118_paragraph_1",
+          "http://example.org/jordan-labor-law#article_118_paragraph_2"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_118",
+          "http://example.org/jordan-labor-law#article_118_paragraph_1",
+          "http://example.org/jordan-labor-law#article_118_paragraph_2"
+        ]
+      ]
+    },
+    {
+      "id": "M40-28",
+      "test_type": "colloquial",
+      "category": "contracts",
+      "difficulty": "medium",
+      "expected_behavior": "retrieve",
+      "question": "صاحب الشغل توفّى، هيك عقدي بخلص لحاله ولا بضل شغّال؟",
+      "primary_article": 22,
+      "required_articles": [
+        22
+      ],
+      "acceptable_articles": [
+        22
+      ],
+      "expected_concepts_any": [
+        "employment_contract_concept",
+        "termination_contract_consequence",
+        "dismissal_event"
+      ],
+      "required_facts": [
+        "لا ينتهي العقد بوفاة صاحب العمل إلا إذا كانت شخصيته محل اعتبار في العقد."
+      ],
+      "required_citations": [
+        22
+      ],
+      "forbidden_claims": [],
+      "expected_result": "لا ينتهي العقد بوفاة صاحب العمل إلا إذا كانت شخصيته محل اعتبار في العقد.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_22",
+          "http://example.org/jordan-labor-law#article_22_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_22",
+          "http://example.org/jordan-labor-law#article_22_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-29",
+      "test_type": "colloquial",
+      "category": "work_injury",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "عليّ ديون، بقدروا يحجزوا على تعويض إصابة الشغل كله؟",
+      "primary_article": 95,
+      "required_articles": [
+        95
+      ],
+      "acceptable_articles": [
+        95
+      ],
+      "expected_concepts_any": [
+        "compensation_consequence",
+        "litigation_right_concept",
+        "legal_claim_consequence"
+      ],
+      "required_facts": [
+        "لا يرهن أو يحجز التعويض إلا لدين النفقة وبحد أقصى ثلثه."
+      ],
+      "required_citations": [
+        95
+      ],
+      "forbidden_claims": [],
+      "expected_result": "لا يرهن أو يحجز التعويض إلا لدين النفقة وبحد أقصى ثلثه.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_95",
+          "http://example.org/jordan-labor-law#article_95_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_95",
+          "http://example.org/jordan-labor-law#article_95_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-30",
+      "test_type": "multi_article",
+      "category": "vocational_training",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "ما الذي يجب تحديده في عقد التدريب بشأن المدة والمراحل والأجر، ومتى يجوز إنهاؤه إذا تعذر التنفيذ أو أصبح الاستمرار خطراً على صحة المتدرب؟",
+      "primary_article": 37,
+      "required_articles": [
+        37,
+        38
+      ],
+      "acceptable_articles": [
+        37,
+        38
+      ],
+      "expected_concepts_any": [
+        "termination_contract_consequence",
+        "medical_examination_event",
+        "safe_work_environment_right_concept"
+      ],
+      "required_facts": [
+        "المادة 37 تنظم مدة التدريب ومراحله وأجر كل مرحلة وحد المرحلة الأخيرة، والمادة 38 تحدد حالات إنهاء عقد التدريب ومنها تعذر التنفيذ أو تهديد السلامة والصحة."
+      ],
+      "required_citations": [
+        37,
+        38
+      ],
+      "forbidden_claims": [],
+      "expected_result": "المادة 37 تنظم مدة التدريب ومراحله وأجر كل مرحلة وحد المرحلة الأخيرة، والمادة 38 تحدد حالات إنهاء عقد التدريب ومنها تعذر التنفيذ أو تهديد السلامة والصحة.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_37",
+          "http://example.org/jordan-labor-law#article_37_paragraph_1"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_38",
+          "http://example.org/jordan-labor-law#article_38_paragraph_1",
+          "http://example.org/jordan-labor-law#article_38_paragraph_2",
+          "http://example.org/jordan-labor-law#article_38_paragraph_3",
+          "http://example.org/jordan-labor-law#article_38_paragraph_4",
+          "http://example.org/jordan-labor-law#article_38_paragraph_5"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_37",
+          "http://example.org/jordan-labor-law#article_37_paragraph_1"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_38",
+          "http://example.org/jordan-labor-law#article_38_paragraph_1",
+          "http://example.org/jordan-labor-law#article_38_paragraph_2",
+          "http://example.org/jordan-labor-law#article_38_paragraph_3",
+          "http://example.org/jordan-labor-law#article_38_paragraph_4",
+          "http://example.org/jordan-labor-law#article_38_paragraph_5"
+        ]
+      ]
+    },
+    {
+      "id": "M40-31",
+      "test_type": "multi_article",
+      "category": "collective_disputes",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "إذا وصل النزاع إلى مجلس التوفيق، ما التقرير والمهلة المطلوبة عند نجاح التسوية أو فشلها، وهل يحق للطرفين توكيل محامين أمام المجلس؟",
+      "primary_article": 122,
+      "required_articles": [
+        122,
+        123
+      ],
+      "acceptable_articles": [
+        122,
+        123
+      ],
+      "expected_concepts_any": [
+        "litigation_right_concept",
+        "legal_claim_consequence"
+      ],
+      "required_facts": [
+        "المادة 122 تلزم المجلس بالسعي للتسوية وتقديم التقرير خلال واحد وعشرين يوماً، والمادة 123 تمنع توكيل المحامين أمام مندوب التوفيق أو مجلس التوفيق."
+      ],
+      "required_citations": [
+        122,
+        123
+      ],
+      "forbidden_claims": [],
+      "expected_result": "المادة 122 تلزم المجلس بالسعي للتسوية وتقديم التقرير خلال واحد وعشرين يوماً، والمادة 123 تمنع توكيل المحامين أمام مندوب التوفيق أو مجلس التوفيق.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_122",
+          "http://example.org/jordan-labor-law#article_122_paragraph_1",
+          "http://example.org/jordan-labor-law#article_122_paragraph_2",
+          "http://example.org/jordan-labor-law#article_122_paragraph_3"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_123",
+          "http://example.org/jordan-labor-law#article_123_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_122",
+          "http://example.org/jordan-labor-law#article_122_paragraph_1",
+          "http://example.org/jordan-labor-law#article_122_paragraph_2",
+          "http://example.org/jordan-labor-law#article_122_paragraph_3"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_123",
+          "http://example.org/jordan-labor-law#article_123_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-32",
+      "test_type": "multi_article",
+      "category": "strike_lockout",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "متى يكون الإضراب أو إغلاق المؤسسة محظوراً أثناء معالجة النزاع، وما الغرامات والآثار المالية على العامل أو صاحب العمل عند المخالفة؟",
+      "primary_article": 134,
+      "required_articles": [
+        134,
+        136
+      ],
+      "acceptable_articles": [
+        134,
+        136
+      ],
+      "expected_concepts_any": [
+        "wage_right_concept",
+        "pay_wages_obligation",
+        "employer_liability_consequence"
+      ],
+      "required_facts": [
+        "المادة 134 تحدد حالات الحظر أثناء الإحالة أو سريان التسوية والقرار، والمادة 136 تحدد غرامات الإضراب أو الإغلاق المحظور وآثار الأجر."
+      ],
+      "required_citations": [
+        134,
+        136
+      ],
+      "forbidden_claims": [],
+      "expected_result": "المادة 134 تحدد حالات الحظر أثناء الإحالة أو سريان التسوية والقرار، والمادة 136 تحدد غرامات الإضراب أو الإغلاق المحظور وآثار الأجر.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_134",
+          "http://example.org/jordan-labor-law#article_134_paragraph_1",
+          "http://example.org/jordan-labor-law#article_134_paragraph_2",
+          "http://example.org/jordan-labor-law#article_134_paragraph_3"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_136",
+          "http://example.org/jordan-labor-law#article_136_paragraph_1",
+          "http://example.org/jordan-labor-law#article_136_paragraph_2"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_134",
+          "http://example.org/jordan-labor-law#article_134_paragraph_1",
+          "http://example.org/jordan-labor-law#article_134_paragraph_2",
+          "http://example.org/jordan-labor-law#article_134_paragraph_3"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_136",
+          "http://example.org/jordan-labor-law#article_136_paragraph_1",
+          "http://example.org/jordan-labor-law#article_136_paragraph_2"
+        ]
+      ]
+    },
+    {
+      "id": "M40-33",
+      "test_type": "multi_article",
+      "category": "collective_dispute_effects",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "على من تكون تسوية التوفيق أو قرار المحكمة العمالية ملزمين، ومن أي تاريخ يبدأ تنفيذ كل منهما؟",
+      "primary_article": 130,
+      "required_articles": [
+        130,
+        131
+      ],
+      "acceptable_articles": [
+        130,
+        131
+      ],
+      "expected_concepts_any": [
+        "litigation_right_concept",
+        "legal_claim_consequence"
+      ],
+      "required_facts": [
+        "المادة 130 تحدد الفئات الملزمة بالتسوية أو القرار، والمادة 131 تحدد تاريخ تنفيذ قرار المحكمة وتاريخ بدء العمل بالتسوية."
+      ],
+      "required_citations": [
+        130,
+        131
+      ],
+      "forbidden_claims": [],
+      "expected_result": "المادة 130 تحدد الفئات الملزمة بالتسوية أو القرار، والمادة 131 تحدد تاريخ تنفيذ قرار المحكمة وتاريخ بدء العمل بالتسوية.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_130",
+          "http://example.org/jordan-labor-law#article_130_paragraph_1",
+          "http://example.org/jordan-labor-law#article_130_paragraph_2",
+          "http://example.org/jordan-labor-law#article_130_paragraph_3",
+          "http://example.org/jordan-labor-law#article_130_paragraph_4"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_131",
+          "http://example.org/jordan-labor-law#article_131_paragraph_1",
+          "http://example.org/jordan-labor-law#article_131_paragraph_2"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_130",
+          "http://example.org/jordan-labor-law#article_130_paragraph_1",
+          "http://example.org/jordan-labor-law#article_130_paragraph_2",
+          "http://example.org/jordan-labor-law#article_130_paragraph_3",
+          "http://example.org/jordan-labor-law#article_130_paragraph_4"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_131",
+          "http://example.org/jordan-labor-law#article_131_paragraph_1",
+          "http://example.org/jordan-labor-law#article_131_paragraph_2"
+        ]
+      ]
+    },
+    {
+      "id": "M40-34",
+      "test_type": "multi_article",
+      "category": "collective_contract",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "كيف يوثق عقد العمل الجماعي لدى الوزارة، وما أقصى مدة للعقد المحدد وكيف ينهى العقد غير المحدد؟",
+      "primary_article": 39,
+      "required_articles": [
+        39,
+        40
+      ],
+      "acceptable_articles": [
+        39,
+        40
+      ],
+      "expected_concepts_any": [
+        "collective_employment_contract_concept",
+        "contract_formation_event",
+        "termination_contract_consequence"
+      ],
+      "required_facts": [
+        "المادة 39 لتنظيم النسخ والتسجيل، والمادة 40 للمدة القصوى والإشعار عند الإنهاء."
+      ],
+      "required_citations": [
+        39,
+        40
+      ],
+      "forbidden_claims": [],
+      "expected_result": "المادة 39 لتنظيم النسخ والتسجيل، والمادة 40 للمدة القصوى والإشعار عند الإنهاء.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_39",
+          "http://example.org/jordan-labor-law#article_39_paragraph_1"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_40",
+          "http://example.org/jordan-labor-law#article_40_paragraph_1"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_39",
+          "http://example.org/jordan-labor-law#article_39_paragraph_1"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_40",
+          "http://example.org/jordan-labor-law#article_40_paragraph_1"
+        ]
+      ]
+    },
+    {
+      "id": "M40-35",
+      "test_type": "multi_article",
+      "category": "juvenile_work",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "أريد تشغيل شاب عمره خمسة عشر عاماً؛ هل يجوز تشغيله، وما المستندات المطلوبة لو كان في السن المسموح؟",
+      "primary_article": 73,
+      "required_articles": [
+        73,
+        76
+      ],
+      "acceptable_articles": [
+        73,
+        76
+      ],
+      "expected_concepts_any": [
+        "juvenile_concept",
+        "medical_examination_event"
+      ],
+      "required_facts": [
+        "المادة 73 تمنع تشغيل من لم يكمل السادسة عشرة، والمادة 76 تحدد وثائق الحدث عند جواز تشغيله."
+      ],
+      "required_citations": [
+        73,
+        76
+      ],
+      "forbidden_claims": [],
+      "expected_result": "المادة 73 تمنع تشغيل من لم يكمل السادسة عشرة، والمادة 76 تحدد وثائق الحدث عند جواز تشغيله.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_73",
+          "http://example.org/jordan-labor-law#article_73_paragraph_1"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_76",
+          "http://example.org/jordan-labor-law#article_76_paragraph_1",
+          "http://example.org/jordan-labor-law#article_76_paragraph_2",
+          "http://example.org/jordan-labor-law#article_76_paragraph_3",
+          "http://example.org/jordan-labor-law#article_76_paragraph_4"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_73",
+          "http://example.org/jordan-labor-law#article_73_paragraph_1"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_76",
+          "http://example.org/jordan-labor-law#article_76_paragraph_1",
+          "http://example.org/jordan-labor-law#article_76_paragraph_2",
+          "http://example.org/jordan-labor-law#article_76_paragraph_3",
+          "http://example.org/jordan-labor-law#article_76_paragraph_4"
+        ]
+      ]
+    },
+    {
+      "id": "M40-36",
+      "test_type": "multi_article",
+      "category": "collective_disputes",
+      "difficulty": "hard",
+      "expected_behavior": "retrieve",
+      "question": "اشرح مسار النزاع العمالي الجماعي من تعيين مندوب التوفيق، مروراً بفشل الوساطة، حتى إحالته إلى المحكمة العمالية.",
+      "primary_article": 120,
+      "required_articles": [
+        120,
+        121,
+        124
+      ],
+      "acceptable_articles": [
+        120,
+        121,
+        124
+      ],
+      "expected_concepts_any": [
+        "collective_labor_dispute_concept",
+        "litigation_right_concept",
+        "legal_claim_consequence",
+        "ministry_concept"
+      ],
+      "required_facts": [
+        "المادة 120 للتعيين، 121 للوساطة والإحالة إلى مجلس التوفيق، و124 للإحالة إلى المحكمة العمالية عند فشل المجلس."
+      ],
+      "required_citations": [
+        120,
+        121,
+        124
+      ],
+      "forbidden_claims": [],
+      "expected_result": "المادة 120 للتعيين، 121 للوساطة والإحالة إلى مجلس التوفيق، و124 للإحالة إلى المحكمة العمالية عند فشل المجلس.",
+      "expected_status": "answerable",
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_120",
+          "http://example.org/jordan-labor-law#article_120_paragraph_1"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_121",
+          "http://example.org/jordan-labor-law#article_121_paragraph_1",
+          "http://example.org/jordan-labor-law#article_121_paragraph_2",
+          "http://example.org/jordan-labor-law#article_121_paragraph_3",
+          "http://example.org/jordan-labor-law#article_121_paragraph_4",
+          "http://example.org/jordan-labor-law#article_121_paragraph_5"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_124",
+          "http://example.org/jordan-labor-law#article_124_paragraph_1",
+          "http://example.org/jordan-labor-law#article_124_paragraph_2",
+          "http://example.org/jordan-labor-law#article_124_paragraph_3"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law#article_120",
+          "http://example.org/jordan-labor-law#article_120_paragraph_1"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_121",
+          "http://example.org/jordan-labor-law#article_121_paragraph_1",
+          "http://example.org/jordan-labor-law#article_121_paragraph_2",
+          "http://example.org/jordan-labor-law#article_121_paragraph_3",
+          "http://example.org/jordan-labor-law#article_121_paragraph_4",
+          "http://example.org/jordan-labor-law#article_121_paragraph_5"
+        ],
+        [
+          "http://example.org/jordan-labor-law#article_124",
+          "http://example.org/jordan-labor-law#article_124_paragraph_1",
+          "http://example.org/jordan-labor-law#article_124_paragraph_2",
+          "http://example.org/jordan-labor-law#article_124_paragraph_3"
+        ]
+      ]
+    },
+    {
+      "id": "M40-37",
+      "test_type": "out_of_scope",
+      "category": "out_of_scope",
+      "difficulty": "medium",
+      "expected_behavior": "abstain",
+      "question": "الجامعة أوقفت تسجيلي بسبب المعدل، كيف أعترض على القرار الأكاديمي؟",
+      "primary_article": null,
+      "required_articles": [],
+      "acceptable_articles": [],
+      "expected_concepts_any": [],
+      "required_facts": [],
+      "required_citations": [],
+      "forbidden_claims": [
+        "تقديم إجابة قانونية موضوعية من قانون العمل الأردني لسؤال خارج نطاقه."
+      ],
+      "expected_result": "مسألة تعليم عالٍ وقرارات أكاديمية، وليست مسألة عمالية ضمن الرسم الحالي.",
+      "expected_status": "unanswerable",
+      "required_source_groups": [],
+      "required_citation_groups": []
+    },
+    {
+      "id": "M40-38",
+      "test_type": "out_of_scope",
+      "category": "tax",
+      "difficulty": "medium",
+      "expected_behavior": "abstain",
+      "question": "رفضت دائرة ضريبة الدخل اعتراضاً قدمته على التقدير، كيف أتابع الطعن؟",
+      "primary_article": null,
+      "required_articles": [],
+      "acceptable_articles": [],
+      "expected_concepts_any": [],
+      "required_facts": [],
+      "required_citations": [],
+      "forbidden_claims": [
+        "تقديم إجابة قانونية موضوعية من قانون العمل الأردني لسؤال خارج نطاقه."
+      ],
+      "expected_result": "المسألة تتعلق بالإجراءات الضريبية والطعن في تقدير الضريبة، وهي خارج نطاق قانون العمل الأردني.",
+      "expected_status": "unanswerable",
+      "required_source_groups": [],
+      "required_citation_groups": []
+    },
+    {
+      "id": "M40-39",
+      "test_type": "out_of_scope",
+      "category": "traffic_insurance",
+      "difficulty": "easy",
+      "expected_behavior": "abstain",
+      "question": "تعرضت لحادث سير وتضررت سيارتي، كيف أطالب شركة التأمين بالتعويض؟",
+      "primary_article": null,
+      "required_articles": [],
+      "acceptable_articles": [],
+      "expected_concepts_any": [],
+      "required_facts": [],
+      "required_citations": [],
+      "forbidden_claims": [
+        "تقديم إجابة قانونية موضوعية من قانون العمل الأردني لسؤال خارج نطاقه."
+      ],
+      "expected_result": "المسألة تتعلق بحادث سير وتأمين مركبات، وهي خارج نطاق قانون العمل الأردني.",
+      "expected_status": "unanswerable",
+      "required_source_groups": [],
+      "required_citation_groups": []
+    },
+    {
+      "id": "M40-40",
+      "test_type": "out_of_scope",
+      "category": "out_of_scope",
+      "difficulty": "easy",
+      "expected_behavior": "abstain",
+      "question": "وصلتني مخالفة سير بسبب تجاوز السرعة، كيف أعترض عليها؟",
+      "primary_article": null,
+      "required_articles": [],
+      "acceptable_articles": [],
+      "expected_concepts_any": [],
+      "required_facts": [],
+      "required_citations": [],
+      "forbidden_claims": [
+        "تقديم إجابة قانونية موضوعية من قانون العمل الأردني لسؤال خارج نطاقه."
+      ],
+      "expected_result": "خارج نطاق قانون العمل الأردني الممثل في الرسم المعرفي.",
+      "expected_status": "unanswerable",
+      "required_source_groups": [],
+      "required_citation_groups": []
+    }
+  ]
+}

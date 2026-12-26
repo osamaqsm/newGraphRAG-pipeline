@@ -1,0 +1,22 @@
+{
+  "triple_count": 4758,
+  "instance_nodes": 736,
+  "instance_uri_edges": 1799,
+  "semantic_nodes": 212,
+  "semantic_edges": 47,
+  "sources": 524,
+  "sources_with_text": 523,
+  "evidence_units": 649,
+  "directly_anchored_concepts": 212,
+  "concepts_without_direct_anchor": [],
+  "reachable_text_sources": 523,
+  "unreachable_text_sources": [],
+  "reference_placeholders": [],
+  "role_counts": {
+    "semantic_entity": 212,
+    "source": 524,
+    "container": 1
+  },
+  "warnings": [],
+  "usable": true
+}

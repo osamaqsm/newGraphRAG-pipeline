@@ -1,0 +1,951 @@
+{
+  "schema_version": "1",
+  "fingerprint": "f4c2f5b887d1951cf8fa87fa68a96b3d5ad38bfa2a052fdf04de110590878184",
+  "domain_context": "Jordanian Labour Law supplied pilot. Covers commencement, definitions, scope, inspection, termination, end-of-service benefits, savings arrangements, occupational injuries and compensation, with schedules and their entries. Partial corpus; no current-validity claim.",
+  "classes": [
+    {
+      "uri": "http://example.org/jordan-labor-law#Amendment",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ArbitraryDismissal",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Article",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#AssignAgreedWork",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#AssignmentOfDifferentWork",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Compensation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ContractFormation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ContractIsFixedTerm",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ContractIsIndefiniteTerm",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Definition",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [
+        "definition"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#DelayExceedsSevenDays",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#DisciplinaryAction",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#DisclosureOfEmployerSecrets",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Dismissal",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#DismissalWithoutLawfulGround",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Employer",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EmployerLiability",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EmploymentContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EmploymentRelation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EndOfServiceBenefit",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EndOfServiceBenefitRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Establishment",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#FixedTermContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#FollowLawfulInstructions",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#IndefiniteTermContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LaborDomainConcept",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Law",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LeaveRequest",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LeaveRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalActor",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalClaim",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalConcept",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalCondition",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalConsequence",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalEvent",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalObligation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalSource",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalViolation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LitigationRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#MedicalExamination",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#NaturalPerson",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#NonProvisionOfAgreedWork",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#OralContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Paragraph",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#PayWages",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#PerformWork",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#PreserveConfidentiality",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ProvideSafeWorkEnvironment",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#SafeWorkEnvironmentRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Schedule",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ScheduleEntry",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ScheduleNote",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [
+        "condition",
+        "applicability"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ScheduleSection",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#SickLeaveRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#SocialSecurityRelatedRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#StatutoryConcept",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#TerminationOfContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WageDelay",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WagePayment",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WageRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WeeklyRestRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WorkInjury",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WorkNegligence",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Worker",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WorkerNotCoveredBySocialSecurity",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WrittenContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [],
+      "rationale": "Reviewed from this supplied pilot ontology's declared class hierarchy."
+    }
+  ],
+  "properties": [
+    {
+      "uri": "http://example.org/jordan-labor-law#amendedBy",
+      "roles": [
+        "reference"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#basedOnEvent",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "condition",
+        "event"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#breachesObligation",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#committedBy",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#definedIn",
+      "roles": [
+        "evidence"
+      ],
+      "legal_roles": [
+        "definition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#defines",
+      "roles": [
+        "evidence"
+      ],
+      "legal_roles": [
+        "definition"
+      ],
+      "direction": "reverse",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasArticle",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasCondition",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasDefinition",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasEmployer",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasObligation",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasParagraph",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasRight",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasSchedule",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasScheduleEntry",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasScheduleNote",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasScheduleSection",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasSubEntry",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasWorker",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#isPartyTo",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#referencesSource",
+      "roles": [
+        "reference"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#regulatedBy",
+      "roles": [
+        "evidence"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#regulates",
+      "roles": [
+        "evidence"
+      ],
+      "legal_roles": [],
+      "direction": "reverse",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#resultsIn",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "condition",
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "both",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceIdentifier",
+      "roles": [
+        "identifier"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceOrder",
+      "roles": [
+        "order"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourcePage",
+      "roles": [
+        "metadata"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceText",
+      "roles": [
+        "source_text"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sufferedBy",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#supportedByArticle",
+      "roles": [
+        "evidence"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#supportedBySource",
+      "roles": [
+        "evidence"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#violatesRight",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://www.w3.org/2000/01/rdf-schema#comment",
+      "roles": [
+        "description"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://www.w3.org/2000/01/rdf-schema#label",
+      "roles": [
+        "label"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    },
+    {
+      "uri": "http://www.w3.org/2004/02/skos/core#altLabel",
+      "roles": [
+        "label"
+      ],
+      "legal_roles": [],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Reviewed mapping of supplied pilot schema and actual ABox endpoints."
+    }
+  ]
+}

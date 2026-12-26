@@ -1,0 +1,552 @@
+@prefix : <http://example.org/jordan-labor-law#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/jordan-labor-law> a owl:Ontology ;
+    rdfs:label "أنطولوجيا قانون العمل الأردني ذات الطبقتين"@ar,
+        "Jordanian Labor Law Two-Layer Ontology"@en ;
+    rdfs:comment "أنطولوجيا من طبقتين لقانون العمل الأردني: طبقة المصدر القانوني وطبقة المفاهيم القانونية الدلالية التي تشمل مفاهيم مجال العمل والمفاهيم التشريعية، مع علاقات استدلال وربط صريحة بينهما."@ar,
+        "توسعة V2 لتمثيل الجداول وأقسامها وبنودها وملاحظاتها كمصادر قانونية، مع النص الأصلي والإحالات وربط الأدلة. لا تتضمن بيانات قانونية معبأة أو محرك شروط أو حساب أنصبة."@ar,
+        "A two-layer ontology for Jordanian labor law: a legal-source layer and a semantic legal-concept layer containing labor-domain and statutory concepts, with explicit evidence bridges between them."@en ;
+    owl:versionInfo "4.0.0 - V2 with simple schedule sources" .
+
+:ArbitraryDismissal a owl:Class ;
+    rdfs:label "فصل تعسفي"@ar,
+        "Arbitrary Dismissal"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:AssignAgreedWork a owl:Class ;
+    rdfs:label "إسناد العمل المتفق عليه"@ar,
+        "Assign Agreed Work"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:AssignmentOfDifferentWork a owl:Class ;
+    rdfs:label "تكليف بعمل مختلف"@ar,
+        "Assignment of Different Work"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:Compensation a owl:Class ;
+    rdfs:label "تعويض"@ar,
+        "Compensation"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:ContractFormation a owl:Class ;
+    rdfs:label "إبرام العقد"@ar,
+        "Contract Formation"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:ContractIsFixedTerm a owl:Class ;
+    rdfs:label "العقد محدد المدة"@ar,
+        "Contract Is Fixed Term"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:ContractIsIndefiniteTerm a owl:Class ;
+    rdfs:label "العقد غير محدد المدة"@ar,
+        "Contract Is Indefinite Term"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:DelayExceedsSevenDays a owl:Class ;
+    rdfs:label "تجاوز التأخير سبعة أيام"@ar,
+        "Delay Exceeds Seven Days"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:DisciplinaryAction a owl:Class ;
+    rdfs:label "إجراء تأديبي"@ar,
+        "Disciplinary Action"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:DisclosureOfEmployerSecrets a owl:Class ;
+    rdfs:label "إفشاء أسرار صاحب العمل"@ar,
+        "Disclosure of Employer Secrets"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:Dismissal a owl:Class ;
+    rdfs:label "فصل"@ar,
+        "Dismissal"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:DismissalWithoutLawfulGround a owl:Class ;
+    rdfs:label "فصل دون سبب مشروع"@ar,
+        "Dismissal Without Lawful Ground"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:EmployerLiability a owl:Class ;
+    rdfs:label "مسؤولية صاحب العمل"@ar,
+        "Employer Liability"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:EndOfServiceBenefit a owl:Class ;
+    rdfs:label "مكافأة نهاية الخدمة"@ar,
+        "End of Service Benefit"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:EndOfServiceBenefitRight a owl:Class ;
+    rdfs:label "حق مكافأة نهاية الخدمة"@ar,
+        "End of Service Benefit Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:Establishment a owl:Class ;
+    rdfs:label "منشأة"@ar,
+        "Establishment"@en ;
+    rdfs:subClassOf :LegalActor .
+
+:FixedTermContract a owl:Class ;
+    rdfs:label "عقد محدد المدة"@ar,
+        "Fixed-Term Contract"@en ;
+    rdfs:subClassOf :EmploymentContract .
+
+:FollowLawfulInstructions a owl:Class ;
+    rdfs:label "اتباع التعليمات المشروعة"@ar,
+        "Follow Lawful Instructions"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:IndefiniteTermContract a owl:Class ;
+    rdfs:label "عقد غير محدد المدة"@ar,
+        "Indefinite-Term Contract"@en ;
+    rdfs:subClassOf :EmploymentContract .
+
+:LeaveRequest a owl:Class ;
+    rdfs:label "طلب إجازة"@ar,
+        "Leave Request"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:LeaveRight a owl:Class ;
+    rdfs:label "حق الإجازة"@ar,
+        "Leave Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:LegalClaim a owl:Class ;
+    rdfs:label "مطالبة قانونية"@ar,
+        "Legal Claim"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:LitigationRight a owl:Class ;
+    rdfs:label "حق التقاضي"@ar,
+        "Litigation Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:MedicalExamination a owl:Class ;
+    rdfs:label "فحص طبي"@ar,
+        "Medical Examination"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:NaturalPerson a owl:Class ;
+    rdfs:label "شخص طبيعي"@ar,
+        "Natural Person"@en ;
+    rdfs:subClassOf :LegalActor .
+
+:NonProvisionOfAgreedWork a owl:Class ;
+    rdfs:label "عدم توفير العمل المتفق عليه"@ar,
+        "Non-Provision of Agreed Work"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:OralContract a owl:Class ;
+    rdfs:label "عقد شفوي"@ar,
+        "Oral Contract"@en ;
+    rdfs:subClassOf :EmploymentContract .
+
+:PayWages a owl:Class ;
+    rdfs:label "دفع الأجور"@ar,
+        "Pay Wages"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:PerformWork a owl:Class ;
+    rdfs:label "أداء العمل"@ar,
+        "Perform Work"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:PreserveConfidentiality a owl:Class ;
+    rdfs:label "حفظ السرية"@ar,
+        "Preserve Confidentiality"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:ProvideSafeWorkEnvironment a owl:Class ;
+    rdfs:label "توفير بيئة عمل آمنة"@ar,
+        "Provide Safe Work Environment"@en ;
+    rdfs:subClassOf :LegalObligation .
+
+:SafeWorkEnvironmentRight a owl:Class ;
+    rdfs:label "حق بيئة العمل الآمنة"@ar,
+        "Safe Work Environment Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:SickLeaveRight a owl:Class ;
+    rdfs:label "حق الإجازة المرضية"@ar,
+        "Sick Leave Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:SocialSecurityRelatedRight a owl:Class ;
+    rdfs:label "حق متعلق بالضمان الاجتماعي"@ar,
+        "Social Security Related Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:StatutoryConcept a owl:Class ;
+    rdfs:label "مفهوم تشريعي"@ar,
+        "Statutory Concept"@en ;
+    rdfs:subClassOf :LegalConcept .
+
+:TerminationOfContract a owl:Class ;
+    rdfs:label "إنهاء العقد"@ar,
+        "Termination of Contract"@en ;
+    rdfs:subClassOf :LegalConsequence .
+
+:WageDelay a owl:Class ;
+    rdfs:label "تأخر دفع الأجور"@ar,
+        "Wage Delay"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:WagePayment a owl:Class ;
+    rdfs:label "دفع الأجر"@ar,
+        "Wage Payment"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:WageRight a owl:Class ;
+    rdfs:label "حق الأجر"@ar,
+        "Wage Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:WeeklyRestRight a owl:Class ;
+    rdfs:label "حق العطلة الأسبوعية"@ar,
+        "Weekly Rest Right"@en ;
+    rdfs:subClassOf :LegalRight .
+
+:WorkInjury a owl:Class ;
+    rdfs:label "إصابة عمل"@ar,
+        "Work Injury"@en ;
+    rdfs:subClassOf :LegalEvent .
+
+:WorkNegligence a owl:Class ;
+    rdfs:label "إهمال في العمل"@ar,
+        "Work Negligence"@en ;
+    rdfs:subClassOf :LegalViolation .
+
+:WorkerNotCoveredBySocialSecurity a owl:Class ;
+    rdfs:label "عامل غير مشمول بالضمان الاجتماعي"@ar,
+        "Worker Not Covered by Social Security"@en ;
+    rdfs:subClassOf :LegalCondition .
+
+:WrittenContract a owl:Class ;
+    rdfs:label "عقد خطي"@ar,
+        "Written Contract"@en ;
+    rdfs:subClassOf :EmploymentContract .
+
+:amendedBy a owl:ObjectProperty ;
+    rdfs:label "معدل بموجب"@ar,
+        "amended by"@en ;
+    rdfs:domain :Law ;
+    rdfs:range :Amendment .
+
+:basedOnEvent a owl:ObjectProperty ;
+    rdfs:label "مبني على حدث"@ar,
+        "based on event"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalEvent .
+
+:breachesObligation a owl:ObjectProperty ;
+    rdfs:label "يخرق التزامًا"@ar,
+        "breaches obligation"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalObligation .
+
+:committedBy a owl:ObjectProperty ;
+    rdfs:label "مرتكب من قبل"@ar,
+        "committed by"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalActor .
+
+:definedIn a owl:ObjectProperty ;
+    rdfs:label "معرّف في"@ar,
+        "defined in"@en ;
+    rdfs:domain :LaborDomainConcept ;
+    rdfs:range :Definition .
+
+:defines a owl:ObjectProperty ;
+    rdfs:label "يعرّف"@ar,
+        "defines"@en ;
+    rdfs:domain :Definition ;
+    rdfs:range :LaborDomainConcept .
+
+:hasArticle a owl:ObjectProperty ;
+    rdfs:label "له مادة"@ar,
+        "has article"@en ;
+    rdfs:domain :Law ;
+    rdfs:range :Article .
+
+:hasCondition a owl:ObjectProperty ;
+    rdfs:label "له شرط"@ar,
+        "has condition"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalCondition .
+
+:hasDefinition a owl:ObjectProperty ;
+    rdfs:label "له تعريف"@ar,
+        "has definition"@en ;
+    rdfs:domain :Article ;
+    rdfs:range :Definition .
+
+:hasEmployer a owl:ObjectProperty ;
+    rdfs:label "له صاحب عمل"@ar,
+        "has employer"@en ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range :Employer .
+
+:hasObligation a owl:ObjectProperty ;
+    rdfs:label "عليه التزام"@ar,
+        "has obligation"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :LegalObligation .
+
+:hasParagraph a owl:ObjectProperty ;
+    rdfs:label "له فقرة"@ar,
+        "has paragraph"@en ;
+    rdfs:domain :Article ;
+    rdfs:range :Paragraph .
+
+:hasRight a owl:ObjectProperty ;
+    rdfs:label "له حق"@ar,
+        "has right"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :LegalRight .
+
+:hasSchedule a owl:ObjectProperty ;
+    rdfs:label "له جدول ملحق"@ar,
+        "Has Schedule"@en ;
+    rdfs:domain :Law ;
+    rdfs:range :Schedule .
+
+:hasScheduleEntry a owl:ObjectProperty ;
+    rdfs:label "له بند جدول"@ar,
+        "Has Schedule Entry"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Schedule :ScheduleSection ) ] ;
+    rdfs:range :ScheduleEntry .
+
+:hasScheduleNote a owl:ObjectProperty ;
+    rdfs:label "له ملاحظة جدول"@ar,
+        "Has Schedule Note"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Schedule :ScheduleSection :ScheduleEntry ) ] ;
+    rdfs:range :ScheduleNote .
+
+:hasScheduleSection a owl:ObjectProperty ;
+    rdfs:label "له قسم جدول"@ar,
+        "Has Schedule Section"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :Schedule :ScheduleSection ) ] ;
+    rdfs:range :ScheduleSection .
+
+:hasSubEntry a owl:ObjectProperty ;
+    rdfs:label "له بند فرعي"@ar,
+        "Has Subentry"@en ;
+    rdfs:domain :ScheduleEntry ;
+    rdfs:range :ScheduleEntry .
+
+:hasWorker a owl:ObjectProperty ;
+    rdfs:label "له عامل"@ar,
+        "has worker"@en ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range :Worker .
+
+:isPartyTo a owl:ObjectProperty ;
+    rdfs:label "طرف في"@ar,
+        "is party to"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :EmploymentContract .
+
+:referencesSource a owl:ObjectProperty ;
+    rdfs:label "يحيل إلى مصدر قانوني"@ar,
+        "References Source"@en ;
+    rdfs:comment "إحالة صريحة من مصدر إلى آخر: مادة أو فقرة إلى جدول، أو ملاحظة إلى حالة. لا تعني الاحتواء أو انتقال الحكم، وليست علاقة متعدية. إذا تعذر حسم مقصد الإحالة تراجع قبل تأكيد الرابط."@ar ;
+    rdfs:domain :LegalSource ;
+    rdfs:range :LegalSource .
+
+:regulatedBy a owl:ObjectProperty ;
+    rdfs:label "منظم بموجب"@ar,
+        "regulated by"@en ;
+    rdfs:domain :LaborDomainConcept ;
+    rdfs:range :Article .
+
+:regulates a owl:ObjectProperty ;
+    rdfs:label "ينظم"@ar,
+        "regulates"@en ;
+    rdfs:domain :Article ;
+    rdfs:range :LaborDomainConcept .
+
+:resultsIn a owl:ObjectProperty ;
+    rdfs:label "يترتب عليه"@ar,
+        "results in"@en ;
+    rdfs:domain :LaborDomainConcept ;
+    rdfs:range :LegalConsequence .
+
+:sourceIdentifier a owl:DatatypeProperty ;
+    rdfs:label "معرف المصدر المحلي"@ar,
+        "Local Source Identifier"@en ;
+    rdfs:comment "رقم أو رمز المصدر داخل مصدره الأب؛ تساوي الأرقام لا يعني تطابق النودات. لا يستخدم كمفتاح عالمي."@ar ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:string .
+
+:sourceOrder a owl:DatatypeProperty ;
+    rdfs:label "الترتيب داخل المصدر الأب"@ar,
+        "Order Within Parent Source"@en ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:nonNegativeInteger .
+
+:sourcePage a owl:DatatypeProperty ;
+    rdfs:label "صفحة المصدر في PDF"@ar,
+        "PDF Source Page"@en ;
+    rdfs:comment "ترقيم صفحات PDF ابتداء من 1؛ يمكن تكرار الخاصية للمصدر الممتد على عدة صفحات."@ar ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:positiveInteger .
+
+:sourceText a owl:DatatypeProperty ;
+    rdfs:label "النص الأصلي"@ar,
+        "Original Source Text"@en ;
+    rdfs:comment "النص الكامل للوحدة المصدرية باللغة المناسبة، دون إحلال الملخص مكانه. يجب حفظ ارتباط أرقام الجدول بعناوين الأعمدة وعدم إسقاط سياقها أثناء الاستخراج."@ar ;
+    rdfs:domain :LegalSource ;
+    rdfs:range rdf:langString .
+
+:sufferedBy a owl:ObjectProperty ;
+    rdfs:label "متضرر منه"@ar,
+        "suffered by"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalActor .
+
+:supportedByArticle a owl:ObjectProperty ;
+    rdfs:label "مدعوم بالمادة"@ar,
+        "supported by article"@en ;
+    rdfs:domain :LaborDomainConcept ;
+    rdfs:range :Article ;
+    rdfs:subPropertyOf :supportedBySource .
+
+:violatesRight a owl:ObjectProperty ;
+    rdfs:label "ينتهك حقًا"@ar,
+        "violates right"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalRight .
+
+:Amendment a owl:Class ;
+    rdfs:label "تعديل"@ar,
+        "Amendment"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:Employer a owl:Class ;
+    rdfs:label "صاحب عمل"@ar,
+        "Employer"@en ;
+    rdfs:subClassOf :LegalActor .
+
+:EmploymentRelation a owl:Class ;
+    rdfs:label "علاقة عمل"@ar,
+        "Employment Relation"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:Paragraph a owl:Class ;
+    rdfs:label "فقرة"@ar,
+        "Paragraph"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:ScheduleNote a owl:Class ;
+    rdfs:label "ملاحظة جدول"@ar,
+        "Schedule Note"@en ;
+    rdfs:comment "ملاحظة بنصها الكامل؛ لا يشترط تحويل مضمونها إلى قاعدة حسابية. ارتباطها بمصدرها يحدد موضعها البنيوي، وليس بالضرورة كامل نطاق انطباقها القانوني."@ar ;
+    rdfs:subClassOf :LegalSource .
+
+:Worker a owl:Class ;
+    rdfs:label "عامل"@ar,
+        "Worker"@en ;
+    rdfs:subClassOf :LegalActor .
+
+:supportedBySource a owl:ObjectProperty ;
+    rdfs:label "مدعوم بمصدر قانوني"@ar,
+        "Supported By Source"@en ;
+    rdfs:comment "جسر أدلة بسيط من المفهوم القانوني إلى المادة أو الفقرة أو بند الجدول أو الملاحظة. لا يفرض تفكيك كل مصدر إلى مفاهيم."@ar ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :LegalSource .
+
+:Definition a owl:Class ;
+    rdfs:label "تعريف"@ar,
+        "Definition"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:Law a owl:Class ;
+    rdfs:label "قانون"@ar,
+        "Law"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:LegalConcept a owl:Class ;
+    rdfs:label "مفهوم قانوني"@ar,
+        "Legal Concept"@en .
+
+:Schedule a owl:Class ;
+    rdfs:label "جدول ملحق"@ar,
+        "Schedule"@en ;
+    rdfs:comment "نوع عام للجدول؛ رقمه وعنوانه ومحتواه بيانات عند بناء الجراف."@ar ;
+    rdfs:subClassOf :LegalSource .
+
+:ScheduleEntry a owl:Class ;
+    rdfs:label "بند أو حالة في جدول"@ar,
+        "Schedule Entry"@en ;
+    rdfs:comment "بند أو صف أو حالة، وقد يحتوي بنوداً فرعية. يحفظ النص والأرقام مع سياق عناوين الأعمدة، دون إلزام بتفكيكها إلى قياسات أو شروط مستقلة."@ar ;
+    rdfs:subClassOf :LegalSource .
+
+:ScheduleSection a owl:Class ;
+    rdfs:label "قسم جدول"@ar,
+        "Schedule Section"@en ;
+    rdfs:comment "قسم أو عنوان بنيوي داخل جدول، مع إمكان تعشيق الأقسام."@ar ;
+    rdfs:subClassOf :LegalSource .
+
+:Article a owl:Class ;
+    rdfs:label "مادة"@ar,
+        "Article"@en ;
+    rdfs:subClassOf :LegalSource .
+
+:LegalCondition a owl:Class ;
+    rdfs:label "شرط قانوني"@ar,
+        "Legal Condition"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:EmploymentContract a owl:Class ;
+    rdfs:label "عقد عمل"@ar,
+        "Employment Contract"@en ;
+    rdfs:subClassOf :EmploymentRelation .
+
+:LegalConsequence a owl:Class ;
+    rdfs:label "أثر قانوني"@ar,
+        "Legal Consequence"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalEvent a owl:Class ;
+    rdfs:label "حدث قانوني"@ar,
+        "Legal Event"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalObligation a owl:Class ;
+    rdfs:label "التزام قانوني"@ar,
+        "Legal Obligation"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalActor a owl:Class ;
+    rdfs:label "فاعل قانوني"@ar,
+        "Legal Actor"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalRight a owl:Class ;
+    rdfs:label "حق قانوني"@ar,
+        "Legal Right"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LegalViolation a owl:Class ;
+    rdfs:label "مخالفة قانونية"@ar,
+        "Legal Violation"@en ;
+    rdfs:subClassOf :LaborDomainConcept .
+
+:LaborDomainConcept a owl:Class ;
+    rdfs:label "مفهوم من مجال العمل"@ar,
+        "Labor Domain Concept"@en ;
+    rdfs:subClassOf :LegalConcept .
+
+:LegalSource a owl:Class ;
+    rdfs:label "مصدر قانوني"@ar,
+        "Legal Source"@en .
+
