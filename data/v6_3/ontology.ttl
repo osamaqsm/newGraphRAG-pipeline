@@ -1,0 +1,1255 @@
+# Jordanian Labor Law ontology — V6.2 candidate (schema / TBox only).
+# Retains V6.1 OOPS-informed bilingual descriptions and source/semantic layer disjointness.
+# Focused CQ refinement: temporalRelation domain union and documented value vocabulary.
+# No new named classes/properties, changed entity IRIs, hierarchy, range, inverse or containment axioms.
+# Based on the approved Stage 4 design manifest and the preserved V5 baseline.
+# GraphRAG-oriented extraction conventions (not new OWL axioms):
+#  - Use meaningful labels on contextual rule/condition/effect nodes.
+#  - Anchor semantic units directly to the most specific evidence that supports them.
+#  - Do not pool distinct branches or unrelated roles in generic high-degree hubs.
+#  - Assert genuine legal dependencies, not shortcuts without legal meaning.
+#  - Preserve source hierarchy; do not redundantly assert inferred superproperty edges.
+# Compatibility: eventDate uses xsd:string with exact YYYY-MM-DD convention;
+# sourceText uses rdf:PlainLiteral with explicit language tags in data.
+# Stage 6 (HermiT, SHACL and competency questions) remains separate.
+@prefix : <http://example.org/jordan-labor-law#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<http://example.org/jordan-labor-law> a owl:Ontology ;
+    owl:versionIRI <http://example.org/jordan-labor-law/6.2.0-candidate> ;
+    owl:versionInfo "6.2.0-candidate - focused CQ refinement of V6.1; temporal anchoring and documented calculation/effect vocabulary" ;
+    rdfs:label "أنطولوجيا قانون العمل الأردني ذات الطبقتين"@ar,
+        "Jordanian Labor Law Two-Layer Ontology"@en ;
+    rdfs:comment "أنطولوجيا قانون العمل الأردني ذات الطبقتين: طبقة المصادر القانونية وطبقة المفاهيم الدلالية. الإصدار السادس المرشح يميز الحكم والشرط والفعل والمخالفة والأثر، ويصف الأدوار والحسابات والإجراءات والجداول مع سند مصدري دقيق. مخطط (TBox) فقط دون حقائق تشريعية أو وقائع قضايا أو محرك تنفيذ قانوني."@ar,
+        "Jordanian Labor Law two-layer ontology: legal sources and semantic legal concepts. V6 candidate distinguishes rules, conditions, acts, violations and effects, and describes roles, calculations, procedures and schedules with precise source evidence. Schema (TBox) only, no statutory or case assertions and no executable legal-rule engine."@en .
+
+:ArbitraryDismissal a owl:Class ;
+    rdfs:label "فصل تعسفي"@ar,
+        "Arbitrary Dismissal"@en ;
+    rdfs:subClassOf :LegalViolation ;
+    rdfs:comment "نوع مخالفة يمثل الفصل الذي يثبت وصفه بالتعسف وفق الحكم وسند انطباقه؛ ليس كل فصل من هذا النوع تلقائياً."@ar,
+        "A type of legal violation representing dismissal qualified as arbitrary by an applicable, evidenced rule; dismissal alone does not establish that qualification."@en .
+
+:AssignAgreedWork a owl:Class ;
+    rdfs:label "إسناد العمل المتفق عليه"@ar,
+        "Assign Agreed Work"@en ;
+    rdfs:subClassOf :LegalObligation ;
+    rdfs:comment "مضمون التزام إسناد العمل المتفق عليه إلى العامل وفق سياق الحكم، لا واقعة تنفيذ الإسناد."@ar,
+        "The duty content of assigning the agreed work to the worker in the applicable rule's context, not an instance of actual performance."@en .
+
+:AssignmentOfDifferentWork a owl:Class ;
+    rdfs:label "تكليف بعمل مختلف"@ar,
+        "Assignment of Different Work"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث أو تكليف بعمل يختلف عن المتفق عليه؛ ينفصل وصف الحدث عن شروط جوازه أو وصفه بالمخالفة."@ar,
+        "An assignment to work different from the agreed work; its legality or qualification as a violation depends on the relevant rule and conditions."@en .
+
+:Compensation a owl:Class ;
+    rdfs:label "تعويض"@ar,
+        "Compensation"@en ;
+    rdfs:subClassOf :LegalConsequence ;
+    rdfs:comment "أثر قانوني ذو طبيعة تعويضية في سياقه؛ يحدد السند شروطه وأساس احتسابه إن وردا، دون إثبات استحقاق واقعة معينة."@ar,
+        "A compensatory legal effect in context; its conditions and calculation basis are evidenced separately when stated, not an established entitlement in a real case."@en .
+
+:ContractFormation a owl:Class ;
+    rdfs:label "إبرام العقد"@ar,
+        "Contract Formation"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث إبرام عقد العمل كما يصفه الحكم، لا العقد نفسه ولا حكم صحته."@ar,
+        "An event of forming an employment contract as described by a rule, distinct from the contract and a determination of its validity."@en .
+
+:ContractIsFixedTerm a owl:Class ;
+    rdfs:label "العقد محدد المدة"@ar,
+        "Contract Is Fixed Term"@en ;
+    rdfs:subClassOf :LegalCondition ;
+    rdfs:comment "معيار انطباق متعلق بكون عقد العمل محدد المدة؛ لا يساوي صنف العقد ذاته أو يثبت نوع عقد حقيقي."@ar,
+        "An applicability condition concerning the fixed-term status of an employment contract, distinct from the contract class or a factual classification of a real contract."@en .
+
+:ContractIsIndefiniteTerm a owl:Class ;
+    rdfs:label "العقد غير محدد المدة"@ar,
+        "Contract Is Indefinite Term"@en ;
+    rdfs:subClassOf :LegalCondition ;
+    rdfs:comment "معيار انطباق متعلق بكون عقد العمل غير محدد المدة؛ يظل مستقلاً عن العقد نفسه."@ar,
+        "An applicability condition concerning indefinite-term employment, distinct from the employment contract itself."@en .
+
+:DelayExceedsSevenDays a owl:Class ;
+    rdfs:label "تجاوز التأخير سبعة أيام"@ar,
+        "Delay Exceeds Seven Days"@en ;
+    rdfs:subClassOf :LegalCondition ;
+    owl:deprecated true ;
+    rdfs:comment "صنف تراثي مهمل للاحتفاظ بالتوافق فقط؛ لا يستخدم لاستنتاج حد زمني نافذ، بل يمثل الشرط وكميته السياقية من السند الصريح."@ar,
+        "Deprecated legacy condition retained for compatibility only; do not use it to assert an operative time threshold. Represent contextual conditions and quantities only when supported by the source."@en .
+
+:DisciplinaryAction a owl:Class ;
+    rdfs:label "إجراء تأديبي"@ar,
+        "Disciplinary Action"@en ;
+    rdfs:subClassOf :LegalConsequence ;
+    rdfs:comment "أثر أو إجراء ذو طبيعة تأديبية يربطه الحكم بشروطه وموضوعه؛ لا يدل بذاته على اتخاذ إجراء في قضية فعلية."@ar,
+        "A disciplinary legal consequence or measure linked to the conditions and subject of the relevant rule, not a claim that a measure was actually taken."@en .
+
+:DisclosureOfEmployerSecrets a owl:Class ;
+    rdfs:label "إفشاء أسرار صاحب العمل"@ar,
+        "Disclosure of Employer Secrets"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث إفشاء معلومات يصفها السياق بأسرار صاحب العمل؛ تحديد ما إذا كان مخالفة وآثاره منفصل عن الحدث."@ar,
+        "An event involving disclosure of information characterized in context as employer secrets; qualification as a violation and its effects are separate."@en .
+
+:Dismissal a owl:Class ;
+    rdfs:label "فصل"@ar,
+        "Dismissal"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث فصل العامل من العمل بحسب السياق القانوني؛ لا يدل بمجرده على عدم المشروعية أو التعسف أو استحقاق التعويض."@ar,
+        "A dismissal event in the employment context; it does not by itself establish unlawfulness, arbitrariness or compensation entitlement."@en .
+
+:DismissalWithoutLawfulGround a owl:Class ;
+    rdfs:label "فصل دون سبب مشروع"@ar,
+        "Dismissal Without Lawful Ground"@en ;
+    rdfs:subClassOf :LegalCondition ;
+    rdfs:comment "شرط يتعلق بوصف الفصل بأنه دون مسوغ مشروع في الحكم المعني؛ لا يستنتج من غياب المعلومات عن المسوغ."@ar,
+        "A condition concerning dismissal without lawful grounds in the applicable rule; absence of information about grounds does not establish it."@en .
+
+:EmployerLiability a owl:Class ;
+    rdfs:label "مسؤولية صاحب العمل"@ar,
+        "Employer Liability"@en ;
+    rdfs:subClassOf :LegalConsequence ;
+    rdfs:comment "أثر قانوني يتمثل في مسؤولية صاحب العمل عند توافر شروط الحكم، وليس نوع صاحب العمل أو إثبات مسؤولية فعلية."@ar,
+        "A legal consequence of employer liability under the applicable conditions, distinct from the employer actor or a finding of actual liability."@en .
+
+:EndOfServiceBenefit a owl:Class ;
+    rdfs:label "مكافأة نهاية الخدمة"@ar,
+        "End of Service Benefit"@en ;
+    rdfs:subClassOf :LegalConsequence ;
+    rdfs:comment "أثر قانوني متعلق بمكافأة نهاية الخدمة؛ يميز عن الحق فيها وعن طريقة احتسابها، ويظل مشروطاً بالسند."@ar,
+        "A legal effect relating to an end-of-service benefit, distinct from the right and its calculation and conditional on the supporting provision."@en .
+
+:EndOfServiceBenefitRight a owl:Class ;
+    rdfs:label "حق مكافأة نهاية الخدمة"@ar,
+        "End of Service Benefit Right"@en ;
+    rdfs:subClassOf :LegalRight ;
+    rdfs:comment "مضمون الحق في مكافأة نهاية الخدمة وفق شروط الحكم؛ لا يدل على دفع مبلغ أو ثبوت استحقاق عامل بعينه."@ar,
+        "The content of the right to an end-of-service benefit under the rule's conditions, not payment or a particular worker's established entitlement."@en .
+
+:Establishment a owl:Class ;
+    rdfs:label "منشأة"@ar,
+        "Establishment"@en ;
+    rdfs:subClassOf :LegalActor ;
+    rdfs:comment "نوع طرف يمثل المنشأة عندما يرد لها دور قانوني في الحكم؛ لا يثبت وجود منشأة أو هويتها أو مساواتها بصاحب العمل."@ar,
+        "An actor category for an establishment when it has a legal role in the rule; no actual identity or equivalence to an employer is assumed."@en .
+
+:FixedTermContract a owl:Class ;
+    rdfs:label "عقد محدد المدة"@ar,
+        "Fixed-Term Contract"@en ;
+    rdfs:subClassOf :EmploymentContract ;
+    rdfs:comment "نوع عقد عمل يوصف بأنه محدد المدة في السياق التشريعي؛ لا يستنتج تاريخ انتهاء أو مدة غير منصوص عليها."@ar,
+        "An employment-contract category characterized as fixed-term; no unstated end date or duration is inferred."@en .
+
+:FollowLawfulInstructions a owl:Class ;
+    rdfs:label "اتباع التعليمات المشروعة"@ar,
+        "Follow Lawful Instructions"@en ;
+    rdfs:subClassOf :LegalObligation ;
+    rdfs:comment "مضمون الالتزام باتباع التعليمات التي يصفها الحكم بالمشروعة ضمن شروطه؛ لا يفيد مشروعية كل تعليمات أو حصول التنفيذ."@ar,
+        "The duty to follow instructions characterized as lawful in the relevant rule, not a presumption that all instructions are lawful or followed."@en .
+
+:IndefiniteTermContract a owl:Class ;
+    rdfs:label "عقد غير محدد المدة"@ar,
+        "Indefinite-Term Contract"@en ;
+    rdfs:subClassOf :EmploymentContract ;
+    rdfs:comment "نوع عقد عمل يوصف بأنه غير محدد المدة؛ لا يستنتج منه حكم انتهاء العقد أو آثاره دون سند."@ar,
+        "An employment-contract category characterized as indefinite-term; termination conditions and effects require their own evidence."@en .
+
+:LeaveRequest a owl:Class ;
+    rdfs:label "طلب إجازة"@ar,
+        "Leave Request"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث أو طلب متعلق بالإجازة كما يرد في الحكم؛ لا يساوي الحق في الإجازة أو الموافقة عليها أو حصولها."@ar,
+        "An event of requesting leave described by the rule, distinct from entitlement, approval or actual leave taken."@en .
+
+:LeaveRight a owl:Class ;
+    rdfs:label "حق الإجازة"@ar,
+        "Leave Right"@en ;
+    rdfs:subClassOf :LegalRight ;
+    rdfs:comment "فئة الحق القانوني في الإجازة؛ يحدد الحكم نوعه وشروطه ومدته إن وردت، دون افتراض إجازة فعلية."@ar,
+        "A category of legal entitlement to leave; kind, conditions and duration depend on the source, not an actual leave occurrence."@en .
+
+:LegalClaim a owl:Class ;
+    rdfs:label "مطالبة قانونية"@ar,
+        "Legal Claim"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "مطالبة أو طلب حق بمفهوم عام؛ يفرق عن حدث تقديم مطالبة وعن حق التقاضي والأثر الناتج."@ar,
+        "Claim concept, distinct from claim filing, litigation right and resulting effect."@en .
+
+:LitigationRight a owl:Class ;
+    rdfs:label "حق التقاضي"@ar,
+        "Litigation Right"@en ;
+    rdfs:subClassOf :LegalRight ;
+    rdfs:comment "مضمون الحق في اللجوء إلى القضاء أو التقاضي بحسب نطاق الحكم وشروطه؛ يميز عن المطالبة وحدث تقديم الدعوى."@ar,
+        "The right to seek judicial recourse or litigate within the rule's scope and conditions, distinct from a claim or the act of filing proceedings."@en .
+
+:MedicalExamination a owl:Class ;
+    rdfs:label "فحص طبي"@ar,
+        "Medical Examination"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث أو خطوة إجرائية للفحص الطبي المنصوص عليه؛ يميز عن التقرير الطبي وعن إثبات الفحص أو نتيجته فعلياً."@ar,
+        "A medical examination event or procedural step specified in a rule, distinct from a report or proof of actual examination and results."@en .
+
+:NaturalPerson a owl:Class ;
+    rdfs:label "شخص طبيعي"@ar,
+        "Natural Person"@en ;
+    rdfs:subClassOf :LegalActor ;
+    rdfs:comment "نوع فاعل قانوني يمثل الشخص الطبيعي من حيث التصنيف، وليس هوية فرد حقيقي أو وضعه القانوني في قضية بعينها."@ar,
+        "A legal-actor category for a natural person, not the identity or case-specific status of an actual individual."@en .
+
+:NonProvisionOfAgreedWork a owl:Class ;
+    rdfs:label "عدم توفير العمل المتفق عليه"@ar,
+        "Non-Provision of Agreed Work"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث امتناع أو عدم توفير العمل المتفق عليه؛ لا يصنف مخالفة أو يرتب أثراً بمجرد تمثيل الحدث."@ar,
+        "An omission or event of not providing agreed work; representing it does not establish a violation or an automatic consequence."@en .
+
+:OralContract a owl:Class ;
+    rdfs:label "عقد شفوي"@ar,
+        "Oral Contract"@en ;
+    rdfs:subClassOf :EmploymentContract ;
+    rdfs:comment "نوع عقد عمل موصوف بأنه شفوي؛ لا يفترض صحة العقد أو بطلانه أو شروط الإثبات من هذا التصنيف وحده."@ar,
+        "An employment-contract category characterized as oral; validity and evidentiary conditions do not follow from that classification alone."@en .
+
+:PayWages a owl:Class ;
+    rdfs:label "دفع الأجور"@ar,
+        "Pay Wages"@en ;
+    rdfs:subClassOf :LegalObligation ;
+    rdfs:comment "مضمون الالتزام بدفع الأجور؛ يميز عن حدث الدفع وعن الحق في الأجر وتحدد معاييره بالسند."@ar,
+        "The duty content of paying wages, distinct from the payment event and the wage right, with its parameters grounded in the source."@en .
+
+:PerformWork a owl:Class ;
+    rdfs:label "أداء العمل"@ar,
+        "Perform Work"@en ;
+    rdfs:subClassOf :LegalObligation ;
+    rdfs:comment "مضمون الالتزام بأداء العمل في نطاق الحكم وشروطه، لا حدث أداء عمل مثبت."@ar,
+        "The duty content of performing work in the rule's scope and conditions, not proof of a performed act."@en .
+
+:PreserveConfidentiality a owl:Class ;
+    rdfs:label "حفظ السرية"@ar,
+        "Preserve Confidentiality"@en ;
+    rdfs:subClassOf :LegalObligation ;
+    rdfs:comment "مضمون الالتزام بحفظ السرية في نطاقه القانوني؛ يميز عن حدوث إفشاء أو ثبوت إخلال."@ar,
+        "The duty to maintain confidentiality within its legal context, distinct from an occurrence of disclosure or an established breach."@en .
+
+:ProvideSafeWorkEnvironment a owl:Class ;
+    rdfs:label "توفير بيئة عمل آمنة"@ar,
+        "Provide Safe Work Environment"@en ;
+    rdfs:subClassOf :LegalObligation ;
+    rdfs:comment "مضمون الالتزام بتوفير بيئة عمل آمنة ضمن ما يصرح به الحكم؛ لا يثبت أن بيئة معينة آمنة أو غير آمنة."@ar,
+        "The duty to provide a safe work environment as specified by the rule, not a finding about the safety of a particular workplace."@en .
+
+:SafeWorkEnvironmentRight a owl:Class ;
+    rdfs:label "حق بيئة العمل الآمنة"@ar,
+        "Safe Work Environment Right"@en ;
+    rdfs:subClassOf :LegalRight ;
+    rdfs:comment "مضمون الحق في بيئة عمل آمنة في السياق القانوني؛ يميز عن واجب توفيرها وعن تحققها فعلياً."@ar,
+        "The legal entitlement to a safe working environment, distinct from the duty to provide it and its actual realization."@en .
+
+:SickLeaveRight a owl:Class ;
+    rdfs:label "حق الإجازة المرضية"@ar,
+        "Sick Leave Right"@en ;
+    rdfs:subClassOf :LegalRight ;
+    rdfs:comment "نوع من حق الإجازة متعلق بالإجازة المرضية؛ تحفظ شروطه ومدده وأساسه من السند دون افتراض استحقاق شخص معين."@ar,
+        "A type of leave right concerning sick leave; conditions, periods and basis are taken from evidence, not assumed for a particular person."@en .
+
+:SocialSecurityRelatedRight a owl:Class ;
+    rdfs:label "حق متعلق بالضمان الاجتماعي"@ar,
+        "Social Security Related Right"@en ;
+    rdfs:subClassOf :LegalRight ;
+    rdfs:comment "مضمون حق قانوني له صلة بالضمان الاجتماعي في الحكم الممثل؛ لا يثبت الشمول أو عدمه ولا يستكمل أحكام تشريع آخر دون مصدره."@ar,
+        "A legal right related to social security in the represented provision; it does not establish coverage status or supply missing rules of another instrument."@en .
+
+:StatutoryConcept a owl:Class ;
+    rdfs:label "مفهوم تشريعي"@ar,
+        "Statutory Concept"@en ;
+    rdfs:subClassOf :LegalConcept ;
+    rdfs:comment "فئة مفاهيم دلالية تستخدم لتمثيل الأحكام القانونية ومعلماتها وأسسها الحسابية؛ ليست النصوص أو الوحدات المصدرية نفسها."@ar,
+        "A semantic category for legislative rules, their parameters and calculation bases; distinct from the source texts or units themselves."@en .
+
+:TerminationOfContract a owl:Class ;
+    rdfs:label "إنهاء العقد"@ar,
+        "Termination of Contract"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث انتهاء أو إنهاء عقد العمل كما يصفه السند؛ يميز عن العقد وعن الأثر القانوني المترتب على الحدث."@ar,
+        "An employment-contract termination or ending event described by the source, distinct from the contract and its legal consequences."@en .
+
+:WageDelay a owl:Class ;
+    rdfs:label "تأخر دفع الأجور"@ar,
+        "Wage Delay"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث تأخر دفع الأجر؛ يفسر التأخر ومعياره وفق السند ولا يصنف تلقائياً مخالفة أو يثبت مدة غير منصوص عليها."@ar,
+        "An event of delayed wage payment; interpretation and timing rely on evidence, without automatic qualification as a violation or an unstated threshold."@en .
+
+:WagePayment a owl:Class ;
+    rdfs:label "دفع الأجر"@ar,
+        "Wage Payment"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث دفع الأجر بوصفه فعلاً مذكوراً في الحكم، لا مضمون الالتزام بالدفع ولا الحق في الأجر ولا إثبات حصول الدفع فعلاً."@ar,
+        "A wage-payment event described by a rule, distinct from the duty to pay, the wage right, or proof of actual payment."@en .
+
+:WageRight a owl:Class ;
+    rdfs:label "حق الأجر"@ar,
+        "Wage Right"@en ;
+    rdfs:subClassOf :LegalRight ;
+    rdfs:comment "مضمون الحق القانوني في الأجر؛ يميز عن الالتزام بدفعه وحدث الدفع وأي مبلغ فعلي."@ar,
+        "The content of a legal right to wages, distinct from the duty to pay, payment as an event and an actual amount."@en .
+
+:WeeklyRestRight a owl:Class ;
+    rdfs:label "حق العطلة الأسبوعية"@ar,
+        "Weekly Rest Right"@en ;
+    rdfs:subClassOf :LegalRight ;
+    rdfs:comment "مضمون الحق في الراحة الأسبوعية وفق الحكم وشروطه؛ تحفظ المدة والتنظيم من المصدر دون افتراض تفاصيل."@ar,
+        "The entitlement to weekly rest under the applicable rule; duration and arrangements depend on the source and are not presumed."@en .
+
+:WorkInjury a owl:Class ;
+    rdfs:label "إصابة عمل"@ar,
+        "Work Injury"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث إصابة عمل أو نوعها كما يوصف في الحكم؛ يميز عن وصف المخالفة والمسؤولية والتعويض ودرجة الاستحقاق."@ar,
+        "A work-injury event or event type described by a rule, distinct from violation, liability, compensation or an established entitlement."@en .
+
+:WorkNegligence a owl:Class ;
+    rdfs:label "إهمال في العمل"@ar,
+        "Work Negligence"@en ;
+    rdfs:subClassOf :LegalEvent ;
+    rdfs:comment "حدث أو سلوك يوصف بالإهمال في العمل؛ توصيفه كمخالفة أو ترتيب أثر عليه يتوقف على الحكم وشروطه."@ar,
+        "An event or conduct characterized as work negligence; qualification as a violation or legal consequence depends on the relevant rule and conditions."@en .
+
+:WorkerNotCoveredBySocialSecurity a owl:Class ;
+    rdfs:label "عامل غير مشمول بالضمان الاجتماعي"@ar,
+        "Worker Not Covered by Social Security"@en ;
+    rdfs:subClassOf :LegalCondition ;
+    rdfs:comment "شرط انطباق يتعلق بوصف العامل بأنه غير مشمول بالضمان الاجتماعي؛ لا يستنتج من غياب بيانات الشمول."@ar,
+        "An applicability condition that a worker is not covered by social security; missing coverage information does not establish non-coverage."@en .
+
+:WrittenContract a owl:Class ;
+    rdfs:label "عقد خطي"@ar,
+        "Written Contract"@en ;
+    rdfs:subClassOf :EmploymentContract ;
+    rdfs:comment "نوع عقد عمل موصوف بأنه مكتوب؛ يميز عن نوع الوثيقة المطلوبة ولا يثبت وجود عقد موقع أو صحته بذاته."@ar,
+        "An employment-contract category characterized as written, distinct from a required document type and not proof of a signed or valid contract."@en .
+
+:amendedBy a owl:ObjectProperty ;
+    rdfs:label "معدل بموجب"@ar,
+        "amended by"@en ;
+    rdfs:domain :Law ;
+    rdfs:range :Amendment ;
+    rdfs:comment "يربط القانون بالمصدر الذي يعدله عند وجود إحالة أو سند صريح؛ لا يثبت سريانه الحالي أو يحل تعارض الإصدارات تلقائياً."@ar,
+        "Links a law to an evidenced amendment source; it does not establish current validity or automatically resolve conflicts between versions."@en .
+
+:basedOnEvent a owl:ObjectProperty ;
+    rdfs:label "مبني على حدث"@ar,
+        "based on event"@en ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :LegalEvent ;
+    rdfs:comment "يربط مفهوماً قانونياً بالحدث الذي يشكل أساسه وفق السند؛ ويستعمل أيضاً من LegalQuantity أو LegalConsequence للمرساة الزمنية مع temporalRelation إذا وردت. لا يثبت وقوع حدث أو تاريخ في قضية حقيقية."@ar,
+        "Links a legal concept to an evidenced underlying event. Also used from LegalQuantity or LegalConsequence for a temporal anchor with temporalRelation when stated; no actual event or date is inferred."@en .
+
+:breachesObligation a owl:ObjectProperty ;
+    rdfs:label "يخرق التزامًا"@ar,
+        "breaches obligation"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalObligation ;
+    rdfs:comment "يربط نوع المخالفة بالالتزام الذي يصف الحكم الإخلال به وفق السند؛ لا يفيد أن الالتزام انتهك فعلياً في قضية."@ar,
+        "Links a violation type to the duty identified as breached by the supporting rule, not proof of an actual case breach."@en .
+
+:committedBy a owl:ObjectProperty ;
+    rdfs:label "مرتكب من قبل"@ar,
+        "committed by"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalActor ;
+    rdfs:comment "يربط المخالفة بنوع الفاعل أو دوره الذي يعينه الحكم؛ لا ينسب ارتكاب مخالفة إلى شخص حقيقي."@ar,
+        "Links a violation to the actor category or role specified in the rule, not attribution of misconduct to an actual person."@en .
+
+:definedIn a owl:ObjectProperty ;
+    rdfs:label "معرّف في"@ar,
+        "defined in"@en ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :Definition ;
+    rdfs:comment "يربط المفهوم بوحدة التعريف التشريعي التي تعرفه صراحة؛ هو عكس defines ولا يعمم نطاق التعريف."@ar,
+        "Links a concept to its explicit legislative definition source, inverse of defines, without generalizing the definition's scope."@en .
+
+:defines a owl:ObjectProperty ;
+    rdfs:label "يعرّف"@ar,
+        "defines"@en ;
+    rdfs:domain :Definition ;
+    rdfs:range :LegalConcept ;
+    rdfs:comment "صلة تعريفية بالمصطلح؛ لا تعني تساوي مصطلحين ولا شمول التعريف كل التشريعات؛ قاعدة التعريف توضح النطاق."@ar,
+        "Definition-to-term link; not equivalence or global scope; scoped definition rules retain qualifications."@en .
+
+:hasArticle a owl:ObjectProperty ;
+    rdfs:label "له مادة"@ar,
+        "has article"@en ;
+    rdfs:domain :Law ;
+    rdfs:range :Article ;
+    rdfs:subPropertyOf :hasSourcePart ;
+    rdfs:comment "احتواء بنيوي مباشر يربط القانون بالمادة التي يتضمنها؛ لا يمثل إحالة أو استنتاج انطباق حكم."@ar,
+        "Direct structural containment linking a law to its article, not a reference or inference of applicability."@en .
+
+:hasCondition a owl:ObjectProperty ;
+    rdfs:label "له شرط"@ar,
+        "has condition"@en ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :LegalCondition ;
+    rdfs:comment "يربط الحكم أو المفهوم السياقي أو معلمته بالشرط المنطبق عليه. يستخدم ConditionGroup للتركيب المنطقي الصريح؛ تعدد الروابط لا يعني اقتراناً أو فصلاً. لا تجمع شروط فروع مختلفة في مفهوم موضوعي مشترك."@ar,
+        "Links a contextual rule, concept or parameter to its applicable condition. Use ConditionGroup for explicit Boolean structure; multiple links alone do not imply conjunction or disjunction. Do not pool unrelated branches on a shared topical node."@en .
+
+:hasDefinition a owl:ObjectProperty ;
+    rdfs:label "له تعريف"@ar,
+        "has definition"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Article :Paragraph ) ] ;
+    rdfs:range :Definition ;
+    rdfs:subPropertyOf :hasSourcePart ;
+    rdfs:comment "احتواء بنيوي مباشر يربط المادة أو الفقرة بوحدة تعريف واردة فيها؛ تميَّز الوحدة عن المفهوم المعرف."@ar,
+        "Direct structural containment of a definition unit within an article or paragraph, distinguished from the defined concept."@en .
+
+:hasEmployer a owl:ObjectProperty ;
+    rdfs:label "له صاحب عمل"@ar,
+        "has employer"@en ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range :Employer ;
+    rdfs:comment "يربط مفهوم عقد العمل بدور صاحب العمل المعين في الحكم أو الوصف القانوني؛ لا يدعي وجود عقد أو طرف حقيقي."@ar,
+        "Links an employment-contract concept to its specified employer role, not an assertion that an actual contract or party exists."@en .
+
+:hasObligation a owl:ObjectProperty ;
+    rdfs:label "عليه التزام"@ar,
+        "has obligation"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :LegalObligation ;
+    rdfs:comment "يربط دور الفاعل القانوني بمضمون التزامه في سياق الحكم؛ تحفظ الشروط والسند ولا يثبت أداء الواجب أو إخلاله."@ar,
+        "Links a legal-actor role to its duty content in the rule's context, retaining conditions and evidence rather than asserting performance or breach."@en .
+
+:hasParagraph a owl:ObjectProperty ;
+    rdfs:label "له فقرة"@ar,
+        "has paragraph"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Article :Paragraph ) ] ;
+    rdfs:range :Paragraph ;
+    rdfs:subPropertyOf :hasSourcePart ;
+    rdfs:comment "احتواء بنيوي مباشر يربط المادة أو الفقرة بالفقرة الفرعية المحددة من المصدر؛ لا تعني العلاقة تعدية أو انطباقاً قانونياً."@ar,
+        "Direct structural containment of a paragraph within an article or another paragraph, not transitive containment or legal applicability."@en .
+
+:hasRight a owl:ObjectProperty ;
+    rdfs:label "له حق"@ar,
+        "has right"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :LegalRight ;
+    rdfs:comment "يربط دور الفاعل القانوني بمضمون الحق المذكور في الحكم؛ لا يثبت استحقاق شخص بعينه دون الشروط."@ar,
+        "Links a legal-actor role to a right stated in the rule, without establishing a particular person's entitlement absent its conditions."@en .
+
+:hasWorker a owl:ObjectProperty ;
+    rdfs:label "له عامل"@ar,
+        "has worker"@en ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range :Worker ;
+    rdfs:comment "يربط مفهوم عقد العمل بدور العامل المعين فيه في السياق الممثل؛ لا يثبت وجود علاقة فعلية أو هوية طرف."@ar,
+        "Links an employment-contract concept to its specified worker role in context, not proof of a real relationship or party identity."@en .
+
+:isPartyTo a owl:ObjectProperty ;
+    rdfs:label "طرف في"@ar,
+        "is party to"@en ;
+    rdfs:domain :LegalActor ;
+    rdfs:range :EmploymentContract ;
+    rdfs:comment "يربط دور الفاعل بمفهوم العقد الذي يصفه الحكم بأنه طرف فيه؛ لا يستنتج هوية الأطراف أو انعقاد عقد فعلي."@ar,
+        "Links a legal-actor role to an employment-contract concept in which the rule identifies it as a party; actual formation or party identity is not inferred."@en .
+
+:regulatedBy a owl:ObjectProperty ;
+    rdfs:label "منظم بموجب"@ar,
+        "regulated by"@en ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :Article ;
+    rdfs:comment "يربط مفهوماً قانونياً بالمادة التي تنظمه وفق السند، وهو عكس regulates؛ لا يحل محل تمثيل الأحكام وشروطها وسند الفقرة الأدق."@ar,
+        "Links a legal concept to an article regulating it, inverse of regulates; does not substitute for contextual rules, conditions or more precise paragraph evidence."@en .
+
+:regulates a owl:ObjectProperty ;
+    rdfs:label "ينظم"@ar,
+        "regulates"@en ;
+    rdfs:domain :Article ;
+    rdfs:range :LegalConcept ;
+    rdfs:comment "يربط المادة بالمفهوم الذي تنظمه وفق السند، وهو عكس regulatedBy؛ التنظيم لا يعني أن المادة حكم ذري واحد أو أن الحكم ينطبق دائماً."@ar,
+        "Links an article to the legal concept it regulates, inverse of regulatedBy; not an assertion that the article is one rule or that it applies unconditionally."@en .
+
+:resultsIn a owl:ObjectProperty ;
+    rdfs:label "يترتب عليه"@ar,
+        "results in"@en ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :LegalConsequence ;
+    rdfs:comment "الأثر القانوني في سياقه وشروطه بوصفه LegalConsequence؛ عند تعدد الآثار يبين effectOperator إذا صرح المصدر، ويستخدم affectsConcept للشيء المتأثر وresultingConcept للحالة الناتجة. لا يفيد انطباقاً تلقائياً."@ar,
+        "Conditional consequence node only; use explicit effectOperator when warranted, affectsConcept for the affected object and resultingConcept for the changed state. No unconditional or automatic case applicability."@en .
+
+:sufferedBy a owl:ObjectProperty ;
+    rdfs:label "متضرر منه"@ar,
+        "suffered by"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalActor ;
+    rdfs:comment "يربط نوع المخالفة بالفاعل أو الدور الذي يعينه الحكم متضرراً منها؛ لا يثبت ضرراً فعلياً لشخص معين."@ar,
+        "Links a violation type to the actor role identified as affected by it, not a finding of actual harm to a specific person."@en .
+
+:supportedByArticle a owl:ObjectProperty ;
+    rdfs:label "مدعوم بالمادة"@ar,
+        "supported by article"@en ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :Article ;
+    rdfs:comment "يظل جسراً عاماً صالحاً للمادة فقط؛ لا يستخدم بدلاً من سند الفقرة أو الخلية عند توافرها."@ar,
+        "Article-level bridge; do not substitute for specific paragraph or cell evidence."@en .
+
+:violatesRight a owl:ObjectProperty ;
+    rdfs:label "ينتهك حقًا"@ar,
+        "violates right"@en ;
+    rdfs:domain :LegalViolation ;
+    rdfs:range :LegalRight ;
+    rdfs:comment "يربط المخالفة بالحق الذي يصف الحكم انتهاكه وفق السند؛ يميز بين مضمون الحق وواقعة الانتهاك وآثاره."@ar,
+        "Links a violation to the right identified as violated in the source, distinguishing the right, an occurrence of its violation and associated consequences."@en .
+
+:Amendment a owl:Class ;
+    rdfs:label "تعديل"@ar,
+        "Amendment"@en ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:comment "وحدة أو أداة مصدرية تمثل تعديلاً تشريعياً مذكوراً؛ صلتها بالقانون لا تثبت نفاذه الحالي أو كامل مضمونه دون سند."@ar,
+        "A source unit or instrument representing a legislative amendment; its connection to a law does not establish current validity or undocumented content."@en .
+
+:Employer a owl:Class ;
+    rdfs:label "صاحب عمل"@ar,
+        "Employer"@en ;
+    rdfs:subClassOf :LegalActor ;
+    rdfs:comment "نوع فاعل قانوني يمثل صاحب العمل في سياق الحكم؛ يميز عن الالتزامات والأحداث المرتبطة به ولا يفترض هوية شخص أو منشأة."@ar,
+        "A legal-actor category for the employer role in a rule, distinct from associated duties and events and not an assertion of a particular identity."@en .
+
+:EmploymentRelation a owl:Class ;
+    rdfs:label "علاقة عمل"@ar,
+        "Employment Relation"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "مفهوم العلاقة القانونية للعمل في سياق الحكم؛ يميز عن عقد العمل المعبر عنها وعن الأطراف والوقائع الفعلية."@ar,
+        "A concept for the employment relationship in context, distinct from the employment contract and from parties or actual case facts."@en .
+
+:Paragraph a owl:Class ;
+    rdfs:label "فقرة"@ar,
+        "Paragraph"@en ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:comment "وحدة مصدرية فرعية ضمن مادة أو فقرة أخرى، تحفظ موضعها ونصها وهويتها؛ ليست حكماً دلالياً مستقلاً بمجرد احتوائها النص."@ar,
+        "A structural source unit within an article or another paragraph, retaining its location, text and identifier; not itself a semantic rule."@en .
+
+:Worker a owl:Class ;
+    rdfs:label "عامل"@ar,
+        "Worker"@en ;
+    rdfs:subClassOf :LegalActor ;
+    rdfs:comment "نوع فاعل قانوني يمثل العامل في سياق الحكم؛ لا يفترض هوية عامل فعلي أو ثبوت حقوقه أو التزاماته في قضية معينة."@ar,
+        "A legal-actor category for the worker role in a rule, not an assertion about an actual worker or case-specific entitlements or duties."@en .
+
+:Law a owl:Class ;
+    rdfs:label "قانون"@ar,
+        "Law"@en ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:comment "مصدر يمثل قانوناً معيناً أو إحالة إليه وفق هوية المصدر وإصداره؛ لا يستنتج نفاذه الحالي أو مضمونه عند عدم توفر النص."@ar,
+        "A source representing a particular law or reference to it, identified within its source context and version; current validity or unavailable content is not inferred."@en .
+
+:LegalConcept a owl:Class ;
+    rdfs:label "مفهوم قانوني"@ar,
+        "Legal Concept"@en ;
+    rdfs:comment "جذر الطبقة الدلالية: مفهوم أو وحدة معرفة قانونية مشتقة من مصدر، مثل الحكم أو الحق أو الشرط أو الأثر، لا الوحدة المصدرية الحاملة للنص نفسها."@ar,
+        "Root of the semantic layer for an evidenced legal concept or knowledge unit, such as a rule, right, condition or effect, rather than the source unit carrying the text."@en .
+
+:Definition a owl:Class ;
+    rdfs:label "تعريف"@ar,
+        "Definition"@en ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:comment "وحدة مصدرية تحمل تعريفاً في النص التشريعي ضمن موضعه ونطاقه؛ يربط بها المفهوم المعرّف ولا تعد بذاتها تكافؤاً منطقياً عاماً."@ar,
+        "A source unit containing a definition in its legislative position and scope, connected to its defined concept without asserting unrestricted logical equivalence."@en .
+
+:LegalSource a owl:Class ;
+    rdfs:label "مصدر قانوني"@ar,
+        "Legal Source"@en ;
+    rdfs:comment "جذر طبقة المصادر: أداة أو وحدة مصدرية قابلة للتتبع بهويتها وموضعها وإصدارها، أو إحالة غير متاحة النص؛ تميز عن المفهوم الدلالي المستخرج منها."@ar,
+        "Root of the source layer for a traceable instrument or source unit identified by context, location and version, including unavailable referenced sources, distinct from extracted semantic concepts."@en .
+
+:Article a owl:Class ;
+    rdfs:label "مادة"@ar,
+        "Article"@en ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:comment "وحدة مادة تشريعية في سياق مصدر محدد وإصداره، تضم الفقرات أو التعريفات إن وجدت؛ تميز عن الأحكام الدلالية المستخرجة منها."@ar,
+        "A legislative article in a specific source and edition, with paragraphs or definitions where present, distinct from the semantic rules extracted from it."@en .
+
+:LegalCondition a owl:Class ;
+    rdfs:label "شرط قانوني"@ar,
+        "Legal Condition"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "شرط سياقي له معنى وموضوع محدد إن أمكن؛ نفي صريح عبر NOT؛ عدم وجود الشرط أو دليل لا يعني نفيه."@ar,
+        "Contextual condition, with explicit subject when possible; silence is not negation."@en .
+
+:EmploymentContract a owl:Class ;
+    rdfs:label "عقد عمل"@ar,
+        "Employment Contract"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "مفهوم عقد العمل في سياق الحكم بما فيه أنواعه؛ يميز عن العلاقة القانونية والأطراف ووثيقة العقد الصادرة أو الوقائع الفعلية."@ar,
+        "A concept for an employment contract and its categories in a rule, distinct from the employment relationship, parties, an issued contract document and actual cases."@en .
+
+:LegalConsequence a owl:Class ;
+    rdfs:label "أثر قانوني"@ar,
+        "Legal Consequence"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "أثر قانوني بما فيه تغيير أو بطلان أو سقوط أو استحقاق أو جزاء؛ محل الأثر عبر affectsConcept والحالة الناتجة عند وجودها عبر resultingConcept."@ar,
+        "Contextual legal effect, distinct from the affected thing and the triggering event."@en .
+
+:LegalEvent a owl:Class ;
+    rdfs:label "حدث قانوني"@ar,
+        "Legal Event"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "نوع حدث أو فعل أو امتناع محايد في نص قانوني، بما يشمل قالب الخطوة الإجرائية؛ لا يثبت وقوعه فعلياً أو كونه مخالفة بمجرده."@ar,
+        "Legal event, act or omission template; not an actual occurrence or violation."@en .
+
+:LegalObligation a owl:Class ;
+    rdfs:label "التزام قانوني"@ar,
+        "Legal Obligation"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "مضمون الواجب وليس وقوع الفعل؛ تبقى أصناف الواجبات المسماة أدواراً معيارية."@ar,
+        "Content of a duty, not its performance or an actual case obligation."@en .
+
+:LegalActor a owl:Class ;
+    rdfs:label "فاعل قانوني"@ar,
+        "Legal Actor"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "نوع أو دور الطرف المشار إليه في الحكم؛ لا استنتاج هويات أو أطراف واقعة فعلية."@ar,
+        "Actor category or contextual role, not an actual party or identity assertion."@en .
+
+:LegalRight a owl:Class ;
+    rdfs:label "حق قانوني"@ar,
+        "Legal Right"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "مضمون حق قانوني مشروط؛ لا يعني استحقاق شخص حقيقي."@ar,
+        "Contextual legal entitlement; no actual claimant entitlement inferred."@en .
+
+:LegalViolation a owl:Class ;
+    rdfs:label "مخالفة قانونية"@ar,
+        "Legal Violation"@en ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:comment "إخلال قانوني محدد بمقتضى حكم وشروط وسند؛ في الرسم التشريعي هو وصف نوع الإخلال لا مرتكب واقعة حقيقية."@ar,
+        "Evidenced kind of legal breach, not proof of an actual violation."@en .
+
+:LaborDomainConcept a owl:Class ;
+    rdfs:label "مفهوم من مجال العمل"@ar,
+        "Labor Domain Concept"@en ;
+    rdfs:subClassOf :LegalConcept ;
+    rdfs:comment "فئة المفاهيم الدلالية الخاصة بمجال العمل، ومنها الأطراف والحقوق والواجبات والأحداث والشروط والمخالفات والآثار."@ar,
+        "A category of labor-domain semantic concepts including actors, rights, duties, events, conditions, violations and effects."@en .
+
+# Explicit boundary between physical/legislative source units and extracted semantic units.
+:LegalSource owl:disjointWith :LegalConcept .
+
+# Inherited structural source and schedule vocabulary (V4/V5).
+
+:Schedule a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "جدول ملحق"@ar, "Schedule"@en ;
+    rdfs:comment "نوع عام للجدول؛ رقمه وعنوانه ومحتواه بيانات عند بناء الجراف."@ar,
+        "A general schedule category; its number, title and content are data populated during graph construction."@en .
+
+:ScheduleSection a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "قسم جدول"@ar, "Schedule Section"@en ;
+    rdfs:comment "قسم أو عنوان بنيوي داخل جدول، مع إمكان تعشيق الأقسام."@ar,
+        "A structural section or heading within a schedule, permitting nested sections."@en .
+
+:ScheduleEntry a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "بند أو حالة في جدول"@ar, "Schedule Entry"@en ;
+    rdfs:comment "الصف أو البند المصدري الأصلي وقد يتضمن بنوداً فرعية؛ تربط خلاياه عبر hasSourcePart وتحفظ أرقامها وسياق الأعمدة. لا يربط مباشرة عبر hasQuantity أو hasCondition."@ar,
+        "Original source row or item, possibly containing subentries, with cells through hasSourcePart. Preserve the original column context; not a semantic quantity or condition owner."@en .
+
+:ScheduleNote a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "ملاحظة جدول"@ar, "Schedule Note"@en ;
+    rdfs:comment "السند المصدري للملاحظة بنصها الكامل؛ عند وجود أثر قانوني يمثل حكم مستقل بشروطه وسنده. موضع الاحتواء البنيوي لا يعني كامل نطاق الانطباق."@ar,
+        "Source note with complete original text. Model a substantive legal effect as a separate contextual rule. Structural attachment alone does not establish scope."@en .
+
+:hasSchedule a owl:ObjectProperty ;
+    rdfs:domain :Law ;
+    rdfs:range :Schedule ;
+    rdfs:label "له جدول ملحق"@ar, "Has Schedule"@en ;
+    rdfs:subPropertyOf :hasSourcePart ;
+    rdfs:comment "احتواء بنيوي مباشر يربط القانون بالجدول الملحق به وفق المصدر؛ لا يستلزم أن كل بند ينطبق على كل حكم."@ar,
+        "Direct structural containment linking a law to an attached schedule, without implying that every entry applies to every rule."@en .
+
+:hasScheduleSection a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Schedule :ScheduleSection ) ] ;
+    rdfs:range :ScheduleSection ;
+    rdfs:label "له قسم جدول"@ar, "Has Schedule Section"@en ;
+    rdfs:subPropertyOf :hasSourcePart ;
+    rdfs:comment "احتواء بنيوي مباشر يربط الجدول أو قسمه بالقسم التابع؛ يحفظ تعشيق الأقسام دون استنتاج نطاق الانطباق."@ar,
+        "Direct structural containment connecting a schedule or section to its subordinate section, preserving nesting without inferring applicability scope."@en .
+
+:hasScheduleEntry a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Schedule :ScheduleSection ) ] ;
+    rdfs:range :ScheduleEntry ;
+    rdfs:label "له بند جدول"@ar, "Has Schedule Entry"@en ;
+    rdfs:subPropertyOf :hasSourcePart ;
+    rdfs:comment "احتواء بنيوي مباشر يربط جدولاً أو قسماً بالبند المصدري المذكور فيه؛ لا يحوله إلى كمية أو حكم قانوني."@ar,
+        "Direct structural containment linking a schedule or section to an entry, without treating the entry itself as a quantity or legal rule."@en .
+
+:hasSubEntry a owl:ObjectProperty ;
+    rdfs:domain :ScheduleEntry ;
+    rdfs:range :ScheduleEntry ;
+    rdfs:label "له بند فرعي"@ar, "Has Subentry"@en ;
+    rdfs:subPropertyOf :hasSourcePart ;
+    rdfs:comment "احتواء بنيوي مباشر يربط بند الجدول ببنده الفرعي المصرح به؛ يحفظ الترتيب والسياق ولا يفيد التعدية أو الانطباق."@ar,
+        "Direct structural containment of a stated subentry within a schedule entry, preserving order and context without assuming transitivity or applicability."@en .
+
+:hasScheduleNote a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Schedule :ScheduleSection :ScheduleEntry ) ] ;
+    rdfs:range :ScheduleNote ;
+    rdfs:label "له ملاحظة جدول"@ar, "Has Schedule Note"@en ;
+    rdfs:subPropertyOf :hasSourcePart ;
+    rdfs:comment "احتواء بنيوي مباشر يربط الجدول أو قسمه أو بنده بالملاحظة التابعة له؛ نطاق الأثر القانوني يحدد من نص الملاحظة لا من الاحتواء وحده."@ar,
+        "Direct structural containment of a note within a schedule, section or entry; legal-effect scope comes from the note, not containment alone."@en .
+
+:referencesSource a owl:ObjectProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range :LegalSource ;
+    rdfs:label "يحيل إلى مصدر قانوني"@ar, "References Source"@en ;
+    rdfs:comment "إحالة صريحة من مصدر إلى آخر: مادة أو فقرة إلى جدول، أو ملاحظة إلى حالة. لا تعني الاحتواء أو انتقال الحكم، وليست علاقة متعدية. إذا تعذر حسم مقصد الإحالة تراجع قبل تأكيد الرابط."@ar,
+        "An explicit reference from one source to another, such as from an article or paragraph to a schedule, or from a note to an entry. It does not imply containment or transfer of the rule and is not transitive. If the reference target cannot be resolved, review it before asserting the link."@en .
+
+:supportedBySource a owl:ObjectProperty ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :LegalSource ;
+    rdfs:label "مدعوم بمصدر قانوني"@ar, "Supported By Source"@en ;
+    rdfs:comment "جسر الأدلة من كل وحدة دلالية إلى أدق مصدر متاح يدعمها فعلاً، كفقرة أو صف أو خلية أو ملاحظة. لا يكفي سند موضوعي مشترك لإثبات كل علاقة فرعية. لا يفرض تفكيك كل مصدر إلى مفاهيم."@ar,
+        "Direct evidence bridge from each contextual semantic unit to the most specific available source that actually supports it. Topical evidence alone does not ground every statement; no requirement to decompose every source."@en .
+
+# Evidence bridge: both properties now accept any LegalConcept; the Article range remains narrower.
+:supportedByArticle rdfs:subPropertyOf :supportedBySource .
+
+:sourceIdentifier a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:string ;
+    rdfs:label "معرف المصدر المحلي"@ar, "Local Source Identifier"@en ;
+    rdfs:comment "الرقم أو الرمز المطبوع المحلي كما ورد؛ هوية المصدر من إصدار المصدر ومساره وترتيبه البنيوي المستقل. تساوي الأرقام لا يعني تطابق العقد ولا يجعله مفتاحاً عالمياً."@ar,
+        "Local printed identifier, not a global key; edition and structural path/order identify source. Equal printed numbers do not imply identical nodes."@en .
+
+:sourceText a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range rdf:PlainLiteral ;
+    rdfs:label "النص الأصلي"@ar, "Original Source Text"@en ;
+    rdfs:comment "النص الأصلي الكامل الموثق للوحدة المصدرية مع وسم اللغة، دون إحلال الملخص مكانه. يحفظ ارتباط الأرقام برؤوس الأعمدة؛ الخلية الفارغة لا قيمة عددية لها. لا نص مختلق لمصدر غير مقدم. تستعمل rdf:PlainLiteral كمدى OWL 2 مع الحفاظ على وسوم اللغة في البيانات."@ar,
+        "Preserve full original source text with its language tag, never substitute a summary. Keep column context; a verified blank cell has no numeric value. Never fabricate unavailable source text. The OWL 2 range is rdf:PlainLiteral; language tags remain required by the extraction convention."@en .
+
+:sourcePage a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "صفحة المصدر في PDF"@ar, "PDF Source Page"@en ;
+    rdfs:comment "ترقيم صفحات PDF ابتداء من 1؛ يمكن تكرار الخاصية للمصدر الممتد على عدة صفحات."@ar,
+        "One-based PDF page number; this property may be repeated for a source unit spanning several pages."@en .
+
+:sourceOrder a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "الترتيب داخل المصدر الأب"@ar, "Order Within Parent Source"@en ;
+    rdfs:comment "ترتيب المصدر داخل مصدره الأب؛ للخلية موضع العمود الأول، وتلحق بقية مسارات رؤوس الأعمدة صراحة عند الدمج."@ar,
+        "Order within structural parent; first column position for a cell, explicit header paths for joined columns."@en .
+
+# ============================================================
+# Inherited rule-level vocabulary, revised in V6 (schema only).
+# No statutory facts, case facts, or question-specific entities.
+# ============================================================
+
+# Hierarchy and explicit inverses of existing evidence/source relations.
+:SickLeaveRight rdfs:subClassOf :LeaveRight .
+:defines owl:inverseOf :definedIn .
+:regulates owl:inverseOf :regulatedBy .
+
+:LegalRule a owl:Class ;
+    rdfs:subClassOf :StatutoryConcept ;
+    rdfs:label "حكم قانوني"@ar, "Legal Rule"@en ;
+    rdfs:comment "حكم ذري ذو غرض معياري أو تشريعي واحد (ruleKind) وشروط وسند، وليس المصدر ولا وقوعاً حقيقياً. أعط سياقاً مستقلاً للفروع المختلفة."@ar,
+        "Atomic evidenced normative or statutory rule with distinct context and primary ruleKind; not a provision or case occurrence."@en .
+
+:ConditionGroup a owl:Class ;
+    rdfs:subClassOf :LegalCondition ;
+    rdfs:label "مجموعة شروط"@ar, "Condition Group"@en ;
+    rdfs:comment "تجميع صريح لمجموعة AND/OR أو NOT أحادية؛ ليست قائمة روابط ضمنية أو مجموعة آثار."@ar,
+        "Explicit AND/OR or unary NOT group; not an effect group."@en .
+
+:LegalCalculation a owl:Class ;
+    rdfs:subClassOf :StatutoryConcept ;
+    rdfs:label "احتساب قانوني"@ar, "Legal Calculation"@en ;
+    rdfs:comment "وصف لطريقة احتساب منصوص عليها أو مستندة صراحة إلى القانون، مع الأساس والمعلمات والحدود والشروط. ليس نتيجة احتساب في قضية ولا محركاً تنفيذياً."@ar,
+        "An evidenced description of a legally prescribed calculation method, with its basis, parameters, bounds and conditions; not a computed case result or executable engine."@en .
+
+:CalculationBasis a owl:Class ;
+    rdfs:subClassOf :StatutoryConcept ;
+    rdfs:label "أساس الاحتساب"@ar, "Calculation Basis"@en ;
+    rdfs:comment "المرجع الذي يعتمد عليه الاحتساب، مثل الأجر الأخير أو متوسط الأجر خلال فترة محددة. يجوز ربطه بمعلمات توضح فترة المتوسط أو غيرها."@ar,
+        "The reference quantity or measure used as a calculation basis, such as last wage or average wage over a stated period. May carry quantities specifying its reference period or other parameters."@en .
+
+:LegalQuantity a owl:Class ;
+    rdfs:subClassOf :StatutoryConcept ;
+    rdfs:label "كمية قانونية"@ar, "Legal Quantity"@en ;
+    rdfs:comment "معلمة كمية ذات دور وسياق ووحدة: قيمة مفردة أو حدود أو نسبة كسرية دقيقة. تحفظ الصلة بالمصدر ولا يجوز استنتاج قيمة غير منصوص عليها أو مساواة نسبة العجز بنسبة التعويض دون سند."@ar,
+        "A quantitative legal parameter with a role, context and unit: an exact value, bound or fractional ratio. Preserve evidence; do not infer unstated values or equate disability and compensation percentages without evidence."@en .
+
+# Rule structure and dependency relations.
+
+:governsConcept a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalConcept ;
+    rdfs:label "يحكم مفهوماً قانونياً"@ar, "Governs Legal Concept"@en ;
+    rdfs:comment "الهدف الموضوعي للحكم عندما لا تناسبه علاقة أكثر تحديداً؛ في تعريف مكوّن هو المصطلح المعرّف، وفي المرض المهني هو المرض المذكور. ليس سنداً أو إثباتاً لواقعة ولا بديلاً عن الشروط والنوع."@ar,
+        "Substantive topic or target of the rule when no more specific relation fits; not evidence or an actual event, and not a substitute for rule kind or conditions."@en .
+
+:establishesRight a owl:ObjectProperty ;
+    rdfs:subPropertyOf :governsConcept ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalRight ;
+    rdfs:label "يقرر حقاً"@ar, "Establishes Right"@en ;
+    rdfs:comment "يقرر الحكم الحق في نطاق شروطه؛ لا يعني أن كل شخص يستحقه دون تحقق الشروط."@ar,
+        "The rule establishes a right subject to its scope and conditions; not unconditional entitlement."@en .
+
+:imposesObligation a owl:ObjectProperty ;
+    rdfs:subPropertyOf :governsConcept ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalObligation ;
+    rdfs:label "يفرض التزاماً"@ar, "Imposes Obligation"@en ;
+    rdfs:comment "يقرر الحكم التزاماً في سياقه القانوني."@ar, "The rule imposes an obligation in its legal context."@en .
+
+:hasException a owl:ObjectProperty ;
+    owl:inverseOf :exceptionTo ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalRule ;
+    rdfs:label "له حكم استثنائي"@ar, "Has Exception"@en ;
+    rdfs:comment "يربط الحكم العام بحكم استثنائي يحد أو يستبعد أو يعدل تطبيقه وفق شروط الاستثناء. لا يعني أن الاستثناء يحل محل الحكم العام في جميع الحالات."@ar,
+        "Links a general rule to an exceptional rule that limits, excludes or modifies its application under the exception's conditions. Does not imply unconditional precedence."@en .
+
+:exceptionTo a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalRule ;
+    rdfs:label "استثناء من حكم"@ar, "Exception To"@en ;
+    rdfs:comment "الاتجاه العكسي لعلاقة hasException: من الحكم الاستثنائي إلى الحكم العام الذي يستثني منه. ليست علاقة متعدية."@ar,
+        "Inverse of hasException, directed from the exceptional rule to the general rule it qualifies. Not transitive."@en .
+
+:dependsOn a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalRule ;
+    rdfs:label "يعتمد على حكم"@ar, "Depends On Rule"@en ;
+    rdfs:comment "الحكم الأول يحتاج إلى الحكم الثاني لتحديد انطباقه أو شرطه أو أثره أو أساس احتسابه، بناء على سند. الإحالة النصية وحدها لا تثبت الاعتماد. ليست علاقة متعدية ولا قاعدة استنتاج تنفيذية."@ar,
+        "The first rule requires the second rule for its applicability, condition, effect or calculation basis, as supported by evidence. A textual reference alone does not establish dependency. Not transitive or executable."@en .
+
+:supplementsRule a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalRule ;
+    rdfs:label "يستكمل حكماً"@ar, "Supplements Rule"@en ;
+    rdfs:comment "يضيف الحكم الأول تفاصيل أو أحكاماً مكملة للحكم الثاني دون أن يكون بالضرورة شرطاً لازماً لتطبيقه. لا يستنتج الاعتماد أو الاستثناء تلقائياً."@ar,
+        "The first rule provides supplementary provisions or details to the second, without necessarily being a prerequisite for its application. Does not imply dependency or exception."@en .
+
+:hasMemberCondition a owl:ObjectProperty ;
+    rdfs:domain :ConditionGroup ;
+    rdfs:range :LegalCondition ;
+    rdfs:label "يضم شرطاً"@ar, "Has Member Condition"@en ;
+    rdfs:comment "شرط عضو في المجموعة، ويمكن أن يكون مجموعة متداخلة. لا يفترض ترتيباً أو معنى منطقياً غير العامل المصرح به."@ar,
+        "A member condition, possibly a nested group. Does not assume order or logic beyond the explicitly stated operator."@en .
+
+:conditionOperator a owl:DatatypeProperty ;
+    rdfs:domain :ConditionGroup ;
+    rdfs:range xsd:string ;
+    rdfs:label "عامل تركيب الشروط"@ar, "Condition Operator"@en ;
+    rdfs:comment "قيمة واحدة عند التصريح بمنطق المجموعة: AND أو OR أو NOT. NOT له عضو واحد. التحقق من ذلك مسؤولية مرحلة التحقق وليس استنتاج OWL."@ar,
+        "One explicit Boolean operator per group: AND, OR or NOT; NOT has one member. These are extraction/validation conventions, not OWL execution rules."@en .
+
+# Calculation and quantity relationships.
+
+:hasCalculation a owl:ObjectProperty ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :LegalCalculation ;
+    rdfs:label "له احتساب قانوني"@ar, "Has Calculation"@en ;
+    rdfs:comment "طريقة الاحتساب الخاصة بالحكم أو الحق أو الالتزام أو الأثر في سياقه؛ تفصل الحالات البديلة المختلفة بشروطها وأسسها ولا تستنتج نتيجة قضية."@ar,
+        "Method specific to a rule, right, duty or effect in context; separate alternative branches by conditions and bases. Not a computed case result."@en .
+
+:hasCalculationBasis a owl:ObjectProperty ;
+    rdfs:domain :LegalCalculation ;
+    rdfs:range :CalculationBasis ;
+    rdfs:label "له أساس احتساب"@ar, "Has Calculation Basis"@en ;
+    rdfs:comment "يربط طريقة الاحتساب بالمرجع القانوني المستخدم. تحفظ الأسس البديلة مع شروطها ومصادرها ولا تدمج بلا تمييز."@ar,
+        "Links the calculation method to its legal basis. Preserve alternative bases with their conditions and evidence rather than combining them indiscriminately."@en .
+
+:hasQuantity a owl:ObjectProperty ;
+    rdfs:domain :LegalConcept ;
+    rdfs:range :LegalQuantity ;
+    rdfs:label "له كمية قانونية"@ar, "Has Legal Quantity"@en ;
+    rdfs:comment "تربط الكمية بمالكها الدلالي السياقي، مثل الشرط أو الحكم أو الاحتساب، لا بالمصدر؛ تربط الكمية بسندها عبر supportedBySource. يميز المالك والدور والوحدة والسند معيار القياس من النتيجة."@ar,
+        "Attach a quantity to its semantic owner, not a source; link quantity evidence through supportedBySource. Distinguish a criterion from a result by owner, role, unit and evidence."@en .
+
+:quantityRole a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:string ;
+    rdfs:label "دور الكمية"@ar, "Quantity Role"@en ;
+    rdfs:comment "الدور الكمي في السياق، مثل مدة أو فترة متوسط أو نسبة عجز أو مبلغ تعويض. لا يستنتج من الرقم أو الوحدة وحدهما. تستخدم quantityAppliesPer للتكرار أو التوزيع، وtemporalRelation للمرساة، وreferencesCalculation للسقف المرتبط بحساب."@ar,
+        "Contextual parameter role, e.g. duration, averaging period, disability percentage or compensation amount. Not inferred from number or unit alone. Keep per scope, time anchor and referenced calculation distinct."@en .
+
+:quantityUnit a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:string ;
+    rdfs:label "وحدة الكمية"@ar, "Quantity Unit"@en ;
+    rdfs:comment "وحدة منضبطة قابلة للتوسعة بحسب النص، مثل day أو hour أو month أو year أو JOD أو percent أو 1 للكسر المجرد. 75% تخزن 75 مع percent؛ الدرجة الزاوية ليست نسبة. لا تحويل الأشهر إلى أيام أو افتراض وحدة غير مذكورة."@ar,
+        "Normalized evidenced unit, e.g. day, hour, month, year, JOD, percent or 1. Store 75% as 75 with percent; degree is not percentage. No month-to-day conversion or unstated unit."@en .
+
+:numericValue a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "القيمة العددية المحددة"@ar, "Exact Numeric Value"@en ;
+    rdfs:comment "قيمة عددية مفردة مصرح بها، لا تعوض طرف مجال مجهول. مع وحدة percent تخزن 75% كقيمة 75."@ar,
+        "A single specified numeric value, not a substitute for an unknown interval bound. With unit percent, store 75% as numeric value 75."@en .
+
+:minValue a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "الحد الأدنى"@ar, "Minimum Value"@en ;
+    rdfs:comment "الحد الأدنى للكمية نفسها وبالوحدة نفسها. يظل غير مصرّح به إذا لم ينص المصدر عليه."@ar,
+        "Lower bound of the same quantity in the same unit. Remain unstated if not supported."@en .
+
+:maxValue a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "الحد الأعلى"@ar, "Maximum Value"@en ;
+    rdfs:comment "الحد الأعلى للكمية نفسها وبالوحدة نفسها. يظل غير مصرّح به إذا لم ينص المصدر عليه."@ar,
+        "Upper bound of the same quantity in the same unit. Remain unstated if not supported."@en .
+
+:minInclusive a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "الحد الأدنى شامل"@ar, "Minimum Inclusive"@en ;
+    rdfs:comment "true إذا شمل الحد الأدنى وfalse إذا كان الحد حصرياً، عند ثبوت ذلك من النص. غياب الخاصية لا يفترض قيمة."@ar,
+        "True for an inclusive lower bound, false for a strict lower bound when supported. Absence does not imply either."@en .
+
+:maxInclusive a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "الحد الأعلى شامل"@ar, "Maximum Inclusive"@en ;
+    rdfs:comment "true إذا شمل الحد الأعلى وfalse إذا كان الحد حصرياً، عند ثبوت ذلك من النص. غياب الخاصية لا يفترض قيمة."@ar,
+        "True for an inclusive upper bound, false for a strict upper bound when supported. Absence does not imply either."@en .
+
+:fractionNumerator a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:integer ;
+    rdfs:label "بسط الكسر"@ar, "Fraction Numerator"@en ;
+    rdfs:comment "بسط الكسر العددي الدقيق؛ يستخدم مع fractionDenominator دون تقريب الكسور. تظل وحدة الكمية ودورها وسياقها صريحة."@ar,
+        "Numerator of an exact fraction; pair with fractionDenominator rather than rounding. Retain explicit quantity unit, role and context."@en .
+
+:fractionDenominator a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "مقام الكسر"@ar, "Fraction Denominator"@en ;
+    rdfs:comment "مقام موجب للكسر العددي الدقيق، يستخدم مع fractionNumerator."@ar,
+        "Positive denominator of an exact fraction, used with fractionNumerator."@en .
+
+:quantityText a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:string ;
+    rdfs:label "الصيغة الأصلية للكمية"@ar, "Original Quantity Text"@en ;
+    rdfs:comment "الصيغة الأصلية غير المعدلة كما تظهر في المصدر؛ مكملة للقيمة المنظمة وليست بديلاً عنها."@ar,
+        "Unmodified original lexical expression in the source, complementing rather than replacing normalized values."@en .
+
+:calculationExpression a owl:DatatypeProperty ;
+    rdfs:domain :LegalCalculation ;
+    rdfs:range xsd:string ;
+    rdfs:label "وصف صيغة الاحتساب"@ar, "Calculation Expression"@en ;
+    rdfs:comment "وصف نصي أو صيغة مرتبة مدعومة بالسند لتركيب المعلمات والأساس والحدود، بما فيه التجميع والسقف الذي لا يمثله عامل واحد. ليس شفرة تنفيذية أو نتيجة احتساب، ولا يستكمل حساباً مجهولاً بالتخمين."@ar,
+        "Evidence-grounded ordered formula or description, complementary to structured parameters, bases and bounds; not executable code or a computed result. Never guess missing rules."@en .
+
+# ============================================================
+# V6 new named classes
+# ============================================================
+
+:ScheduleCell a owl:Class ;
+    rdfs:subClassOf :LegalSource ;
+    rdfs:label "خلية جدول"@ar,
+        "Schedule Cell"@en ;
+    rdfs:comment "خلية مصدرية فعلية أو مدمجة صراحة تحددها عضوية الصف ومسار رأس العمود وموضعها وصفحتها. ليست كمية قانونية."@ar,
+        "Physical or explicitly merged source cell identified by its row membership, column path, position and page; not a legal quantity."@en .
+
+:LegalDocument a owl:Class ;
+    rdfs:subClassOf :LegalConcept ;
+    rdfs:label "وثيقة قانونية مطلوبة أو موصوفة"@ar,
+        "Legal Document"@en ;
+    rdfs:comment "نوع وثيقة أو مواصفة وثيقة في سياق حكم، كتقرير طبي أو إنذار مكتوب. لا يدل تصنيفها بذاته على صدور وثيقة فعلية، وليست مصدراً تشريعياً."@ar,
+        "Document type or contextual document specification in a provision, e.g. a medical report or written notice; not an actual issued document or statutory source by virtue of typing."@en .
+
+:OccupationalDisease a owl:Class ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:label "مرض مهني"@ar,
+        "Occupational Disease"@en ;
+    rdfs:comment "مفهوم مرض أو إصابة مهنية موصوفة في المصدر القانوني ضمن الشروط المقررة. لا يثبت تشخيصاً طبياً أو تعرض عامل في واقعة حقيقية."@ar,
+        "Concept for a disease or occupational injury designated in the supplied legal source under the applicable conditions; not a diagnosis or proof of worker exposure."@en .
+
+:WorkActivity a owl:Class ;
+    rdfs:subClassOf :LaborDomainConcept ;
+    rdfs:label "نشاط أو عملية عمل"@ar,
+        "Work Activity"@en ;
+    rdfs:comment "نوع سياقي لعملية عمل أو نشاط تعرض ذكره حكم قابل للتطبيق. لا يثبت وقوع العمل فعلياً أو علاقة سببية."@ar,
+        "Contextual type of work process or exposure activity appearing in an applicable provision; not proof of actual work or causation."@en .
+
+# ============================================================
+# V6 new object properties
+# ============================================================
+
+:hasSourcePart a owl:ObjectProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range :LegalSource ;
+    rdfs:label "يتضمن وحدة مصدرية مباشرة"@ar,
+        "Has Direct Source Part"@en ;
+    rdfs:comment "احتواء بنيوي مباشر فقط. تستعمل العلاقة الخاصة الموجودة عند تعريفها؛ تغطي هذه العلاقة الخلايا وأقسام المصادر. لا تفيد التعدية أو نطاق الانطباق."@ar,
+        "Direct structural containment only. Use specific existing containment when defined; this property covers cells and source sections. No transitivity or legal applicability."@en .
+
+:scopedToSource a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalSource ;
+    rdfs:label "ينحصر نطاق حكمه في مصدر"@ar,
+        "Scoped To Source"@en ;
+    rdfs:comment "النطاق التشريعي الصريح لحكم قانوني، لا سنده ولا مقصد إحالته ولا أثره القانوني. يمكن أن يمثل الفصل بوصفه LegalSource مع sourceKind=section."@ar,
+        "The expressly stated legislative scope of a rule, not its evidence, citation target or legal effect. A chapter can be a LegalSource with sourceKind section."@en .
+
+:addressedTo a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalActor ;
+    rdfs:label "مخاطب الحكم"@ar,
+        "Addressed To"@en ;
+    rdfs:comment "الطرف المخاطب أو الملتزم أو المحمي أو صاحب الصلاحية وفق هذا الحكم المحدد. لا يثبت صفة طرف في واقعة حقيقية."@ar,
+        "Actor in the role expressly addressed, obliged, protected or empowered by this particular norm; not an actual case participant."@en .
+
+:benefitsActor a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalActor ;
+    rdfs:label "مستفيد الحكم"@ar,
+        "Benefits Actor"@en ;
+    rdfs:comment "فئة الطرف المستفيد من الحق أو التوزيع أو الحماية المحددة، بدور متميز من المخاطب والطرف المقابل. تفصل الأحكام عند اختلاف الحصص."@ar,
+        "Actor category benefiting from this particular right/allocation or protection, distinct from addressee and counterparty. For different shares split rules."@en .
+
+:hasCounterparty a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalActor ;
+    rdfs:label "طرف مقابل للحكم"@ar,
+        "Has Counterparty"@en ;
+    rdfs:comment "الطرف المقابل أو المتلقي أو المدعى عليه في الحكم وفق سياقه. لا يثبت علاقة عمل أو ديناً أو مسؤولية تضامنية."@ar,
+        "Counterparty, recipient or defendant of the asserted norm as contextually identified; does not assert employment, debt or joint liability."@en .
+
+:conditionSubject a owl:ObjectProperty ;
+    rdfs:domain :LegalCondition ;
+    rdfs:range :LegalConcept ;
+    rdfs:label "موضوع الشرط"@ar,
+        "Condition Subject"@en ;
+    rdfs:comment "المفهوم الذي يتعلق به الشرط الذري، كعامل أو إصابة أو منشأة أو نشاط أو حدث. لا يستعمل على مجموعة الشروط بدلاً من تحديد موضوع الشروط المفردة."@ar,
+        "Concept to which the atomic condition refers, e.g. worker, injury, establishment, activity or event. Do not apply to a whole Boolean group as a substitute for leaf conditions."@en .
+
+:conditionCriterion a owl:ObjectProperty ;
+    rdfs:domain :LegalCondition ;
+    rdfs:range :LegalConcept ;
+    rdfs:label "معيار أو متعلق الشرط"@ar,
+        "Condition Criterion"@en ;
+    rdfs:comment "مفهوم ثان يعبر عن معيار الشرط المفرد أو متعلق العلاقة أو التصنيف المقيد. يفسر مع conditionKind والتسمية والسند، لا كحقيقة ثنائية قابلة للتنفيذ. المقارنة العددية عبر hasQuantity."@ar,
+        "Second concept expressing the criterion, relation target or qualifying classification in a leaf condition; interpret with conditionKind, label and source, not as an executable binary fact. Numeric comparisons use hasQuantity."@en .
+
+:affectsConcept a owl:ObjectProperty ;
+    rdfs:domain :LegalConsequence ;
+    rdfs:range :LegalConcept ;
+    rdfs:label "محل الأثر القانوني"@ar,
+        "Affects Concept"@en ;
+    rdfs:comment "الحق أو الالتزام أو العقد أو الطرف أو المفهوم الآخر الذي يعدله الأثر المحدد أو يسقطه أو يعيده أو يؤثر فيه. لا يصنف الشيء المتأثر كأثر قانوني."@ar,
+        "The right, obligation, contract, actor or other concept that is modified, lost, restored or otherwise affected by the specific consequence. Does not type the affected concept as a consequence."@en .
+
+:resultingConcept a owl:ObjectProperty ;
+    rdfs:domain :LegalConsequence ;
+    rdfs:range :LegalConcept ;
+    rdfs:label "المفهوم الناتج عن الأثر"@ar,
+        "Resulting Concept"@en ;
+    rdfs:comment "الحالة أو النوع أو المفهوم القانوني المتغير الذي ينشأ عن الأثر صراحة، ويختلف عن الشيء المتأثر؛ مثل وضع العقد بعد تجديده لغير محدد المدة. لا يحدد فرداً أو يعيد تصنيفه تلقائياً."@ar,
+        "Explicit changed legal state, type or concept produced by this effect, distinct from the object affected; e.g. an indefinite-term contract as renewed status. Does not identify or retype an individual automatically."@en .
+
+:takesPrecedenceOver a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalRule ;
+    rdfs:label "له أولوية على حكم"@ar,
+        "Takes Precedence Over"@en ;
+    rdfs:comment "أولوية الحكم الأول على الثاني في سياق صريح وضمن شروط الأول وبسند. تختلف عن exceptionTo؛ لا تعدية ولا تماثل."@ar,
+        "Explicit contextual priority of first rule over second under first rule conditions, only when supported; distinct from exceptionTo, not transitive or symmetric."@en .
+
+:definitionComponent a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalConcept ;
+    rdfs:label "عنصر في مضمون التعريف"@ar,
+        "Definition Component"@en ;
+    rdfs:comment "عنصر يدرج أو يستثنى في قاعدة تعريفية ذرية. يرتبط المصطلح الأساسي عبر governsConcept، ويحدد ruleKind (definition_inclusion أو definition_exclusion) اتجاه الإدراج أو الاستثناء."@ar,
+        "Term component identified as included or excluded by this atomic definition rule. Main term uses governsConcept; ruleKind definition_inclusion or definition_exclusion determines polarity."@en .
+
+:calculationComponent a owl:ObjectProperty ;
+    rdfs:domain :LegalCalculation ;
+    rdfs:range :LegalCalculation ;
+    rdfs:label "مكوّن احتساب"@ar,
+        "Calculation Component"@en ;
+    rdfs:comment "طريقة احتساب تستخدم نتيجتها كمعامل أو مكون متكرر للطريقة الحالية وفق calculationExpression. لا تنفيذ لحساب عددي فعلي."@ar,
+        "Calculation method whose result is used as an operand or repeated component of this method as expressed in calculationExpression. No actual numerical evaluation."@en .
+
+:referencesCalculation a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :CalculationBasis :LegalQuantity ) ] ;
+    rdfs:range :LegalCalculation ;
+    rdfs:label "يرجع إلى ناتج احتساب"@ar,
+        "References Calculation Result"@en ;
+    rdfs:comment "ناتج احتساب مرجعي يستخدم أساساً أو حداً؛ تحدد عقدة CalculationBasis أو quantityRole دوره، مثل upper_result_bound. اتحاد المجالين لا تقاطعهما؛ لا قيمة عددية مخترعة."@ar,
+        "The reference result of another calculation used as a basis or bound; basis node or quantityRole specifies role, e.g. upper_result_bound. Union domain, not intersection. No invented numeric value."@en .
+
+:requiresDocument a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :LegalRule :LegalCondition ) ] ;
+    rdfs:range :LegalDocument ;
+    rdfs:label "يشترط وثيقة"@ar,
+        "Requires Document"@en ;
+    rdfs:comment "اشتراط وثيقة أو دليل على حكم أو شرط ذري. لا يفيد صدورها أو تسلمها أو توفرها أو التحقق منها في واقعة حقيقية. مجال متحد."@ar,
+        "Document prescription or evidence requirement on a rule or an atomic condition. Does not assert issuance, receipt, availability or verification in an actual case. Union domain."@en .
+
+:documentIssuer a owl:ObjectProperty ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range :LegalActor ;
+    rdfs:label "جهة إصدار الوثيقة"@ar,
+        "Document Issuer"@en ;
+    rdfs:comment "جهة أو دور الإصدار المنصوص عليه لنوع الوثيقة. اعتماد الجهة أو التقرير يمثل بشرط مستقل عند لزومه، لا بالاستنتاج."@ar,
+        "Issuer or issuing role expressly specified for the document type. Approval of issuer or report is separately modeled as a condition when required; not inferred."@en .
+
+:transitionFrom a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalEvent ;
+    rdfs:label "ينطلق الانتقال من خطوة"@ar,
+        "Transition From"@en ;
+    rdfs:comment "الخطوة أو قالب الحدث الذي ينطلق منه حكم انتقال إجرائي مسند. يرتبط مع transitionTo والشروط والمخاطب والمقادير الزمنية ذات الصلة. لا تعدية."@ar,
+        "Source step/event template of an evidenced procedural transition rule. Link with transitionTo, conditions, addressedTo and applicable quantity anchors. Not transitive."@en .
+
+:transitionTo a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalEvent ;
+    rdfs:label "يقود الانتقال إلى خطوة"@ar,
+        "Transition To"@en ;
+    rdfs:comment "الخطوة أو قالب الحدث المقصود بحكم الانتقال نفسه. تفصل الأحكام عند اختلاف شروط المسارات؛ لا يفيد وقوع الخطوة فعلياً."@ar,
+        "Destination step/event template of the same transition rule. Different contingent paths require different rule nodes. No assertion that the event happened."@en .
+
+:targetSource a owl:ObjectProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range :LegalSource ;
+    rdfs:label "مصدر يستهدفه الأثر التشريعي"@ar,
+        "Targets Legal Source"@en ;
+    rdfs:comment "الأداة القانونية التي يستهدفها حكم التفويض أو النفاذ أو الإلغاء أو الانتقال صراحة (أو الأداة المستهدفة في حكم أولوية صريح). يحدد ruleKind الأثر، وليست العلاقة سنداً أو إحالة نصية أو نطاقاً تشريعياً. الأداة غير المتاحة تمثل مرجعاً فقط."@ar,
+        "Instrument explicitly targeted by delegation, commencement, repeal or transitional effect (or expressly targeted instrument of a priority rule); interpret through ruleKind. Not the evidence source, textual reference or legislative scope. Unavailable instrument represented as reference-only stub."@en .
+
+# ============================================================
+# V6 new datatype properties
+# ============================================================
+
+:sourceVersion a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:string ;
+    rdfs:label "معرّف إصدار المصدر"@ar,
+        "Source Version"@en ;
+    rdfs:comment "معرف ثابت لنسخة الملف أو إصدار المصدر المقدم على جذر مجموعة المصادر، مثل sha256:...؛ لا إصدار الأونتولوجي ولا تاريخ النفاذ. سياق الأب ينتقل بالمسار البنيوي لا باستنتاج OWL."@ar,
+        "Immutable edition/file identity for supplied corpus root; can store sha256:...; not ontology version or legal effective date. Children inherit context by source path, not OWL entailment."@en .
+
+:sourceKind a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:string ;
+    rdfs:label "نوع المصدر"@ar,
+        "Source Kind"@en ;
+    rdfs:comment "نوع نصي منضبط للمصدر عند استخدام LegalSource العام أو الحاجة إلى تمييز إضافي، مثل قسم أو نظام أو تعليمات أو قرار. لا يحل محل الأصناف المسماة. القيم الأولية الموثقة وفق اتفاقية الاستخراج: law, section, article, paragraph, definition, amendment, schedule, schedule_section, schedule_entry, schedule_note, schedule_cell, regulation, instruction, decision, other_instrument."@ar,
+        "Controlled textual kind when generic LegalSource or additional source distinctions are needed, e.g. section, regulation, instruction, decision. Does not replace named types. Initial documented extraction vocabulary: law, section, article, paragraph, definition, amendment, schedule, schedule_section, schedule_entry, schedule_note, schedule_cell, regulation, instruction, decision, other_instrument."@en .
+
+:sourceStatus a owl:DatatypeProperty ;
+    rdfs:domain :LegalSource ;
+    rdfs:range xsd:string ;
+    rdfs:label "حالة إتاحة المصدر"@ar,
+        "Source Availability"@en ;
+    rdfs:comment "إتاحة المصدر ضمن مجموعة بيانات المشروع: in_corpus أو reference_only. لا يدل على النفاذ القانوني؛ المصدر المرجعي لا نص أو صفحة مختلقة له. القيم الأولية الموثقة وفق اتفاقية الاستخراج: in_corpus, reference_only."@ar,
+        "Availability within project corpus, in_corpus or reference_only; not legal validity. A stub has no fabricated sourceText or page. Initial documented extraction vocabulary: in_corpus, reference_only."@en .
+
+:sourceColumnPath a owl:DatatypeProperty ;
+    rdfs:domain :ScheduleCell ;
+    rdfs:range xsd:string ;
+    rdfs:label "مسار عنوان العمود"@ar,
+        "Source Column Path"@en ;
+    rdfs:comment "مسار رؤوس الأعمدة المتعددة كما ورد في الأصل، مع قيمة لكل عمود يمتد إليه الدمج الصريح عند انطباقه. يحفظ الاتجاه والترتيب غير الملتبس."@ar,
+        "Original multi-level column header path, with one value for each explicitly spanned column where applicable; preserve direction and unambiguous order."@en .
+
+:sourceCellStatus a owl:DatatypeProperty ;
+    rdfs:domain :ScheduleCell ;
+    rdfs:range xsd:string ;
+    rdfs:label "حالة الخلية"@ar,
+        "Source Cell Status"@en ;
+    rdfs:comment "present أو blank أو unresolved؛ الخلية المدمجة فعلاً لها عقدة واحدة مرتبطة بالصفوف والأعمدة التي تغطيها صراحة. الصفر قيمة موجودة. غموض النطاق يبقى unresolved. القيم الأولية الموثقة وفق اتفاقية الاستخراج: present, blank, unresolved."@ar,
+        "present, blank, or unresolved; a true merged cell has one node shared by the explicitly covered rows/columns. Zero is present. Scope unclear remains unresolved. Initial documented extraction vocabulary: present, blank, unresolved."@en .
+
+:ruleKind a owl:DatatypeProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range xsd:string ;
+    rdfs:label "نوع الحكم"@ar,
+        "Rule Kind"@en ;
+    rdfs:comment "وظيفة دلالية رئيسية واحدة لكل حكم ذري وفق اتفاقية الاستخراج؛ تشمل المضمون المعياري وأنواع الأحكام غير المعيارية. عدم الإلزام ليس حظراً. لا تنفيذ في OWL. القيم الأولية الموثقة وفق اتفاقية الاستخراج: right, obligation, non_obligation, prohibition, permission, power, definition, definition_inclusion, definition_exclusion, scope, constitutive, sanction, calculation, assessment, allocation, delegation, priority, commencement, repeal, transitional."@ar,
+        "Exactly one primary semantic function per atomic rule by extraction convention; includes normative modalities and non-normative rule kinds. No OWL execution. Initial documented extraction vocabulary: right, obligation, non_obligation, prohibition, permission, power, definition, definition_inclusion, definition_exclusion, scope, constitutive, sanction, calculation, assessment, allocation, delegation, priority, commencement, repeal, transitional."@en .
+
+:conditionKind a owl:DatatypeProperty ;
+    rdfs:domain :LegalCondition ;
+    rdfs:range xsd:string ;
+    rdfs:label "نوع المعيار الشرطي"@ar,
+        "Condition Kind"@en ;
+    rdfs:comment "دور معيار الشرط المفرد كالحضور أو الوضع أو القياس أو الجهة أو النشاط أو العلاقة أو الاعتماد؛ تحتفظ التسمية والسند بالدلالة الدقيقة. ليس لغة شروط تنفيذية. يجوز تركه عند تعذر التصنيف المدعوم. القيم الأولية الموثقة وفق اتفاقية الاستخراج: status, occurrence, presence, count, measurement, laterality, body_part, activity, relationship, approval, location, comparison, context, document, causation."@ar,
+        "Role of a leaf condition such as presence, status, measurement, laterality, activity, relationship or approval; use label and source for the precise predicate. Not an executable predicate language. Optional for unsupported categorization. Initial documented extraction vocabulary: status, occurrence, presence, count, measurement, laterality, body_part, activity, relationship, approval, location, comparison, context, document, causation."@en .
+
+:effectKind a owl:DatatypeProperty ;
+    rdfs:domain :LegalConsequence ;
+    rdfs:range xsd:string ;
+    rdfs:label "نوع الأثر"@ar,
+        "Effect Kind"@en ;
+    rdfs:comment "يميز نوع الأثر، كالتعويض أو سقوط الاستحقاق أو التجديد أو البطلان أو الغرامة أو الحبس أو الإجراء التأديبي. ليست كل الآثار جزاءات. ترمز final_non_appealable لنهائية القرار وعدم قابليته للطعن عندما ينص المصدر على ذلك. القيم الأولية الموثقة وفق اتفاقية الاستخراج: entitlement, entitlement_loss, compensation, benefit, renewal, termination, nullity, reinstatement, transfer, liability, fine, imprisonment, disciplinary_action, wage_deprivation, payment_order, continuation, repeal_effect, final_non_appealable."@ar,
+        "Distinguishes compensation, entitlement_loss, renewal, nullity, fine, imprisonment, disciplinary_action, etc.; Not every consequence is a sanction. Use final_non_appealable for a decision explicitly stated by the source to be final and non-appealable. Initial documented extraction vocabulary: entitlement, entitlement_loss, compensation, benefit, renewal, termination, nullity, reinstatement, transfer, liability, fine, imprisonment, disciplinary_action, wage_deprivation, payment_order, continuation, repeal_effect, final_non_appealable."@en .
+
+:effectOperator a owl:DatatypeProperty ;
+    rdfs:domain :LegalRule ;
+    rdfs:range xsd:string ;
+    rdfs:label "تركيب الآثار"@ar,
+        "Effect Operator"@en ;
+    rdfs:comment "تركيب الآثار المتعددة عبر resultsIn: ALL (مجتمعة)، ANY (واحد أو أكثر جائز)، ONE (واحد حصراً). يستخدم عند وجود نص صريح واتحاد شروط النتائج. لا استنتاج عند غيابه. القيم الأولية الموثقة وفق اتفاقية الاستخراج: ALL, ANY, ONE."@ar,
+        "Explicit combination of multiple resultsIn targets: ALL (cumulative), ANY (one or more permitted), ONE (only one). Use only when stated and those outcomes share the same rule conditions. No inference from missing value. Initial documented extraction vocabulary: ALL, ANY, ONE."@en .
+
+:temporalRelation a owl:DatatypeProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :LegalQuantity :LegalConsequence ) ] ;
+    rdfs:range xsd:string ;
+    rdfs:label "العلاقة الزمنية بالحدث المرجعي"@ar,
+        "Temporal Relation"@en ;
+    rdfs:comment "علاقة الكمية الزمنية أو الأثر القانوني بالحدث المرجعي عبر basedOnEvent، من أو قبل أو بعد أو حتى أو أثناء أو عند الحدث وفق النص. توضح بداية الأثر أو اتجاه المدة دون اختراع مدة أو تاريخ. يحدد quantityRole دور الكمية الزمنية مع فصل المقدار والحدود. القيم الأولية الموثقة وفق اتفاقية الاستخراج: from, before, after, until, during, at."@ar,
+        "Temporal relation of a legal quantity or consequence to its anchor event via basedOnEvent: from, before, after, until, during, or at, if explicitly supported. Can express the onset of an effect without inventing a duration or date. For quantities, quantityRole distinguishes duration/deadline/frequency; amount and bounds are separate. Initial documented extraction vocabulary: from, before, after, until, during, at."@en .
+
+:eventDate a owl:DatatypeProperty ;
+    rdfs:domain :LegalEvent ;
+    rdfs:range xsd:string ;
+    rdfs:label "تاريخ الحدث المنصوص عليه"@ar,
+        "Explicit Event Date"@en ;
+    rdfs:comment "تاريخ ميلادي كامل للحدث المشار إليه قانونياً بصيغة YYYY-MM-DD فقط إذا ورد صراحة. لا يفترض وقتاً أو منطقة زمنية أو تاريخاً غير مذكور أو سرياناً حالياً أو وقوع قضية فعلية. التواريخ الجزئية تحفظ نصياً."@ar,
+        "Exact complete calendar date of a legally referenced event, written as YYYY-MM-DD only when explicitly stated. No invented time, timezone, date, present-day validity or actual case occurrence. Partial dates stay textual. The ISO-format lexical convention is checked outside OWL."@en .
+
+:quantityAppliesPer a owl:DatatypeProperty ;
+    rdfs:domain :LegalQuantity ;
+    rdfs:range xsd:string ;
+    rdfs:label "وحدة توزيع أو تكرار المقدار"@ar,
+        "Quantity Applies Per"@en ;
+    rdfs:comment "نطاق أو أساس توزيع قيمة متكررة أو حصة، مثل لكل فرد أو فئة مستحقين أو يوم أو مخالفة أو إصابة أو يوم عمل. مستقل عن وحدة القياس ودور الكمية، ويترك إن لم يذكر أو لم يكن ذا معنى. القيم الأولية الموثقة وفق اتفاقية الاستخراج: person, beneficiary_group, day, workday, violation, injury, incident, month, year."@ar,
+        "Scope/basis of a repeated amount or share e.g. person, beneficiary_group, day, violation, injury, workday; independent of measurement unit and quantityRole. Omit if not stated or meaningful. Initial documented extraction vocabulary: person, beneficiary_group, day, workday, violation, injury, incident, month, year."@en .
+
+:calculationOperator a owl:DatatypeProperty ;
+    rdfs:domain :LegalCalculation ;
+    rdfs:range xsd:string ;
+    rdfs:label "نوع عملية الاحتساب"@ar,
+        "Calculation Operator"@en ;
+    rdfs:comment "العملية الدلالية الأساسية المصرح بها كالضرب أو الجمع أو النسبة أو المتوسط أو التناسب. تحفظ calculationExpression ترتيب الحدود والسقوف والمعنى؛ ليست معادلة تنفيذية. تضاف المكونات الصريحة المتداخلة عند الحاجة فقط. ترمز exclude لاستبعاد عناصر محددة من نطاق الاحتساب وفق شرط صريح، مثل أيام لا تحسب من الإجازة، لا لعملية طرح نقدي مفترضة. القيم الأولية الموثقة وفق اتفاقية الاستخراج: identity, multiply, sum, ratio, average, prorate, add, subtract, divide, minimum, maximum, exclude."@ar,
+        "Primary evidenced semantic computation e.g. multiply, sum, ratio, average, prorate; calculationExpression retains ordered terms, caps and original meaning; not executable. Nested explicit components only as needed. Use exclude for explicitly excluded items in a counting or calculation scope (e.g. excluded leave days), not an assumed monetary subtraction. Initial documented extraction vocabulary: identity, multiply, sum, ratio, average, prorate, add, subtract, divide, minimum, maximum, exclude."@en .
+
+# Standard annotation for verified alternate labels; no import.
+skos:altLabel a owl:AnnotationProperty ;
+    rdfs:label "تسمية بديلة"@ar,
+        "Alternative Label"@en ;
+    rdfs:comment "تسمية بديلة موثقة للمفهوم لتحسين البحث والتسمية؛ لا تفيد التكافؤ الدلالي أو الهوية. لا تستورد أنطولوجيا SKOS."@ar,
+        "Verified alternative labels only, no SKOS import or semantic equivalence."@en .
