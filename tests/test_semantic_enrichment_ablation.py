@@ -63,10 +63,9 @@ def test_concept_index_isolation_and_selective_embeddings(tmp_path):
 
 class MockJudge:
     def generate_structured(self, **kwargs):
-        excerpt = "Qualified applicants may receive a grant"
-        return SimpleNamespace(data={"facts": [{"fact_id": 1, "present": True,
-            "answer_excerpts": [excerpt], "reason": "test"}], "material_error": False,
-            "faithful": True, "correct_abstention": False, "reason": "test"})
+        return SimpleNamespace(data={"facts": [{"fact_id": 1, "status": "complete",
+            "answer_span_ids": [1], "missing_material_parts": [], "reason": "test"}], "material_error": False,
+            "faithful": True, "correct_abstention": False, "abstention_span_ids": [], "reason": "test"})
 
 
 def test_full_pair_uses_one_plan_one_query_embedding_and_real_paths(tmp_path):

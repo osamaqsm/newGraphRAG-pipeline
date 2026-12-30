@@ -153,8 +153,8 @@ def test_paired_semantic_disablement_preserves_same_seeds_and_cache(tmp_path,mon
 def test_judge_cannot_credit_missing_equation_result(answer,witness,present):
     q={"question":"Calculate the payment","required_facts":["The payment = 24 × 75% = 18 dinars."]}
     result={"answer":answer,"status":"answered","claims":[{"text":answer}],"citations":[{"evidence_id":"x","quotes":["rate 75%"]}]}
-    mock=Fixed({"facts":[{"fact_id":1,"present":True,"answer_excerpts":[witness],"reason":"mock"}],
-                "material_error":False,"faithful":True,"correct_abstention":False,"reason":"mock"})
+    mock=Fixed({"facts":[{"fact_id":1,"status":"complete","answer_span_ids":[1 if witness in answer else 999],"missing_material_parts":[],"reason":"mock"}],
+                "material_error":False,"faithful":True,"correct_abstention":False,"abstention_span_ids":[],"reason":"mock"})
     j=judge_answer(q,result,mock)
     assert j["correct"] is present
     assert j["facts"][0]["present"] is present

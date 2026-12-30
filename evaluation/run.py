@@ -3,7 +3,10 @@ import argparse,hashlib,json,statistics,time
 from pathlib import Path
 from app.config import Settings
 from app.pipeline import LegalGraphRAG
-from evaluation.fact_judge import judge_answer,judge_summary,JUDGE_VERSION
+from evaluation.fact_judge import judge_answer,judge_summary,judge_category_summary,JUDGE_VERSION
+from evaluation.scope_rubric import load_scope_rubric
+from evaluation import judge_v4, reference_judge
+from evaluation.reference_provider import ReferenceProvider
 from evaluation.provenance import validate_paths
 from evaluation.text_baselines import TextBaseline
 from evaluation.historical_metrics import historical_metrics,summarize_historical
@@ -19,6 +22,10 @@ def score_sources(gold,actual):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--benchmark",type=Path,required=True);ap.add_argument("--output",type=Path,required=True)
     ap.add_argument("--mode",choices=["legal","adaptive","graph_only","graph_only_no_semantic","semantic_text","hybrid_text"],default="legal")
+    ap.add_argument("--scope-rubric",type=Path,help="Frozen optional question-scoped criteria; original gold scored too")
+    ap.add_argument("--atomic-rubric",type=Path,help="Use V4 atomic evaluation with frozen question scope")
+    ap.add_argument("--reference-rubric",type=Path,help="Use independent reference-grounded evaluation")
+    ap.add_argument("--verify-model");ap.add_argument("--verify-provider")
     ap.add_argument("--judge-model");ap.add_argument("--judge-provider");ap.add_argument("--limit",type=int)
     ap.add_argument("--paired-semantic-ablation",action="store_true",
                     help="Compare retrieval with and without semantic edges using exactly the same plan and seeds")
@@ -26,33 +33,59 @@ def main():
     args=ap.parse_args()
     if args.paired_semantic_ablation and args.mode!="graph_only":
         ap.error("--paired-semantic-ablation requires --mode graph_only")
+    data=json.loads(args.benchmark.read_text(encoding="utf-8"));questions=data["questions"] if isinstance(data,dict) else data
+    source_map=data.get("article_source_map") if isinstance(data,dict) else None
+    if args.scope_rubric and (source_map is not None or not args.judge_model):
+        ap.error("--scope-rubric requires a fact-based benchmark and --judge-model")
+    try:scope,scope_meta=load_scope_rubric(args.scope_rubric,args.benchmark)
+    except (ValueError,KeyError,OSError) as exc:ap.error(str(exc))
+    if args.atomic_rubric and (args.scope_rubric or source_map is not None or not args.judge_model):
+        ap.error("--atomic-rubric requires a fact benchmark and judge model, and replaces --scope-rubric")
+    if (args.verify_provider or args.verify_model) and not args.atomic_rubric:
+        ap.error("Verifier settings require --atomic-rubric")
+    try:atomic,atomic_meta=judge_v4.load_rubric(args.atomic_rubric,args.benchmark) if args.atomic_rubric else ({},None)
+    except (ValueError,KeyError,OSError) as exc:ap.error(str(exc))
+    if args.reference_rubric and (args.atomic_rubric or args.scope_rubric or source_map is not None or not args.judge_model):
+        ap.error("--reference-rubric requires a fact benchmark and judge model; mutually exclusive with prior rubrics")
+    try:reference,reference_meta=reference_judge.load_rubric(args.reference_rubric,args.benchmark) if args.reference_rubric else ({},None)
+    except (ValueError,KeyError,OSError) as exc:ap.error(str(exc))
+    if reference_meta and args.judge_provider not in (None,"openai"):ap.error("Reference judge v1 supports OpenAI only")
+    if reference_meta and args.output.exists():ap.error("Choose a new output file")
     s=Settings(legal_mode=args.mode!="adaptive", evidence_ranking_mode="graph_only" if args.mode.startswith("graph_only") else "hybrid",
                semantic_traversal_enabled=args.mode!="graph_only_no_semantic",paired_semantic_ablation=args.paired_semantic_ablation)
     cls=TextBaseline if args.mode.endswith("_text") else LegalGraphRAG
     p=cls.from_settings(s)
     if isinstance(p,TextBaseline):p.mode=args.mode
-    judge=None
-    if args.judge_model:
+    judge=None;verifier=None
+    if reference_meta:
+        judge=ReferenceProvider(s,"openai",args.judge_model)
+    elif args.judge_model:
         from app.llm.llm_provider import build_pipeline_llm
         judge=build_pipeline_llm(s.model_copy(update={"pipeline_llm_model":args.judge_model,"pipeline_llm_provider":args.judge_provider or s.pipeline_llm_provider}))
-    data=json.loads(args.benchmark.read_text(encoding="utf-8"));questions=data["questions"] if isinstance(data,dict) else data
-    source_map=data.get("article_source_map") if isinstance(data,dict) else None
+        if args.atomic_rubric and (args.verify_model or args.verify_provider):
+            verifier=build_pipeline_llm(s.model_copy(update={"pipeline_llm_model":args.verify_model or args.judge_model,"pipeline_llm_provider":args.verify_provider or args.judge_provider or s.pipeline_llm_provider}))
     expected_fingerprint=data.get("expected_kg_fingerprint") if isinstance(data,dict) else None
     if expected_fingerprint and expected_fingerprint!=p.store.profile.fingerprint:
         p.close()
         if judge and hasattr(judge,"close"):judge.close()
+        if verifier and hasattr(verifier,"close"):verifier.close()
         raise SystemExit("Benchmark KG fingerprint differs; configure the exact original KG before evaluation.")
     run_meta={"mode":args.mode,"dataset_fingerprint":p.store.profile.fingerprint,
               "benchmark_sha256":hashlib.sha256(args.benchmark.read_bytes()).hexdigest(),
               "benchmark_original_sha256":data.get("original_benchmark_sha256") if isinstance(data,dict) else None,
               "pipeline_provider":s.pipeline_llm_provider,"pipeline_model":s.pipeline_llm_model,
               "embedding_model":s.openai_embedding_model,
-              "judge_provider":args.judge_provider or s.pipeline_llm_provider if args.judge_model else None,
+              "judge_provider":"openai" if reference_meta else (args.judge_provider or s.pipeline_llm_provider if args.judge_model else None),
               "judge_model":args.judge_model,
               "article_projection":bool(source_map),
               "evidence_ranking_mode":s.evidence_ranking_mode,
               "semantic_traversal_enabled":s.semantic_traversal_enabled,
-              "judge_rubric":"historical" if source_map is not None else JUDGE_VERSION,
+              "judge_rubric":"historical" if source_map is not None else reference_judge.VERSION if reference_meta else judge_v4.VERSION if atomic_meta else JUDGE_VERSION,
+              "reference_rubric":reference_meta,
+              "atomic_rubric":atomic_meta,
+              "verify_model":(args.verify_model or args.judge_model) if atomic_meta else None,
+              "verify_provider":(args.verify_provider or args.judge_provider or s.pipeline_llm_provider) if atomic_meta else None,
+              "scope_rubric":scope_meta,
               "index_backend":s.index_backend,
               "retrieval_config":s.model_dump(include={
                   "legal_mode","semantic_traversal_enabled","paired_semantic_ablation","answer_repair_enabled","descriptor_char_budget","evidence_window_tokens","evidence_window_overlap",
@@ -68,6 +101,7 @@ def main():
         if {q["id"] for q in questions}!=requested:
             p.close()
             if judge and hasattr(judge,"close"):judge.close()
+            if verifier and hasattr(verifier,"close"):verifier.close()
             raise SystemExit("Unknown benchmark question ID")
     if args.limit:questions=questions[:args.limit]
     rows=[]
@@ -81,7 +115,7 @@ def main():
                 selected=[v["evidence"]["source_uri"] for v in result["retrieval"]["selected"]]
                 citations=[v["source_uri"] for v in result["citations"]]
                 expected=q.get("expected_status","answerable")
-                row={"id":q["id"],"question":q["question"],"status":result["status"],"latency_seconds":time.perf_counter()-t,
+                row={"id":q["id"],"question":q["question"],"status":result["status"],"expected_status":expected,"category":q.get("category"),"latency_seconds":time.perf_counter()-t,
                      "candidate_at_5":score_sources(gold,list(dict.fromkeys(ranked))[:5]),"shortlist":score_sources(gold,ranked),
                      "selected":score_sources(gold,selected),"citations":score_sources(q.get("required_citation_groups",gold),citations),
                      "abstention_correct":(result["status"]=="insufficient_evidence") if expected=="unanswerable" else (result["status"]!="insufficient_evidence"),
@@ -101,13 +135,15 @@ def main():
                 try:
                     if source_map is not None:
                         row["historical"]=historical_metrics(q,result,source_map,judge)
+                    elif judge and reference_meta:
+                        row["judge"]=reference_judge.evaluate(q,result,reference[q["id"]],judge)
                     elif judge:
-                        row["judge"]=judge_answer(q,result,judge)
+                        row["judge"]=judge_v4.evaluate(q,result,atomic[q["id"]],judge,verifier) if atomic_meta else judge_answer(q,result,judge,scope.get(q["id"]))
                 except Exception as exc:
                     row["judge_error"]=f"{type(exc).__name__}: {exc}"
                 rows.append(row)
             except Exception as exc:
-                rows.append({"id":q["id"],"question":q["question"],"error":f"{type(exc).__name__}: {exc}"})
+                rows.append({"id":q["id"],"question":q["question"],"expected_status":q.get("expected_status","answerable"),"category":q.get("category"),"error":f"{type(exc).__name__}: {exc}"})
             print(f"{len(rows)}/{len(questions)} {q['id']} {rows[-1].get('status','error')}",flush=True)
             # Checkpoint the evaluation; no silent skipping of failed cases.
             args.output.parent.mkdir(parents=True,exist_ok=True)
@@ -138,12 +174,23 @@ def main():
                 summary["paired_semantic_ablation"]["mean_"+k]=statistics.mean(x[k] for x in paired)
         if source_map is not None:
             summary["historical_article_comparison"]=summarize_historical(rows)
+        elif judge and reference_meta:
+            summary.pop("judge_errors",None)
+            summary.pop("abstention_correct",None)
+            summary["evaluation"]=reference_judge.summary(rows)
+        elif judge and atomic_meta:
+            summary.pop("judge_errors",None)
+            summary.pop("abstention_correct",None)
+            summary["evaluation"]=judge_v4.summary(rows)
+            summary["evaluation_by_category"]=judge_v4.breakdown(rows)
         elif judge:
-            for field in ["correct","complete","faithful"]:
-                summary["judge_"+field]=sum(bool(r.get("judge",{}).get(field)) for r in rows)/len(rows) if rows else None
+            summary.update(judge_summary(rows))
+            summary["judge_by_category"]=judge_category_summary(rows)
+            summary["status_based_abstention_accuracy"]=summary["abstention_correct"]
         args.output.write_text(json.dumps({**run_meta,"summary":summary,"rows":rows},ensure_ascii=False,indent=2),encoding="utf-8")
         print(json.dumps(summary,indent=2))
     finally:
         p.close()
         if judge and hasattr(judge,"close"):judge.close()
+        if verifier and hasattr(verifier,"close"):verifier.close()
 if __name__=="__main__":main()

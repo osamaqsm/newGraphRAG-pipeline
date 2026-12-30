@@ -51,10 +51,23 @@ def rank_and_merge(per_issue,issues,query_vectors,vectors,settings):
             if r<len(ranking):add(ranking[r])
     return [merged[i] for i in ordered]
 
+def compact_source_metadata(metadata):
+    """Group exact source-qualified keys, preserving every distinct value.
+
+    Only the outgoing LLM representation changes. Raw metadata, text, locators,
+    provenance and graph paths remain untouched. Values retain first-seen order.
+    """
+    grouped={}
+    for key,value in metadata:
+        values=grouped.setdefault(key,[])
+        if value not in values:
+            values.append(value)
+    return grouped
+
 def evidence_payload(c,short):
     ev=c.evidence
     return {"evidence_id":short,"text":ev.text,"source_uri":ev.source_uri,"locator":ev.locator,
-            "issues":sorted(c.issue_ids),"legal_dependency":c.priority,"legal_roles":sorted(c.legal_roles),"source_metadata":ev.source_metadata}
+            "issues":sorted(c.issue_ids),"legal_dependency":c.priority,"legal_roles":sorted(c.legal_roles),"source_metadata":compact_source_metadata(ev.source_metadata)}
 def shortlist(candidates,settings):
     selected=[];used=0
     import json

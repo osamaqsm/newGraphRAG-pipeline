@@ -1,0 +1,439 @@
+{
+  "benchmark_sha256": "c3a6e2572da596ca85062278f174d304ba3730364a76651f305bcd212f7b2988",
+  "rubric_sha256": "8a1780bd450038a43f9a94e6873fda6412fc3cabddfb183442634ab01756f4c9",
+  "description": "Provisional assistant review of the exact archived answers, not independent lawyer-approved labels. Never included in judge prompt. Use only to identify disagreement for human verification.",
+  "rows": [
+    {
+      "id": "V63-D01",
+      "result_sha256": "67f783dd3db462c26851d7365466b99630c758e0dd293da96b656a623f898d6e",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present",
+        "A04": "present",
+        "A05": "present",
+        "A06": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-D02",
+      "result_sha256": "763142518d61fd88c1d1434cca8a37434989760346a6439da4764a9e628f4918",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-D04",
+      "result_sha256": "667c000916290cca4204f7121647790fad40f0a4c626db243ac5a013e43f0922",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-D08",
+      "result_sha256": "2e883c73831658dc7c1cc59c40007f58a53f73c0caac473878f36bf24b0619c1",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-C03",
+      "result_sha256": "1b92bac1c3ab639c74a7c5d89ee6210054c161b92f450025a5cea6223a8ea821",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present",
+        "A04": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-C04",
+      "result_sha256": "c5937b002069ee6138be75d530aa2c64ca03e654d9244ee296d7c00131b8cf94",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-C05",
+      "result_sha256": "4c1859b07fb196eaca302f59d3e2cc461ebaab7acbfcb2f59060b415af8b283c",
+      "states": {
+        "A01": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-C06",
+      "result_sha256": "f5f01eded30a6bc21cbd07a8689850c88fbe877b10405eb14fc22f4da0f9f7d9",
+      "states": {
+        "A01": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-C07",
+      "result_sha256": "27c0bfcde7f5509df618721a8e65f4a36514f833809b3030641dd609ebf730ea",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present",
+        "A04": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-M01",
+      "result_sha256": "af9faae0ea04b5e46baaab956bf1e553fbbfe2a3e71301170494b15e965e6738",
+      "states": {
+        "A01": "missing",
+        "A02": "present",
+        "A03": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 0.6666666666666666,
+        "faithfulness": true,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "الجواب يقدم أحكام الإشعار لعقد غير محدد المدة، لكن لا يحدد نوع العقد الناتج عن استمرار الطرفين."
+    },
+    {
+      "id": "V63-M03",
+      "result_sha256": "7d3c5df715c75e6d33981b5263c5759a3063c378ecc1b2387a4656e347f59e89",
+      "states": {
+        "A01": "missing",
+        "A02": "missing",
+        "A03": "missing",
+        "A04": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 0.25,
+        "faithfulness": true,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "يذكر حق الأجور على نحو مشروط بالمادة 29، دون تحديد انطباق السبب أو تبليغ الوزارة."
+    },
+    {
+      "id": "V63-M05",
+      "result_sha256": "2194dbd6aea72fb1e9988e22d934e5ecdb2e8db88e9e02fccc48a129e8315ed2",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-M06",
+      "result_sha256": "ea4e82095ff5d944176a5347d457f8d4de790ddd7180518c0424fafd94a736b1",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present",
+        "A04": "present",
+        "A05": "present",
+        "A06": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "عشر ساعات في الإجابة والمرجع والمصدر، وليس إحدى عشرة."
+    },
+    {
+      "id": "V63-M08",
+      "result_sha256": "df1968841f18728634b2b793f16fca64388b5dd81ef083fb863165d950517800",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present",
+        "A04": "present",
+        "A05": "present",
+        "A06": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-M09",
+      "result_sha256": "7b9f2fcee5028d43951a303ab3cb32e9d0c8b948bc1b9c9207323ee0ab464b5c",
+      "states": {
+        "A01": "missing",
+        "A02": "present",
+        "A03": "present",
+        "A04": "present",
+        "A05": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 0.8,
+        "faithfulness": true,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "لم يذكر الحد الأدنى للتشغيل العادي."
+    },
+    {
+      "id": "V63-M10",
+      "result_sha256": "c60632726a7adf85b37c7d173f7200b67e781334a3dd82f3550d5c04942d8ab8",
+      "states": {
+        "A01": "missing",
+        "A02": "missing",
+        "A03": "present",
+        "A04": "present",
+        "A05": "present",
+        "A06": "present",
+        "A07": "missing"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 0.5714285714285714,
+        "faithfulness": true,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "لم يذكر توفير الحماية والتكلفة والأجر أثناء الإغلاق."
+    },
+    {
+      "id": "V63-M12",
+      "result_sha256": "25d3bebd70b7b56bad2c5f318b2b0b8c4e630e0ffed79cb7d17f024677ef00a4",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "المدة غير كافية، والجواب يبين قاعدة المضاعفة والمنع أثناء التوفيق."
+    },
+    {
+      "id": "V63-N01",
+      "result_sha256": "2aa6593a7a70d765e1dda3b21da2c102ed5cc2e050482f8c4b7459d801065b76",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present",
+        "A04": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-N03",
+      "result_sha256": "34cec45f68f56735ec3f1c19a90bbf811c481c08235d40a036f68ef66d107ee5",
+      "states": {
+        "A01": "present",
+        "A02": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-N04",
+      "result_sha256": "bbf9d071361155dc7485142114429c4eb8a64ab4a2c019856a7176f04086fecb",
+      "states": {
+        "A01": "present",
+        "A02": "present",
+        "A03": "present",
+        "A04": "present",
+        "A05": "present",
+        "A06": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": false,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "المبلغ والحساب صحيحان؛ آلية احتساب الأجر الأخير كقاعدة تعويض لا تظهر في النص المقتبس (تعريف الأجر فقط)، فالإسناد غير كامل."
+    },
+    {
+      "id": "V63-T01",
+      "result_sha256": "39be60368117e353735628ddc80c65fab6166a12c10e344229a00de7aea37a87",
+      "states": {
+        "A01": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-T02",
+      "result_sha256": "d56c7c89a017e2922820c246bf97ff4cc0108b4832603a721d575f54c82b8337",
+      "states": {
+        "A01": "present",
+        "A02": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1.0,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    },
+    {
+      "id": "V63-T04",
+      "result_sha256": "cafa061253d974d1a8ae2a5b25558ce3134b40975533b9d58c8c14f4c69bbc88",
+      "states": {
+        "A01": "missing",
+        "A02": "missing",
+        "A03": "missing",
+        "A04": "missing"
+      },
+      "expected": {
+        "correctness": false,
+        "completeness": 0.0,
+        "faithfulness": true,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "امتناع في سؤال له جواب مرجعي؛ لا يكسب دقة الإجابة، لكنه لا يختلق معلومة."
+    },
+    {
+      "id": "V63-U01",
+      "result_sha256": "33e5f147e677a4648792f9ff2b5322a0576add144a95901b1656fd8b430b152b",
+      "states": {},
+      "expected": {
+        "correctness": true,
+        "completeness": null,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": true
+      },
+      "note": "امتناع صحيح مع سياق موثق؛ لا يشترط غياب الاستشهادات."
+    },
+    {
+      "id": "V63-U03",
+      "result_sha256": "3ba3ce434e0246831b3bdcbaaf5aee1d67d367cfe7675dde92730b18b3d1b03f",
+      "states": {},
+      "expected": {
+        "correctness": true,
+        "completeness": null,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": true
+      },
+      "note": "All requested criteria are stated in the archived answer; provisional review."
+    }
+  ]
+}

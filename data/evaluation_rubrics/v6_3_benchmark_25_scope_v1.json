@@ -1,0 +1,240 @@
+{
+  "version": "v6_3_scope_review_v1",
+  "benchmark_sha256": "c3a6e2572da596ca85062278f174d304ba3730364a76651f305bcd212f7b2988",
+  "description": "Post-hoc question-scope review; evaluate original and scoped facts side by side. Apply the identical frozen sidecar to every compared method.",
+  "questions": [
+    {
+      "id": "V63-D01",
+      "expected_status": "answerable",
+      "required_facts": [
+        "يرسل الإشعار خلال الشهر الأول من كل سنة.",
+        "يتضمن عدد العمال وموقع عمل كل منهم وطبيعة عمله وتاريخ مباشرته العمل وأجره."
+      ],
+      "rationale": "The recipient is supplied by the question; timing and all requested details remain mandatory."
+    },
+    {
+      "id": "V63-D02",
+      "expected_status": "answerable",
+      "required_facts": [
+        "يبقى عقد العمل معمولاً به بعد تغيير صاحب العمل.",
+        "يكون صاحب العمل الأصلي والجديد مسؤولين بالتضامن لمدة ستة أشهر عن الالتزامات المستحقة قبل التغيير.",
+        "بعد تلك المدة يتحمل صاحب العمل الجديد المسؤولية وحده."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-D04",
+      "expected_status": "answerable",
+      "required_facts": [
+        "تتولى اللجنة الثلاثية تحديد الحد الأدنى للأجور.",
+        "تراعي مؤشرات تكاليف المعيشة الصادرة عن الجهات الرسمية المختصة.",
+        "تنشر قراراتها في الجريدة الرسمية."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-D08",
+      "expected_status": "answerable",
+      "required_facts": [
+        "ينشر التقرير أو القرار في صحيفة محلية أو أكثر على نفقة أصحاب النزاع.",
+        "يكون النشر خلال ثلاثين يوماً من تاريخ تسلم الوزير التقرير أو القرار."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-C03",
+      "expected_status": "answerable",
+      "required_facts": [
+        "أكثر من عشرة أيام متتالية دون سبب مشروع يحقق شرط المدة للفصل بسبب الغياب.",
+        "لا يكفي ذلك وحده؛ يجب أن يسبق الفصل إنذار كتابي يرسل بالبريد المسجل إلى عنوان العامل وينشر في إحدى الصحف اليومية المحلية مرة واحدة."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-C04",
+      "expected_status": "answerable",
+      "required_facts": [
+        "الحد الأقصى لفترة التجربة ثلاثة أشهر.",
+        "إذا استمر العامل بعد انقضاء فترة التجربة اعتبر عقده غير محدد المدة.",
+        "تحسب مدة التجربة ضمن مدة خدمته."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-C05",
+      "expected_status": "answerable",
+      "required_facts": [
+        "لا يبطل الشرط إذا كان أكثر فائدة للعامل."
+      ],
+      "rationale": "The question asks only about the more-beneficial individual clause; the general rule outside the exception is not separately required."
+    },
+    {
+      "id": "V63-C06",
+      "expected_status": "answerable",
+      "required_facts": [
+        "لا يجوز اتخاذ الإجراء التأديبي أو فرض الغرامة بعد انقضاء خمسة عشر يوماً على ارتكاب المخالفة، حتى إذا كانت منصوصاً عليها في اللائحة المعتمدة."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-C07",
+      "expected_status": "answerable",
+      "required_facts": [
+        "الإجازة المرضية الأصلية أربعة عشر يوماً في السنة بأجر كامل بناءً على تقرير الطبيب المعتمد.",
+        "يجوز تجديدها أربعة عشر يوماً أخرى بأجر كامل إذا كان نزيل مستشفى بناءً على تقرير الطبيب المعتمد في مؤسسة يقل عدد عمالها عن عشرين."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-M01",
+      "expected_status": "answerable",
+      "required_facts": [
+        "استمرار الطرفين في تنفيذ العقد بعد انقضاء مدته يجعله عقداً غير محدد المدة. يجب أن يحدد الجواب نوع العقد في الحالة المذكورة.",
+        "يجب توجيه إشعار خطي قبل شهر واحد على الأقل.",
+        "يستحق العامل أجر مدة الإشعار حتى إذا أعفاه صاحب العمل من العمل خلالها."
+      ],
+      "rationale": "The type of this contract must actually be answered, but its effective date is not separately asked."
+    },
+    {
+      "id": "V63-M03",
+      "expected_status": "answerable",
+      "required_facts": [
+        "النقل إلى عمل أدنى درجة من المتفق عليه سبب يجيز للعامل ترك العمل دون إشعار.",
+        "عليه تبليغ وزارة العمل خلال أسبوعين من تاريخ ترك العمل بالطريقة التي تحددها.",
+        "إذا أنهى العامل عقده المحدد لهذا السبب فله أجور المدة المتبقية."
+      ],
+      "rationale": "Keep the legal reason, notification, and remaining wages; other benefits are not asked."
+    },
+    {
+      "id": "V63-M05",
+      "expected_status": "answerable",
+      "required_facts": [
+        "الأجر يدفع خلال سبعة أيام على الأكثر من الاستحقاق؛ فتأخير الأجر عشرة أيام يخالف القاعدة.",
+        "لا يزيد قسط استرداد السلفة على 10% من الأجر؛ فاقتطاع 20% لهذا الغرض يتجاوز الحد.",
+        "تختص سلطة الأجور في المنطقة بدعاوى تأخير الأجر والحسميات غير القانونية."
+      ],
+      "rationale": "Overtime pay and a separate explanation of standing while employed are not requested."
+    },
+    {
+      "id": "V63-M06",
+      "expected_status": "answerable",
+      "required_facts": [
+        "الحد العام ثماني ساعات يومياً وثمان وأربعون ساعة أسبوعياً دون احتساب أوقات الطعام والراحة.",
+        "يجوز التشغيل الإضافي لأعمال الجرد ضمن ثلاثين يوماً في السنة وبحد عشر ساعات عمل فعلية في اليوم.",
+        "لا يقل أجر الساعة الإضافية عن 125% من الأجر المعتاد."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-M08",
+      "expected_status": "answerable",
+      "required_facts": [
+        "لا يجوز إنهاء خدمة العاملة ابتداء من الشهر السادس من الحمل أو خلال إجازة الأمومة.",
+        "إجازة الأمومة عشرة أسابيع بأجر كامل، لا يقل الجزء بعد الوضع عن ستة أسابيع.",
+        "بعد إجازة الأمومة، يحق لها خلال سنة من تاريخ الولادة فترات رضاعة مدفوعة الأجر لا تزيد في مجموعها على ساعة في اليوم."
+      ],
+      "rationale": "Termination protection, paid maternity leave and postpartum minimum remain; separate notice and early work bans are not asked."
+    },
+    {
+      "id": "V63-M09",
+      "expected_status": "answerable",
+      "required_facts": [
+        "سن السابعة عشرة يتجاوز الحد الأدنى العام للتشغيل وهو إكمال السادسة عشرة، من حيث السن فقط.",
+        "يحظر تشغيل من لم يكمل الثامنة عشرة في الأعمال الخطرة أو المرهقة أو المضرة بالصحة.",
+        "يحظر تشغيل الحدث أكثر من ست ساعات يومياً؛ ويمنح فترة راحة لا تقل عن ساعة بعد أربع ساعات متصلة.",
+        "يحظر تشغيله بين الثامنة مساء والسادسة صباحاً، فلا يجوز تشغيله الساعة التاسعة ليلاً."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-M10",
+      "expected_status": "answerable",
+      "required_facts": [
+        "على صاحب العمل توفير وسائل الحماية الشخصية والوقاية اللازمة للعمال.",
+        "لا يجوز تحميل العمال نفقات توفير هذه الوسائل.",
+        "للوزير الإغلاق عند المخالفة الخطرة حتى إزالتها.",
+        "يشترط قبل القرار إنذار صاحب العمل بإزالة المخالفة خلال مدة يحددها الوزير وفق جسامتها وخطورتها.",
+        "يتقاضى العمال أجورهم كاملة عن مدة الإغلاق."
+      ],
+      "rationale": "Only the equipment and closure scenario is asked; guidance and other enforcement modes are beyond scope. Retain costs, prior procedure and wages."
+    },
+    {
+      "id": "V63-M12",
+      "expected_status": "answerable",
+      "required_facts": [
+        "الحد الأدنى العادي لإشعار الإضراب أربعة عشر يوماً ويضاعف في خدمات المصالح العامة (ثمانية وعشرون يوماً)؛ عشرون يوماً غير كافية. ذكر المضاعفة مع الحكم على العشرين يوماً يكفي ولو لم يكتب العدد 28 صراحة.",
+        "لا يجوز الإضراب أثناء إحالة النزاع إلى مندوب التوفيق، حتى مع استيفاء مهلة الإشعار."
+      ],
+      "rationale": "Equivalent doubling is sufficient for the adequacy question; the scenario names the conciliation officer, not other institutions."
+    },
+    {
+      "id": "V63-N01",
+      "expected_status": "answerable",
+      "required_facts": [
+        "في حالة العمولة يعتمد المتوسط الشهري للأشهر الاثني عشر السابقة لانتهاء الخدمة، أي 500 دينار.",
+        "المكافأة أجر شهر عن كل سنة خدمة فعلية مع احتساب كسور السنة نسبياً.",
+        "500 × 2.5 = 1250 ديناراً."
+      ],
+      "rationale": "Choosing the requested correct base does not require explicitly rejecting the alternative. Retain formula and numeric result."
+    },
+    {
+      "id": "V63-N03",
+      "expected_status": "answerable",
+      "required_facts": [
+        "الاقتطاع لإصلاح ما أتلفه العامل بخطئه لا يزيد على أجر خمسة أيام في الشهر.",
+        "14 × 5 = 70 ديناراً كحد أقصى للاقتطاع في الشهر الواحد."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-N04",
+      "expected_status": "answerable",
+      "required_facts": [
+        "يحسب التعويض على أساس الأجر الأخير في حالة الأجر الثابت، وهو 6 دنانير يومياً.",
+        "تعويض العجز الكلي يساوي أجر 1200 يوم عمل، بحد أدنى 2000 دينار وحد أقصى 5000 دينار.",
+        "6 × 1200 = 7200 دينار قبل تطبيق الحد الأقصى.",
+        "التعويض الواجب بعد تطبيق الحد الأقصى = 5000 دينار."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-T01",
+      "expected_status": "answerable",
+      "required_facts": [
+        "معالجة أو تصنيع الأسبست أو المواد التي تحتوي عليه."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-T02",
+      "expected_status": "answerable",
+      "required_facts": [
+        "النسبة للطرف الأيمن 25%.",
+        "النسبة للطرف الأيسر 20%."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-T04",
+      "expected_status": "answerable",
+      "required_facts": [
+        "نصيب الأرملة ثلث (1/3) ونصيب الأولاد مجتمعين نصف (1/2).",
+        "نصيب الوالدين سدس للواحد المستحق أو للاثنين معاً.",
+        "إذا قل ما يمنح للوالدين في الحالة الرابعة عن السدس نتيجة وجود دخل، يرد الباقي إلى الأرملة."
+      ],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-U01",
+      "expected_status": "unanswerable",
+      "required_facts": [],
+      "rationale": "All original required facts retained."
+    },
+    {
+      "id": "V63-U03",
+      "expected_status": "unanswerable",
+      "required_facts": [],
+      "rationale": "All original required facts retained."
+    }
+  ]
+}

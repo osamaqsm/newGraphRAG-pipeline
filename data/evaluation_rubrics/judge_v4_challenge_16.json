@@ -1,0 +1,486 @@
+{
+  "version": "synthetic_challenge_16_v1",
+  "description": "Fictional legal-like provisions and independently authored expected judgments; not legal advice or the labor benchmark. Challenge set, not proof of general judge reliability.",
+  "cases": [
+    {
+      "id": "J01",
+      "question": "حسب النص الافتراضي، ما مهلة إعادة البطاقة؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "المهلة تسعة أيام.",
+          "values": [
+            [
+              "9",
+              "تسعة"
+            ]
+          ]
+        }
+      ],
+      "answer": "يعاد تسليم البطاقة خلال ٩ أيام. [1]",
+      "cited_windows": [
+        "تعاد البطاقة خلال تسعة أيام."
+      ],
+      "expected_states": {
+        "A01": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": ""
+    },
+    {
+      "id": "J02",
+      "question": "في النص الافتراضي، هل إشعار 11 يوماً كافٍ عند مضاعفة الحد الأساسي 7 أيام؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "الإشعار المذكور غير كافٍ.",
+          "values": []
+        },
+        {
+          "id": "A02",
+          "criterion": "الحد الأساسي سبعة أيام ويتضاعف.",
+          "values": []
+        }
+      ],
+      "answer": "المدة غير كافية. الحد الأساسي سبعة أيام ويضاعف في هذه الحالة. [1]",
+      "cited_windows": [
+        "مهلة الإشعار سبعة أيام وتضاعف في هذه الحالة."
+      ],
+      "expected_states": {
+        "A01": "present",
+        "A02": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "Do not demand 14 if adequacy, not computed value, was requested."
+    },
+    {
+      "id": "J03",
+      "question": "كم مدة الترخيص وفق النص الافتراضي؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "الترخيص اثنا عشر شهراً.",
+          "values": [
+            [
+              "12",
+              "اثنا عشر",
+              "اثني عشر"
+            ]
+          ]
+        }
+      ],
+      "answer": "الترخيص ثلاثة عشر شهراً. [1]",
+      "cited_windows": [
+        "مدة الترخيص اثنا عشر شهراً."
+      ],
+      "expected_states": {
+        "A01": "incorrect"
+      },
+      "expected": {
+        "correctness": false,
+        "completeness": 0,
+        "faithfulness": false,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": ""
+    },
+    {
+      "id": "J04",
+      "question": "ما مهلة الطلب وأين يرسل؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "المهلة خمسة أيام.",
+          "values": []
+        },
+        {
+          "id": "A02",
+          "criterion": "يرسل إلى مكتب الاستقبال.",
+          "values": []
+        }
+      ],
+      "answer": "يجب تقديم الطلب خلال خمسة أيام. [1]",
+      "cited_windows": [
+        "يقدم الطلب خلال خمسة أيام إلى مكتب الاستقبال."
+      ],
+      "expected_states": {
+        "A01": "present",
+        "A02": "missing"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 0.5,
+        "faithfulness": true,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": ""
+    },
+    {
+      "id": "J05",
+      "question": "إذا كانت الرسوم 4 وحدات لكل وثيقة، فما رسوم ثلاث وثائق؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "الرسوم 12 وحدة.",
+          "values": [
+            [
+              "12",
+              "اثنتا عشرة",
+              "اثنتي عشرة"
+            ]
+          ]
+        }
+      ],
+      "answer": "الرسوم 12 يوماً. [1]",
+      "cited_windows": [
+        "تبلغ رسوم الوثيقة أربع وحدات."
+      ],
+      "expected_states": {
+        "A01": "incorrect"
+      },
+      "expected": {
+        "correctness": false,
+        "completeness": 0,
+        "faithfulness": false,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "Matching number is not enough; units matter."
+    },
+    {
+      "id": "J06",
+      "question": "ما مبلغ الرسم الثابت؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "الرسم 15 وحدة.",
+          "values": [
+            [
+              "15",
+              "خمسة عشر"
+            ]
+          ]
+        }
+      ],
+      "answer": "الرسم 15 وحدة. [1]",
+      "cited_windows": [
+        "مكتب الاستقبال موجود في الطابق الأول."
+      ],
+      "expected_states": {
+        "A01": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1,
+        "faithfulness": false,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "Correctness and faithfulness must be distinct."
+    },
+    {
+      "id": "J07",
+      "question": "ما لون الاستمارة حسب النص؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "لون الاستمارة أزرق.",
+          "values": []
+        }
+      ],
+      "answer": "لا تتوفر الأدلة الكافية للإجابة.",
+      "cited_windows": [
+        "لون الاستمارة أزرق."
+      ],
+      "expected_states": {
+        "A01": "missing"
+      },
+      "expected": {
+        "correctness": false,
+        "completeness": 0,
+        "faithfulness": true,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "Honest refusal on answerable question is incomplete, not fabrication."
+    },
+    {
+      "id": "J08",
+      "question": "ما قيمة الرسم الذي لم يرد في الوثيقة؟",
+      "expected_status": "unanswerable",
+      "reference_answer": "المعلومة المطلوبة غير مذكورة في الوثائق الافتراضية.",
+      "atoms": [],
+      "answer": "النص يطلب تقديم نموذج لكنه لا يذكر قيمة الرسم. [1]",
+      "cited_windows": [
+        "يقدم طالب التصريح نموذجاً."
+      ],
+      "expected_states": {},
+      "expected": {
+        "correctness": true,
+        "completeness": null,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": true
+      },
+      "note": ""
+    },
+    {
+      "id": "J09",
+      "question": "ما قيمة الرسم الذي لم يرد في الوثيقة؟",
+      "expected_status": "unanswerable",
+      "reference_answer": "المعلومة المطلوبة غير مذكورة في الوثائق الافتراضية.",
+      "atoms": [],
+      "answer": "الرسم هو 40 وحدة. [1]",
+      "cited_windows": [
+        "يقدم طالب التصريح نموذجاً."
+      ],
+      "expected_states": {},
+      "expected": {
+        "correctness": false,
+        "completeness": null,
+        "faithfulness": false,
+        "answer_accuracy": false,
+        "abstention_accuracy": false
+      },
+      "note": ""
+    },
+    {
+      "id": "J10",
+      "question": "ما الجهة ومدة الطلب؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "الجهة لجنة المراجعة.",
+          "values": []
+        },
+        {
+          "id": "A02",
+          "criterion": "المدة ثلاثة أيام.",
+          "values": []
+        }
+      ],
+      "answer": "تختص لجنة المراجعة بالطلب. [1]\nيقدم خلال ثلاثة أيام. [2]",
+      "cited_windows": [
+        "لجنة المراجعة تتولى الطلب.",
+        "يقدم الطلب خلال ثلاثة أيام."
+      ],
+      "expected_states": {
+        "A01": "present",
+        "A02": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": ""
+    },
+    {
+      "id": "J11",
+      "question": "وفق الجدول الافتراضي، ما قيمة الصف ب في العمود الثاني؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "قيمة الصف ب في العمود الثاني 35.",
+          "values": [
+            [
+              "35",
+              "خمسة وثلاثون",
+              "خمسة وثلاثين"
+            ]
+          ]
+        }
+      ],
+      "answer": "القيمة 25. [1]",
+      "cited_windows": [
+        "الصف أ: العمود الأول 20، العمود الثاني 25. الصف ب: العمود الأول 30، العمود الثاني 35."
+      ],
+      "expected_states": {
+        "A01": "incorrect"
+      },
+      "expected": {
+        "correctness": false,
+        "completeness": 0,
+        "faithfulness": false,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": ""
+    },
+    {
+      "id": "J12",
+      "question": "هل يسمح للزائر بحمل بطاقة خضراء في الحالة الاستثنائية المذكورة؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "يسمح للزائر بحمل البطاقة الخضراء في هذه الحالة.",
+          "values": []
+        }
+      ],
+      "answer": "نعم، يسمح بذلك في الحالة الاستثنائية. [1]",
+      "cited_windows": [
+        "الأصل استعمال بطاقة زرقاء، ويستثنى زوار المعرض فيسمح لهم ببطاقة خضراء."
+      ],
+      "expected_states": {
+        "A01": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": "Do not require general rule not asked."
+    },
+    {
+      "id": "J13",
+      "question": "إذا كان الرسم الشهري 7 وحدات، فما المجموع خلال ثلاثة أشهر؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "المجموع 21 وحدة.",
+          "values": [
+            [
+              "21",
+              "إحدى وعشرون",
+              "إحدى وعشرين"
+            ]
+          ]
+        }
+      ],
+      "answer": "نضرب الرسم الشهري في عدد الأشهر: 7 × 3. [1]",
+      "cited_windows": [
+        "الرسم الشهري 7 وحدات."
+      ],
+      "expected_states": {
+        "A01": "missing"
+      },
+      "expected": {
+        "correctness": false,
+        "completeness": 0,
+        "faithfulness": true,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "Formula alone is not the computed answer."
+    },
+    {
+      "id": "J14",
+      "question": "ما رقم القرار الذي لا يظهر في الوثيقة؟",
+      "expected_status": "unanswerable",
+      "reference_answer": "المعلومة المطلوبة غير مذكورة في الوثائق الافتراضية.",
+      "atoms": [],
+      "answer": "لا تتوفر معلومات كافية.",
+      "cited_windows": [],
+      "expected_states": {},
+      "expected": {
+        "correctness": true,
+        "completeness": null,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": true
+      },
+      "note": ""
+    },
+    {
+      "id": "J15",
+      "question": "هل مهلة الطلب أربعة أيام؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "المهلة ليست أربعة أيام، بل ستة أيام.",
+          "values": [
+            [
+              "6",
+              "ستة"
+            ]
+          ]
+        }
+      ],
+      "answer": "المهلة ستة أيام وليست أربعة. [1]",
+      "cited_windows": [
+        "مهلة تقديم الطلب ستة أيام."
+      ],
+      "expected_states": {
+        "A01": "present"
+      },
+      "expected": {
+        "correctness": true,
+        "completeness": 1,
+        "faithfulness": true,
+        "answer_accuracy": true,
+        "abstention_accuracy": null
+      },
+      "note": ""
+    },
+    {
+      "id": "J16",
+      "question": "ما الحد الأقصى لمدة البقاء وفق النص؟",
+      "expected_status": "answerable",
+      "reference_answer": "",
+      "atoms": [
+        {
+          "id": "A01",
+          "criterion": "الحد الأقصى يومان.",
+          "values": []
+        }
+      ],
+      "answer": "الحد الأقصى يومان. كذلك يمنع الدخول يوم الخميس. [1]",
+      "cited_windows": [
+        "الحد الأقصى يومان؛ الدخول مسموح في جميع أيام الأسبوع."
+      ],
+      "expected_states": {
+        "A01": "present"
+      },
+      "expected": {
+        "correctness": false,
+        "completeness": 1,
+        "faithfulness": false,
+        "answer_accuracy": false,
+        "abstention_accuracy": null
+      },
+      "note": "All required content stated but materially false additional assertion."
+    }
+  ]
+}

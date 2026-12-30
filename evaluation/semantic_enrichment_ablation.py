@@ -235,10 +235,10 @@ def summarize(pairs):
     answerable = [p for p in complete if p["expected_status"] == "answerable"]
     out = {"attempted_pairs": len(pairs), "completed_qa_pairs": len(complete),
            "completed_answerable_qa_pairs": len(answerable),
-           "both_judges_completed": sum(all("judge" in p["arms"][a] for a in ARMS) for p in complete),
+           "both_judges_completed": sum(all(p["arms"][a].get("judge", {}).get("judge_valid", False) for a in ARMS) for p in complete),
            "per_arm": {}, "paired_deltas_with_minus_without": {}}
     for arm in ARMS:
-        rows = [p["arms"][arm] for p in pairs]
+        rows = [{**p["arms"][arm], "expected_status": p["expected_status"]} for p in pairs]
         paired = [p["arms"][arm] for p in answerable]
         ok = [r for r in rows if "error" not in r]
         s = {"completed": len(ok), "errors": len(rows) - len(ok), **judge_summary(rows)}

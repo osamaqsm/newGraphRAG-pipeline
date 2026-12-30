@@ -1,0 +1,1959 @@
+{
+  "name": "Legal GraphRAG V6.3 — Frozen Arabic Legal QA Benchmark (40)",
+  "version": "1.0-review-candidate",
+  "description": "Corpus-grounded research benchmark (36 answerable, 4 corpus-unanswerable); not advice about current law. Authored from supplied PDF before live model evaluation. Independent legal review pending.",
+  "expected_kg_fingerprint": "b6b6de29ad8b9589493c5f29622e932e125df3dce6f2b4c3b6dec9d6222475e7",
+  "input": {
+    "pdf_filename": "merged_law_with_tables(3).pdf",
+    "pdf_sha256": "2837e9cbcd01565920cf6352cd6aaf1123c6d171ecb849e1b75334d23a8b4da6",
+    "pdf_physical_pages": 55,
+    "ontology_path": "data/v6_3/ontology.ttl",
+    "ontology_sha256": "cf1064b92458d1c0e6e55241611ca66e2e7637387236d9d16e388c5aca7c92f6",
+    "abox_path": "data/v6_3/abox.ttl",
+    "abox_sha256": "8cad5372cba28632499aea1bb2f3a99e534915cef40c91b45d4c7f218bf268a3"
+  },
+  "design": {
+    "question_language": "ar",
+    "categories": {
+      "direct": 8,
+      "conditions": 8,
+      "multi_source": 12,
+      "calculation": 4,
+      "tables": 4,
+      "unanswerable": 4
+    },
+    "answerable": 36,
+    "unanswerable": 4,
+    "question_authoring": "Manual PDF-grounded questions, facts, and document references; table values checked visually on physical PDF pages 34, 38, 55. ABox checked for valid nonempty evidence source IRIs. No new pipeline answers used to choose or assess gold.",
+    "source_scoring": "Each group is an OR set of alternative locator granularities. Across groups, all distinct supporting requirements must be covered. An article can count for multiple groups if its original source text contains the necessary clauses; answer correctness and quote grounding are independently scored. No fixed hop-count target.",
+    "unanswerable_scoring": "4 near-domain external reference details absent in frozen corpus; empty gold source groups, strict corpus abstention; report separately from answerable accuracy and retrieval.",
+    "status": "Research draft; independent legal review required before reporting publication-grade results. Source-level metrics are URI-level and not proof that an individual retrieved window covers every required fact."
+  },
+  "questions": [
+    {
+      "id": "V63-D01",
+      "category": "direct",
+      "question": "متى يجب على صاحب العمل إرسال الإشعار السنوي إلى وزارة العمل عن العمال لديه، وما البيانات التي يجب أن يتضمنها؟",
+      "expected_status": "answerable",
+      "reference_answer": "يرسل الإشعار إلى الوزارة أو إحدى مديرياتها في منطقة العمل خلال الشهر الأول من كل سنة. يتضمن عدد العمال وموقع عمل كل منهم وطبيعة عمله وتاريخ مباشرته العمل وأجره.",
+      "required_facts": [
+        "يرسل الإشعار إلى الوزارة أو إحدى مديرياتها في منطقة العمل خلال الشهر الأول من كل سنة.",
+        "يتضمن عدد العمال وموقع عمل كل منهم وطبيعة عمله وتاريخ مباشرته العمل وأجره."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art8_a",
+          "http://example.org/jordan-labor-law/kg#art8"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art8_a",
+          "http://example.org/jordan-labor-law/kg#art8"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 8 / أ",
+          "pdf_pages": [
+            3
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art8_a",
+            "http://example.org/jordan-labor-law/kg#art8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-D02",
+      "category": "direct",
+      "question": "إذا انتقلت ملكية المشروع إلى صاحب عمل جديد، هل يبقى عقد العمل نافذاً؟ ومن المسؤول عن الالتزامات التي استحقت قبل الانتقال خلال أول ستة أشهر بعده، ومن يتحملها بعد هذه المدة؟",
+      "expected_status": "answerable",
+      "reference_answer": "يبقى عقد العمل معمولاً به بعد تغيير صاحب العمل. يكون صاحب العمل الأصلي والجديد مسؤولين بالتضامن لمدة ستة أشهر عن الالتزامات المستحقة قبل التغيير. بعد تلك المدة يتحمل صاحب العمل الجديد المسؤولية وحده.",
+      "required_facts": [
+        "يبقى عقد العمل معمولاً به بعد تغيير صاحب العمل.",
+        "يكون صاحب العمل الأصلي والجديد مسؤولين بالتضامن لمدة ستة أشهر عن الالتزامات المستحقة قبل التغيير.",
+        "بعد تلك المدة يتحمل صاحب العمل الجديد المسؤولية وحده."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art16"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art16"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 16",
+          "pdf_pages": [
+            6
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-D03",
+      "category": "direct",
+      "question": "كيف يحدد أجر العامل إذا لم يذكر مقداره في عقد العمل، ولم يوجد اتفاق لاحق بين الطرفين؟",
+      "expected_status": "answerable",
+      "reference_answer": "يؤخذ أولاً الأجر المقدر لعمل من نفس النوع إن وجد. إن لم يوجد، يقدر الأجر وفق العرف. إن لم يوجد عرف، تقدره المحكمة باعتباره نزاعاً عمالياً على الأجر.",
+      "required_facts": [
+        "يؤخذ أولاً الأجر المقدر لعمل من نفس النوع إن وجد.",
+        "إن لم يوجد، يقدر الأجر وفق العرف.",
+        "إن لم يوجد عرف، تقدره المحكمة باعتباره نزاعاً عمالياً على الأجر."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art45"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art45"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 45",
+          "pdf_pages": [
+            13
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art45"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-D04",
+      "category": "direct",
+      "question": "ما الجهة التي تحدد الحد الأدنى للأجور، وما المؤشرات التي تراعيها، وأين تنشر قراراتها؟",
+      "expected_status": "answerable",
+      "reference_answer": "تتولى اللجنة الثلاثية تحديد الحد الأدنى للأجور. تراعي مؤشرات تكاليف المعيشة الصادرة عن الجهات الرسمية المختصة. تنشر قراراتها في الجريدة الرسمية.",
+      "required_facts": [
+        "تتولى اللجنة الثلاثية تحديد الحد الأدنى للأجور.",
+        "تراعي مؤشرات تكاليف المعيشة الصادرة عن الجهات الرسمية المختصة.",
+        "تنشر قراراتها في الجريدة الرسمية."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art52_b",
+          "http://example.org/jordan-labor-law/kg#art52"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art52_b",
+          "http://example.org/jordan-labor-law/kg#art52"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 52 / ب",
+          "pdf_pages": [
+            15
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art52_b",
+            "http://example.org/jordan-labor-law/kg#art52"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-D05",
+      "category": "direct",
+      "question": "عند تبليغ صاحب العمل أوراق دعوى الأجور أمام سلطة الأجور، ما مهلة تقديم الجواب وما الذي يجب إرفاقه به؟",
+      "expected_status": "answerable",
+      "reference_answer": "يقدم صاحب العمل جواباً مفصلاً على لائحة الدعوى خلال عشرة أيام على الأكثر من تاريخ تبلغه أوراقها. يرفق المستندات والبيانات التي تثبت الوفاء بالأجور المطالب بها أو عدم استحقاق العامل لها.",
+      "required_facts": [
+        "يقدم صاحب العمل جواباً مفصلاً على لائحة الدعوى خلال عشرة أيام على الأكثر من تاريخ تبلغه أوراقها.",
+        "يرفق المستندات والبيانات التي تثبت الوفاء بالأجور المطالب بها أو عدم استحقاق العامل لها."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art54_c",
+          "http://example.org/jordan-labor-law/kg#art54"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art54_c",
+          "http://example.org/jordan-labor-law/kg#art54"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 54 / ج",
+          "pdf_pages": [
+            15,
+            16
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art54_c",
+            "http://example.org/jordan-labor-law/kg#art54"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-D06",
+      "category": "direct",
+      "question": "كم تبلغ إجازة الأبوة للعامل، وهل تكون الإجازة مدفوعة الأجر؟",
+      "expected_status": "answerable",
+      "reference_answer": "إجازة الأبوة ثلاثة أيام مدفوعة الأجر.",
+      "required_facts": [
+        "إجازة الأبوة ثلاثة أيام مدفوعة الأجر."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art66_c",
+          "http://example.org/jordan-labor-law/kg#art66"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art66_c",
+          "http://example.org/jordan-labor-law/kg#art66"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 66 / ج",
+          "pdf_pages": [
+            18
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art66_c",
+            "http://example.org/jordan-labor-law/kg#art66"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-D07",
+      "category": "direct",
+      "question": "في مكان عمل واحد، عند أي عدد من أطفال العمال وأي حد للعمر ينشأ التزام صاحب العمل بتهيئة مكان للرعاية، وما الذي يجب عليه توفيره؟",
+      "expected_status": "answerable",
+      "reference_answer": "يلتزم صاحب العمل عندما يبلغ عدد أطفال العمال في المكان الواحد خمسة عشر طفلاً على الأقل، ممن لا تزيد أعمارهم على خمس سنوات. يهيئ مكاناً مناسباً في عهدة مربية مؤهلة أو أكثر.",
+      "required_facts": [
+        "يلتزم صاحب العمل عندما يبلغ عدد أطفال العمال في المكان الواحد خمسة عشر طفلاً على الأقل، ممن لا تزيد أعمارهم على خمس سنوات.",
+        "يهيئ مكاناً مناسباً في عهدة مربية مؤهلة أو أكثر."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art72_a",
+          "http://example.org/jordan-labor-law/kg#art72"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art72_a",
+          "http://example.org/jordan-labor-law/kg#art72"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 72 / أ",
+          "pdf_pages": [
+            19
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art72_a",
+            "http://example.org/jordan-labor-law/kg#art72"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-D08",
+      "category": "direct",
+      "question": "أين ينشر تقرير مجلس التوفيق أو قرار المحكمة العمالية، وعلى نفقة من، وخلال أي مهلة؟",
+      "expected_status": "answerable",
+      "reference_answer": "ينشر التقرير أو القرار في صحيفة محلية أو أكثر على نفقة أصحاب النزاع. يكون النشر خلال ثلاثين يوماً من تاريخ تسلم الوزير التقرير أو القرار.",
+      "required_facts": [
+        "ينشر التقرير أو القرار في صحيفة محلية أو أكثر على نفقة أصحاب النزاع.",
+        "يكون النشر خلال ثلاثين يوماً من تاريخ تسلم الوزير التقرير أو القرار."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art128_b",
+          "http://example.org/jordan-labor-law/kg#art128"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art128_b",
+          "http://example.org/jordan-labor-law/kg#art128"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 128 / ب",
+          "pdf_pages": [
+            30
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art128_b",
+            "http://example.org/jordan-labor-law/kg#art128"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-C01",
+      "category": "conditions",
+      "question": "طلب صاحب العمل من عامل الانتقال إلى فرع جديد يضطره إلى تغيير محل إقامته، وعقده لا يجيز ذلك صراحة. هل يلزم العامل بالانتقال؟ ومتى يستثنى من هذه القاعدة؟",
+      "expected_status": "answerable",
+      "reference_answer": "لا يلزم العامل بالانتقال إلى مكان عمل آخر إذا أدى ذلك إلى تغيير مكان إقامته. يستثنى من القاعدة إذا ورد نص صريح في عقد العمل يجيز ذلك.",
+      "required_facts": [
+        "لا يلزم العامل بالانتقال إلى مكان عمل آخر إذا أدى ذلك إلى تغيير مكان إقامته.",
+        "يستثنى من القاعدة إذا ورد نص صريح في عقد العمل يجيز ذلك."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art18"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art18"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 18",
+          "pdf_pages": [
+            6
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-C02",
+      "category": "conditions",
+      "question": "عاملة في الشهر السابع من حملها تعمل بأجر لدى صاحب عمل آخر خلال فترة الحماية. هل تبقى الحماية الخاصة من إنهاء الخدمة ملزمة لصاحب العمل الأصلي في هذه الحالة؟",
+      "expected_status": "answerable",
+      "reference_answer": "الحماية الخاصة من إنهاء الخدمة أو توجيه إشعار بها تبدأ من الشهر السادس من الحمل وتمتد خلال إجازة الأمومة. يصبح صاحب العمل في حل من هذه الحماية الخاصة إذا استخدمت العاملة لدى صاحب عمل آخر خلال الفترة المحمية.",
+      "required_facts": [
+        "الحماية الخاصة من إنهاء الخدمة أو توجيه إشعار بها تبدأ من الشهر السادس من الحمل وتمتد خلال إجازة الأمومة.",
+        "يصبح صاحب العمل في حل من هذه الحماية الخاصة إذا استخدمت العاملة لدى صاحب عمل آخر خلال الفترة المحمية."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art27_a",
+          "http://example.org/jordan-labor-law/kg#art27"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art27_b",
+          "http://example.org/jordan-labor-law/kg#art27"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art27_a",
+          "http://example.org/jordan-labor-law/kg#art27"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art27_b",
+          "http://example.org/jordan-labor-law/kg#art27"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 27 / أ",
+          "pdf_pages": [
+            8
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art27_a",
+            "http://example.org/jordan-labor-law/kg#art27"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 27 / ب",
+          "pdf_pages": [
+            8
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art27_b",
+            "http://example.org/jordan-labor-law/kg#art27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-C03",
+      "category": "conditions",
+      "question": "تغيب عامل دون سبب مشروع اثني عشر يوماً متتالياً، ولم يتلق أي إنذار مكتوب. هل يكفي تجاوز عشرة أيام لكي يفصله صاحب العمل دون إشعار؟ وما الإجراء الواجب قبل استعمال هذا السبب؟",
+      "expected_status": "answerable",
+      "reference_answer": "أكثر من عشرة أيام متتالية دون سبب مشروع يحقق شرط المدة للفصل بسبب الغياب. لا يكفي ذلك وحده؛ يجب أن يسبق الفصل إنذار كتابي يرسل بالبريد المسجل إلى عنوان العامل وينشر في إحدى الصحف اليومية المحلية مرة واحدة.",
+      "required_facts": [
+        "أكثر من عشرة أيام متتالية دون سبب مشروع يحقق شرط المدة للفصل بسبب الغياب.",
+        "لا يكفي ذلك وحده؛ يجب أن يسبق الفصل إنذار كتابي يرسل بالبريد المسجل إلى عنوان العامل وينشر في إحدى الصحف اليومية المحلية مرة واحدة."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art28_e",
+          "http://example.org/jordan-labor-law/kg#art28"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art28_e",
+          "http://example.org/jordan-labor-law/kg#art28"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 28 / هـ",
+          "pdf_pages": [
+            8,
+            9
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art28_e",
+            "http://example.org/jordan-labor-law/kg#art28"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-C04",
+      "category": "conditions",
+      "question": "ما الحد الأقصى لفترة التجربة، وإذا استمر العامل في عمله بعد انتهاء هذه الفترة، فما أثر ذلك على نوع عقده واحتساب مدة التجربة ضمن خدمته؟",
+      "expected_status": "answerable",
+      "reference_answer": "الحد الأقصى لفترة التجربة ثلاثة أشهر. إذا استمر العامل بعد انقضاء فترة التجربة اعتبر عقده غير محدد المدة. تحسب مدة التجربة ضمن مدة خدمته.",
+      "required_facts": [
+        "الحد الأقصى لفترة التجربة ثلاثة أشهر.",
+        "إذا استمر العامل بعد انقضاء فترة التجربة اعتبر عقده غير محدد المدة.",
+        "تحسب مدة التجربة ضمن مدة خدمته."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art35_a",
+          "http://example.org/jordan-labor-law/kg#art35"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art35_c",
+          "http://example.org/jordan-labor-law/kg#art35"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art35_a",
+          "http://example.org/jordan-labor-law/kg#art35"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art35_c",
+          "http://example.org/jordan-labor-law/kg#art35"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 35 / أ",
+          "pdf_pages": [
+            11
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art35_a",
+            "http://example.org/jordan-labor-law/kg#art35"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 35 / ج",
+          "pdf_pages": [
+            11
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art35_c",
+            "http://example.org/jordan-labor-law/kg#art35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-C05",
+      "category": "conditions",
+      "question": "عامل مشمول بعقد جماعي، وفي عقده الفردي بند يخالف العقد الجماعي لكنه يمنحه مزايا أكثر فائدة. هل يبطل هذا البند بسبب المخالفة؟",
+      "expected_status": "answerable",
+      "reference_answer": "الأصل بطلان الشرط المخالف للعقد الجماعي في العقد الفردي بين أشخاص مرتبطين به. لا يبطل الشرط إذا كان أكثر فائدة للعامل.",
+      "required_facts": [
+        "الأصل بطلان الشرط المخالف للعقد الجماعي في العقد الفردي بين أشخاص مرتبطين به.",
+        "لا يبطل الشرط إذا كان أكثر فائدة للعامل."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art42_c",
+          "http://example.org/jordan-labor-law/kg#art42"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art42_c",
+          "http://example.org/jordan-labor-law/kg#art42"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 42 / ج",
+          "pdf_pages": [
+            12,
+            13
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art42_c",
+            "http://example.org/jordan-labor-law/kg#art42"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-C06",
+      "category": "conditions",
+      "question": "ارتكب عامل مخالفة مدرجة في لائحة الجزاءات المعتمدة، لكن صاحب العمل أراد فرض غرامة بعد مرور ستة عشر يوماً من ارتكابها. هل يجوز له ذلك ضمن النظام التأديبي الوارد في القانون؟",
+      "expected_status": "answerable",
+      "reference_answer": "لا يجوز اتخاذ الإجراء التأديبي أو فرض الغرامة بعد انقضاء خمسة عشر يوماً على ارتكاب المخالفة، حتى إذا كانت منصوصاً عليها في اللائحة المعتمدة.",
+      "required_facts": [
+        "لا يجوز اتخاذ الإجراء التأديبي أو فرض الغرامة بعد انقضاء خمسة عشر يوماً على ارتكاب المخالفة، حتى إذا كانت منصوصاً عليها في اللائحة المعتمدة."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art48_b",
+          "http://example.org/jordan-labor-law/kg#art48"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art48_b",
+          "http://example.org/jordan-labor-law/kg#art48"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 48 / ب",
+          "pdf_pages": [
+            14
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art48_b",
+            "http://example.org/jordan-labor-law/kg#art48"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-C07",
+      "category": "conditions",
+      "question": "عامل في مؤسسة تضم خمسة عشر عاملاً حصل أثناء السنة على تقرير الطبيب المعتمد وبقي نزيلاً في المستشفى بعد أربعة عشر يوماً من الإجازة المرضية. كم مدة الإجازة المرضية الأصلية، وهل يمكن تجديدها وكم يكون الأجر؟",
+      "expected_status": "answerable",
+      "reference_answer": "الإجازة المرضية الأصلية أربعة عشر يوماً في السنة بأجر كامل بناءً على تقرير الطبيب المعتمد. يجوز تجديدها أربعة عشر يوماً أخرى بأجر كامل إذا كان نزيل مستشفى بناءً على تقرير الطبيب المعتمد في مؤسسة يقل عدد عمالها عن عشرين.",
+      "required_facts": [
+        "الإجازة المرضية الأصلية أربعة عشر يوماً في السنة بأجر كامل بناءً على تقرير الطبيب المعتمد.",
+        "يجوز تجديدها أربعة عشر يوماً أخرى بأجر كامل إذا كان نزيل مستشفى بناءً على تقرير الطبيب المعتمد في مؤسسة يقل عدد عمالها عن عشرين."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art65"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art65"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 65",
+          "pdf_pages": [
+            18
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art65"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-C08",
+      "category": "conditions",
+      "question": "عاملة في مؤسسة تضم اثني عشر عاملاً أخذت إجازة لتربية أطفالها ثم اشتغلت بأجر في مؤسسة أخرى أثناء الإجازة. ما مدة الإجازة ونوعها، وهل تحتفظ بحق الرجوع إلى عملها؟",
+      "expected_status": "answerable",
+      "reference_answer": "يحق للمرأة في مؤسسة تستخدم عشرة عمال أو أكثر أخذ إجازة دون أجر لمدة لا تزيد على سنة لتربية أطفالها. الأصل حقها في الرجوع بعد انتهاء الإجازة، لكنها تفقد هذا الحق إذا عملت بأجر في مؤسسة أخرى خلال تلك المدة.",
+      "required_facts": [
+        "يحق للمرأة في مؤسسة تستخدم عشرة عمال أو أكثر أخذ إجازة دون أجر لمدة لا تزيد على سنة لتربية أطفالها.",
+        "الأصل حقها في الرجوع بعد انتهاء الإجازة، لكنها تفقد هذا الحق إذا عملت بأجر في مؤسسة أخرى خلال تلك المدة."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art67"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art67"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 67",
+          "pdf_pages": [
+            18
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art67"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M01",
+      "category": "multi_source",
+      "question": "انتهى عقد عمل محدد المدة ولكن العامل وصاحب العمل واصلا تنفيذه. ثم أراد صاحب العمل إنهاء العلاقة بإشعار وأعفى العامل من الحضور خلال الإشعار. ما نوع العقد الآن، وما مدة الإشعار وحق العامل في أجرها؟",
+      "expected_status": "answerable",
+      "reference_answer": "يعد استمرار الطرفين في تنفيذ العقد بعد انقضاء مدته تجديداً غير محدد المدة من بداية الاستخدام. يجب توجيه إشعار خطي قبل شهر واحد على الأقل. يستحق العامل أجر مدة الإشعار حتى إذا أعفاه صاحب العمل من العمل خلالها.",
+      "required_facts": [
+        "يعد استمرار الطرفين في تنفيذ العقد بعد انقضاء مدته تجديداً غير محدد المدة من بداية الاستخدام.",
+        "يجب توجيه إشعار خطي قبل شهر واحد على الأقل.",
+        "يستحق العامل أجر مدة الإشعار حتى إذا أعفاه صاحب العمل من العمل خلالها."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art15_c",
+          "http://example.org/jordan-labor-law/kg#art15"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art23_a",
+          "http://example.org/jordan-labor-law/kg#art23"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art23_c",
+          "http://example.org/jordan-labor-law/kg#art23"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art15_c",
+          "http://example.org/jordan-labor-law/kg#art15"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art23_a",
+          "http://example.org/jordan-labor-law/kg#art23"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art23_c",
+          "http://example.org/jordan-labor-law/kg#art23"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 15 / ج",
+          "pdf_pages": [
+            6
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art15_c",
+            "http://example.org/jordan-labor-law/kg#art15"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 23 / أ",
+          "pdf_pages": [
+            7
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art23_a",
+            "http://example.org/jordan-labor-law/kg#art23"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 23 / ج",
+          "pdf_pages": [
+            7
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art23_c",
+            "http://example.org/jordan-labor-law/kg#art23"
+          ]
+        }
+      ],
+      "reasoning_requirement": "ربط تجدد العقد المحدد بقواعد الإشعار وأجره في العقد غير المحدد."
+    },
+    {
+      "id": "V63-M02",
+      "category": "multi_source",
+      "question": "كلّف صاحب العمل العامل مؤقتاً بعمل مختلف اختلافاً بيناً لمنع حادث وفي حدود طاقته، ثم أراد إبقاءه في ذلك العمل بصورة دائمة بعد زوال الضرورة. ما الفرق في الإلزام بين المرحلتين، وهل يمكن للعامل ترك العمل دون إشعار في المرحلة الثانية وما واجبه تجاه الوزارة؟",
+      "expected_status": "answerable",
+      "reference_answer": "يجوز التكليف الاستثنائي لمنع الحادث في حدود طاقة العامل والظرف الذي اقتضى العمل. بعد زوال الضرورة لا يلزم العامل بعمل مختلف اختلافاً بيناً عن المتفق عليه ما لم يتحقق استثناء قانوني آخر. يجوز له ترك العمل دون إشعار إذا استخدم في العمل المختلف على نحو يخالف تلك الحدود، مع احتفاظه بحقوقه القانونية. يبلغ وزارة العمل خلال أسبوعين من تاريخ ترك العمل بالطريقة التي تحددها.",
+      "required_facts": [
+        "يجوز التكليف الاستثنائي لمنع الحادث في حدود طاقة العامل والظرف الذي اقتضى العمل.",
+        "بعد زوال الضرورة لا يلزم العامل بعمل مختلف اختلافاً بيناً عن المتفق عليه ما لم يتحقق استثناء قانوني آخر.",
+        "يجوز له ترك العمل دون إشعار إذا استخدم في العمل المختلف على نحو يخالف تلك الحدود، مع احتفاظه بحقوقه القانونية.",
+        "يبلغ وزارة العمل خلال أسبوعين من تاريخ ترك العمل بالطريقة التي تحددها."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art17"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art29_a",
+          "http://example.org/jordan-labor-law/kg#art29"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art29_a_1",
+          "http://example.org/jordan-labor-law/kg#art29_a",
+          "http://example.org/jordan-labor-law/kg#art29"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art17"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art29_a",
+          "http://example.org/jordan-labor-law/kg#art29"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art29_a_1",
+          "http://example.org/jordan-labor-law/kg#art29_a",
+          "http://example.org/jordan-labor-law/kg#art29"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 17",
+          "pdf_pages": [
+            6
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art17"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 29 / أ",
+          "pdf_pages": [
+            9
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art29_a",
+            "http://example.org/jordan-labor-law/kg#art29"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 29 / أ / 1",
+          "pdf_pages": [
+            9
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art29_a_1",
+            "http://example.org/jordan-labor-law/kg#art29_a",
+            "http://example.org/jordan-labor-law/kg#art29"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M03",
+      "category": "multi_source",
+      "question": "عامل بعقد محدد المدة نُقل إلى وظيفة في درجة أدنى من العمل المتفق عليه فأنهى العقد لهذا السبب قبل موعده. ما الإجراء الواجب منه تجاه وزارة العمل وهل يستحق أجور المدة المتبقية من العقد؟",
+      "expected_status": "answerable",
+      "reference_answer": "النقل إلى عمل أدنى درجة من المتفق عليه سبب يجيز للعامل ترك العمل دون إشعار مع احتفاظه بحقوقه. عليه تبليغ وزارة العمل خلال أسبوعين من تاريخ ترك العمل بالطريقة التي تحددها. إذا أنهى العامل عقده المحدد لهذا السبب فله الحقوق والمزايا العقدية وأجور المدة المتبقية.",
+      "required_facts": [
+        "النقل إلى عمل أدنى درجة من المتفق عليه سبب يجيز للعامل ترك العمل دون إشعار مع احتفاظه بحقوقه.",
+        "عليه تبليغ وزارة العمل خلال أسبوعين من تاريخ ترك العمل بالطريقة التي تحددها.",
+        "إذا أنهى العامل عقده المحدد لهذا السبب فله الحقوق والمزايا العقدية وأجور المدة المتبقية."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art29_a",
+          "http://example.org/jordan-labor-law/kg#art29"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art29_a_3",
+          "http://example.org/jordan-labor-law/kg#art29_a",
+          "http://example.org/jordan-labor-law/kg#art29"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art26_a",
+          "http://example.org/jordan-labor-law/kg#art26"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art29_a",
+          "http://example.org/jordan-labor-law/kg#art29"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art29_a_3",
+          "http://example.org/jordan-labor-law/kg#art29_a",
+          "http://example.org/jordan-labor-law/kg#art29"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art26_a",
+          "http://example.org/jordan-labor-law/kg#art26"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 29 / أ",
+          "pdf_pages": [
+            9
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art29_a",
+            "http://example.org/jordan-labor-law/kg#art29"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 29 / أ / 3",
+          "pdf_pages": [
+            9
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art29_a_3",
+            "http://example.org/jordan-labor-law/kg#art29_a",
+            "http://example.org/jordan-labor-law/kg#art29"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 26 / أ",
+          "pdf_pages": [
+            8
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art26_a",
+            "http://example.org/jordan-labor-law/kg#art26"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M04",
+      "category": "multi_source",
+      "question": "توفي عامل غير خاضع لقانون الضمان الاجتماعي، كان أجره الشهري ثابتاً وله حقوق مستحقة في صندوق توفير خاص بالمؤسسة. هل تؤول مكافأة نهاية الخدمة وحقوق الصندوق إلى ورثته، وما قاعدة حساب المكافأة؟",
+      "expected_status": "answerable",
+      "reference_answer": "للعامل غير الخاضع للضمان عند انتهاء خدمته مكافأة بمعدل أجر شهر عن كل سنة خدمة فعلية، وبنسبة كسور السنة، على أساس آخر أجر في حالة الأجر الثابت. تؤول الحقوق القانونية ومن بينها مكافأة نهاية الخدمة إلى الورثة الشرعيين عند الوفاة. تؤول إليهم كذلك الحقوق المستحقة في صندوق التوفير الخاص.",
+      "required_facts": [
+        "للعامل غير الخاضع للضمان عند انتهاء خدمته مكافأة بمعدل أجر شهر عن كل سنة خدمة فعلية، وبنسبة كسور السنة، على أساس آخر أجر في حالة الأجر الثابت.",
+        "تؤول الحقوق القانونية ومن بينها مكافأة نهاية الخدمة إلى الورثة الشرعيين عند الوفاة.",
+        "تؤول إليهم كذلك الحقوق المستحقة في صندوق التوفير الخاص."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art32"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art34"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art32"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art34"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 32",
+          "pdf_pages": [
+            10
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art32"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 34",
+          "pdf_pages": [
+            11
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M05",
+      "category": "multi_source",
+      "question": "أخرت مؤسسة أجور العاملين عشرة أيام بعد الاستحقاق، واقتطعت من أجر أحدهم 20% كقسط لاسترداد سلفة. إذا كانت في المنطقة سلطة أجور والعامل على رأس عمله، ما المخالفتان وما الجهة المختصة بنظرهما؟",
+      "expected_status": "answerable",
+      "reference_answer": "الأجر وبدل العمل الإضافي يدفعان خلال سبعة أيام على الأكثر من الاستحقاق؛ فتأخير الأجر عشرة أيام يخالف القاعدة. لا يزيد قسط استرداد السلفة على 10% من الأجر؛ فاقتطاع 20% لهذا الغرض يتجاوز الحد. تختص سلطة الأجور في المنطقة بدعاوى تأخير الأجر والحسميات غير القانونية، ويستطيع العامل على رأس عمله إقامة الدعوى.",
+      "required_facts": [
+        "الأجر وبدل العمل الإضافي يدفعان خلال سبعة أيام على الأكثر من الاستحقاق؛ فتأخير الأجر عشرة أيام يخالف القاعدة.",
+        "لا يزيد قسط استرداد السلفة على 10% من الأجر؛ فاقتطاع 20% لهذا الغرض يتجاوز الحد.",
+        "تختص سلطة الأجور في المنطقة بدعاوى تأخير الأجر والحسميات غير القانونية، ويستطيع العامل على رأس عمله إقامة الدعوى."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art46_a",
+          "http://example.org/jordan-labor-law/kg#art46"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art47_a",
+          "http://example.org/jordan-labor-law/kg#art47"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art54_a_1",
+          "http://example.org/jordan-labor-law/kg#art54_a",
+          "http://example.org/jordan-labor-law/kg#art54"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art46_a",
+          "http://example.org/jordan-labor-law/kg#art46"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art47_a",
+          "http://example.org/jordan-labor-law/kg#art47"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art54_a_1",
+          "http://example.org/jordan-labor-law/kg#art54_a",
+          "http://example.org/jordan-labor-law/kg#art54"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 46 / أ",
+          "pdf_pages": [
+            13
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art46_a",
+            "http://example.org/jordan-labor-law/kg#art46"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 47 / أ",
+          "pdf_pages": [
+            13,
+            14
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art47_a",
+            "http://example.org/jordan-labor-law/kg#art47"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 54 / أ / 1",
+          "pdf_pages": [
+            15,
+            16
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art54_a_1",
+            "http://example.org/jordan-labor-law/kg#art54_a",
+            "http://example.org/jordan-labor-law/kg#art54"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M06",
+      "category": "multi_source",
+      "question": "عامل لا يشمله استثناء وظائف الإدارة أو السفر، يعمل في مؤسسة تتطلب منه زيادة ساعات العمل بسبب الجرد السنوي. ما الحد العادي لساعات العمل، وما الحد الاستثنائي لأيام الجرد وساعات العمل الفعلية، وما أدنى أجر الساعة الإضافية؟",
+      "expected_status": "answerable",
+      "reference_answer": "الحد العام ثماني ساعات يومياً وثمان وأربعون ساعة أسبوعياً دون احتساب أوقات الطعام والراحة. يجوز التشغيل الإضافي لأعمال الجرد ضمن ثلاثين يوماً في السنة وبحد عشر ساعات عمل فعلية في اليوم. لا يقل أجر الساعة الإضافية عن 125% من الأجر المعتاد.",
+      "required_facts": [
+        "الحد العام ثماني ساعات يومياً وثمان وأربعون ساعة أسبوعياً دون احتساب أوقات الطعام والراحة.",
+        "يجوز التشغيل الإضافي لأعمال الجرد ضمن ثلاثين يوماً في السنة وبحد عشر ساعات عمل فعلية في اليوم.",
+        "لا يقل أجر الساعة الإضافية عن 125% من الأجر المعتاد."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art56_a",
+          "http://example.org/jordan-labor-law/kg#art56"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art57_a",
+          "http://example.org/jordan-labor-law/kg#art57"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art59_a",
+          "http://example.org/jordan-labor-law/kg#art59"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art56_a",
+          "http://example.org/jordan-labor-law/kg#art56"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art57_a",
+          "http://example.org/jordan-labor-law/kg#art57"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art59_a",
+          "http://example.org/jordan-labor-law/kg#art59"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 56 / أ",
+          "pdf_pages": [
+            16
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art56_a",
+            "http://example.org/jordan-labor-law/kg#art56"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 57 / أ",
+          "pdf_pages": [
+            16,
+            17
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art57_a",
+            "http://example.org/jordan-labor-law/kg#art57"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 59 / أ",
+          "pdf_pages": [
+            17
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art59_a",
+            "http://example.org/jordan-labor-law/kg#art59"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M07",
+      "category": "multi_source",
+      "question": "عامل أمضى ست سنوات متصلة لدى صاحب العمل نفسه، ولم يستعمل إجازته السنوية عن سنة خدمة مكتملة قبل انتهاء عمله. لا يوجد اتفاق على إجازة أطول. كم يوماً يستحق عن تلك السنة وما حقه عند انتهاء الخدمة؟",
+      "expected_status": "answerable",
+      "reference_answer": "الإجازة السنوية بأجر كامل بعد خمس سنوات متصلة لدى صاحب العمل نفسه تبلغ واحداً وعشرين يوماً سنوياً. عند انتهاء الخدمة قبل استعمال الإجازة يستحق أجر الأيام التي لم يستعملها؛ أي أجر واحد وعشرين يوماً عن السنة المحددة.",
+      "required_facts": [
+        "الإجازة السنوية بأجر كامل بعد خمس سنوات متصلة لدى صاحب العمل نفسه تبلغ واحداً وعشرين يوماً سنوياً.",
+        "عند انتهاء الخدمة قبل استعمال الإجازة يستحق أجر الأيام التي لم يستعملها؛ أي أجر واحد وعشرين يوماً عن السنة المحددة."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art61_a",
+          "http://example.org/jordan-labor-law/kg#art61"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art63"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art61_a",
+          "http://example.org/jordan-labor-law/kg#art61"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art63"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 61 / أ",
+          "pdf_pages": [
+            17,
+            18
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art61_a",
+            "http://example.org/jordan-labor-law/kg#art61"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 63",
+          "pdf_pages": [
+            18
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art63"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M08",
+      "category": "multi_source",
+      "question": "عاملة حامل دخلت الشهر السادس ولم تعمل لدى جهة أخرى. ما الحماية من إنهاء خدمتها، وما مجموع إجازة الأمومة والحد الأدنى منها بعد الوضع، وما حقها في الرضاعة بعد الإجازة؟",
+      "expected_status": "answerable",
+      "reference_answer": "لا يجوز إنهاء خدمتها أو توجيه إشعار بإنهائها ابتداء من الشهر السادس من الحمل أو خلال إجازة الأمومة. إجازة الأمومة عشرة أسابيع بأجر كامل، لا يقل الجزء بعد الوضع عن ستة أسابيع ويحظر تشغيلها قبل انقضاء تلك الأسابيع الستة. بعد إجازة الأمومة، يحق لها خلال سنة من تاريخ الولادة فترات رضاعة مدفوعة الأجر لا تزيد في مجموعها على ساعة في اليوم.",
+      "required_facts": [
+        "لا يجوز إنهاء خدمتها أو توجيه إشعار بإنهائها ابتداء من الشهر السادس من الحمل أو خلال إجازة الأمومة.",
+        "إجازة الأمومة عشرة أسابيع بأجر كامل، لا يقل الجزء بعد الوضع عن ستة أسابيع ويحظر تشغيلها قبل انقضاء تلك الأسابيع الستة.",
+        "بعد إجازة الأمومة، يحق لها خلال سنة من تاريخ الولادة فترات رضاعة مدفوعة الأجر لا تزيد في مجموعها على ساعة في اليوم."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art27_a",
+          "http://example.org/jordan-labor-law/kg#art27"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art70"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art71"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art27_a",
+          "http://example.org/jordan-labor-law/kg#art27"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art70"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art71"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 27 / أ",
+          "pdf_pages": [
+            8
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art27_a",
+            "http://example.org/jordan-labor-law/kg#art27"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 70",
+          "pdf_pages": [
+            19
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art70"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 71",
+          "pdf_pages": [
+            19
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art71"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M09",
+      "category": "multi_source",
+      "question": "يريد صاحب عمل تشغيل حدث عمره سبعة عشر عاماً في وظيفة عادية غير خطرة، ثم تكليفه بسبع ساعات يومياً أو العمل ليلاً الساعة التاسعة. هل يسمح له العمر بالتشغيل العادي من حيث شرط السن، وما قيود العمل الخطر والساعات والراحة والليل؟",
+      "expected_status": "answerable",
+      "reference_answer": "سن السابعة عشرة يتجاوز الحد الأدنى العام للتشغيل وهو إكمال السادسة عشرة، من حيث السن فقط. يحظر تشغيل من لم يكمل الثامنة عشرة في الأعمال الخطرة أو المرهقة أو المضرة بالصحة. يحظر تشغيل الحدث أكثر من ست ساعات يومياً؛ ويمنح فترة راحة لا تقل عن ساعة بعد أربع ساعات متصلة. يحظر تشغيله بين الثامنة مساء والسادسة صباحاً، فلا يجوز تشغيله الساعة التاسعة ليلاً.",
+      "required_facts": [
+        "سن السابعة عشرة يتجاوز الحد الأدنى العام للتشغيل وهو إكمال السادسة عشرة، من حيث السن فقط.",
+        "يحظر تشغيل من لم يكمل الثامنة عشرة في الأعمال الخطرة أو المرهقة أو المضرة بالصحة.",
+        "يحظر تشغيل الحدث أكثر من ست ساعات يومياً؛ ويمنح فترة راحة لا تقل عن ساعة بعد أربع ساعات متصلة.",
+        "يحظر تشغيله بين الثامنة مساء والسادسة صباحاً، فلا يجوز تشغيله الساعة التاسعة ليلاً."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art73"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art74"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art75_a",
+          "http://example.org/jordan-labor-law/kg#art75"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art75_b",
+          "http://example.org/jordan-labor-law/kg#art75"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art73"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art74"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art75_a",
+          "http://example.org/jordan-labor-law/kg#art75"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art75_b",
+          "http://example.org/jordan-labor-law/kg#art75"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 73",
+          "pdf_pages": [
+            19
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art73"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 74",
+          "pdf_pages": [
+            19
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art74"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 75 / أ",
+          "pdf_pages": [
+            19
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art75_a",
+            "http://example.org/jordan-labor-law/kg#art75"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 75 / ب",
+          "pdf_pages": [
+            19
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art75_b",
+            "http://example.org/jordan-labor-law/kg#art75"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M10",
+      "category": "multi_source",
+      "question": "طلبت مؤسسة من العمال شراء معدات الوقاية الشخصية اللازمة لعملهم على نفقتهم. وعرّض استمرار المخالفة العمال للخطر، فأغلقت المؤسسة بقرار الوزير. ما واجب المؤسسة حيال المعدات والتكلفة، وهل يملك الوزير الإغلاق وإلى متى، وما الإجراء الواجب قبل القرار، وما حق العمال في أجور مدة الإغلاق؟",
+      "expected_status": "answerable",
+      "reference_answer": "على صاحب العمل توفير وسائل الحماية الشخصية والوقاية وإرشاد العمال إلى استعمالها. لا يجوز تحميل العمال نفقات توفير هذه الوسائل. للوزير الإغلاق الكلي أو الجزئي أو إيقاف الآلات عند المخالفة الخطرة حتى إزالتها. يشترط قبل القرار إنذار صاحب العمل بإزالة المخالفة خلال مدة يحددها الوزير وفق جسامتها وخطورتها. يتقاضى العمال أجورهم كاملة عن مدة الإغلاق أو الإيقاف.",
+      "required_facts": [
+        "على صاحب العمل توفير وسائل الحماية الشخصية والوقاية وإرشاد العمال إلى استعمالها.",
+        "لا يجوز تحميل العمال نفقات توفير هذه الوسائل.",
+        "للوزير الإغلاق الكلي أو الجزئي أو إيقاف الآلات عند المخالفة الخطرة حتى إزالتها.",
+        "يشترط قبل القرار إنذار صاحب العمل بإزالة المخالفة خلال مدة يحددها الوزير وفق جسامتها وخطورتها.",
+        "يتقاضى العمال أجورهم كاملة عن مدة الإغلاق أو الإيقاف."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art78_a_2",
+          "http://example.org/jordan-labor-law/kg#art78_a",
+          "http://example.org/jordan-labor-law/kg#art78"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art78_b",
+          "http://example.org/jordan-labor-law/kg#art78"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art84_a",
+          "http://example.org/jordan-labor-law/kg#art84"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art84_b",
+          "http://example.org/jordan-labor-law/kg#art84"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art84_c",
+          "http://example.org/jordan-labor-law/kg#art84"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art78_a_2",
+          "http://example.org/jordan-labor-law/kg#art78_a",
+          "http://example.org/jordan-labor-law/kg#art78"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art78_b",
+          "http://example.org/jordan-labor-law/kg#art78"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art84_a",
+          "http://example.org/jordan-labor-law/kg#art84"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art84_b",
+          "http://example.org/jordan-labor-law/kg#art84"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art84_c",
+          "http://example.org/jordan-labor-law/kg#art84"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 78 / أ / 2",
+          "pdf_pages": [
+            20
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art78_a_2",
+            "http://example.org/jordan-labor-law/kg#art78_a",
+            "http://example.org/jordan-labor-law/kg#art78"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 78 / ب",
+          "pdf_pages": [
+            20
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art78_b",
+            "http://example.org/jordan-labor-law/kg#art78"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 84 / أ",
+          "pdf_pages": [
+            21
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art84_a",
+            "http://example.org/jordan-labor-law/kg#art84"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 84 / ب",
+          "pdf_pages": [
+            21
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art84_b",
+            "http://example.org/jordan-labor-law/kg#art84"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 84 / ج",
+          "pdf_pages": [
+            21
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art84_c",
+            "http://example.org/jordan-labor-law/kg#art84"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M11",
+      "category": "multi_source",
+      "question": "أثناء نظر نزاع عمالي جماعي أمام مجلس التوفيق، أراد صاحب العمل تغيير شروط الاستخدام وفصل عامل. وبعد صدور تسوية ملزمة انتقلت المؤسسة إلى مالك جديد. ما القيود أثناء النزاع، وهل تلزم التسوية المالك الجديد؟",
+      "expected_status": "answerable",
+      "reference_answer": "لا يجوز تغيير شروط الاستخدام السارية أثناء نظر النزاع. لا يجوز فصل عامل دون إذن كتابي من مجلس التوفيق في المرحلة المذكورة. التسوية أو قرار المحكمة العمالية ملزم لخلف صاحب العمل، بمن في ذلك من انتقلت إليهم المؤسسة.",
+      "required_facts": [
+        "لا يجوز تغيير شروط الاستخدام السارية أثناء نظر النزاع.",
+        "لا يجوز فصل عامل دون إذن كتابي من مجلس التوفيق في المرحلة المذكورة.",
+        "التسوية أو قرار المحكمة العمالية ملزم لخلف صاحب العمل، بمن في ذلك من انتقلت إليهم المؤسسة."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art132_a",
+          "http://example.org/jordan-labor-law/kg#art132"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art132_b",
+          "http://example.org/jordan-labor-law/kg#art132"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art130_b",
+          "http://example.org/jordan-labor-law/kg#art130"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art132_a",
+          "http://example.org/jordan-labor-law/kg#art132"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art132_b",
+          "http://example.org/jordan-labor-law/kg#art132"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art130_b",
+          "http://example.org/jordan-labor-law/kg#art130"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 132 / أ",
+          "pdf_pages": [
+            31
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art132_a",
+            "http://example.org/jordan-labor-law/kg#art132"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 132 / ب",
+          "pdf_pages": [
+            31
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art132_b",
+            "http://example.org/jordan-labor-law/kg#art132"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 130 / ب",
+          "pdf_pages": [
+            30,
+            31
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art130_b",
+            "http://example.org/jordan-labor-law/kg#art130"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-M12",
+      "category": "multi_source",
+      "question": "عمال في إحدى خدمات المصالح العامة أعطوا صاحب العمل إشعاراً بالإضراب قبل عشرين يوماً، وكان نزاعهم لا يزال محالاً إلى مندوب التوفيق. هل المدة كافية؟ وهل يجوز لهم الإضراب حالياً حتى لو استوفوا مدة الإشعار؟",
+      "expected_status": "answerable",
+      "reference_answer": "الحد الأدنى العادي لإشعار الإضراب أربعة عشر يوماً ويضاعف في خدمات المصالح العامة إلى ثمانية وعشرين يوماً؛ عشرون يوماً غير كافية. لا يجوز الإضراب أثناء إحالة النزاع إلى مندوب التوفيق أو مجلس التوفيق أو المحكمة العمالية، حتى مع استيفاء مهلة الإشعار.",
+      "required_facts": [
+        "الحد الأدنى العادي لإشعار الإضراب أربعة عشر يوماً ويضاعف في خدمات المصالح العامة إلى ثمانية وعشرين يوماً؛ عشرون يوماً غير كافية.",
+        "لا يجوز الإضراب أثناء إحالة النزاع إلى مندوب التوفيق أو مجلس التوفيق أو المحكمة العمالية، حتى مع استيفاء مهلة الإشعار."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art135_a",
+          "http://example.org/jordan-labor-law/kg#art135"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art134_a",
+          "http://example.org/jordan-labor-law/kg#art134"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art135_a",
+          "http://example.org/jordan-labor-law/kg#art135"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art134_a",
+          "http://example.org/jordan-labor-law/kg#art134"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 135 / أ",
+          "pdf_pages": [
+            32
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art135_a",
+            "http://example.org/jordan-labor-law/kg#art135"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 134 / أ",
+          "pdf_pages": [
+            31
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art134_a",
+            "http://example.org/jordan-labor-law/kg#art134"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-N01",
+      "category": "calculation",
+      "question": "عامل غير خاضع للضمان الاجتماعي عمل سنتين ونصف السنة، وكان أجره كله عمولة. بلغ متوسط أجره الشهري خلال الاثني عشر شهراً الأخيرة 500 دينار وآخر شهر 700 دينار. ما أساس احتساب مكافأة نهاية الخدمة وقاعدتها، وكم تبلغ بعد الحساب؟",
+      "expected_status": "answerable",
+      "reference_answer": "في حالة العمولة يعتمد المتوسط الشهري للأشهر الاثني عشر السابقة لانتهاء الخدمة، أي 500 دينار، وليس أجر الشهر الأخير. المكافأة أجر شهر عن كل سنة خدمة فعلية مع احتساب كسور السنة نسبياً. 500 × 2.5 = 1250 ديناراً.",
+      "required_facts": [
+        "في حالة العمولة يعتمد المتوسط الشهري للأشهر الاثني عشر السابقة لانتهاء الخدمة، أي 500 دينار، وليس أجر الشهر الأخير.",
+        "المكافأة أجر شهر عن كل سنة خدمة فعلية مع احتساب كسور السنة نسبياً.",
+        "500 × 2.5 = 1250 ديناراً."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art32"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art32"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 32",
+          "pdf_pages": [
+            10
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art32"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-N02",
+      "category": "calculation",
+      "question": "عامل غير مستثنى من أحكام ساعات العمل أجره المعتاد للساعة 4 دنانير. عمل بموافقته أربع ساعات إضافية في يوم عمل عادي. ما الحد الأدنى لأجر الساعات الإضافية الأربع وحدها؟ بيّن النسبة والحساب.",
+      "expected_status": "answerable",
+      "reference_answer": "الحد الأدنى لأجر الساعة الإضافية في يوم عادي 125% من الأجر المعتاد. 4 × 1.25 × 4 = 20 ديناراً للساعات الإضافية الأربع.",
+      "required_facts": [
+        "الحد الأدنى لأجر الساعة الإضافية في يوم عادي 125% من الأجر المعتاد.",
+        "4 × 1.25 × 4 = 20 ديناراً للساعات الإضافية الأربع."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art59_a",
+          "http://example.org/jordan-labor-law/kg#art59"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art59_a",
+          "http://example.org/jordan-labor-law/kg#art59"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 59 / أ",
+          "pdf_pages": [
+            17
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art59_a",
+            "http://example.org/jordan-labor-law/kg#art59"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-N03",
+      "category": "calculation",
+      "question": "ثبت أن عاملاً تسبب بخطئه في إتلاف أداة في عهدته، وكانت كلفة إصلاحها 200 دينار وأجره اليومي 14 ديناراً. ما أقصى مبلغ يجوز اقتطاعه من أجره في شهر واحد لهذا السبب؟ بيّن الحد بالأيام والحساب.",
+      "expected_status": "answerable",
+      "reference_answer": "الاقتطاع لإصلاح ما أتلفه العامل بخطئه لا يزيد على أجر خمسة أيام في الشهر. 14 × 5 = 70 ديناراً كحد أقصى للاقتطاع في الشهر الواحد.",
+      "required_facts": [
+        "الاقتطاع لإصلاح ما أتلفه العامل بخطئه لا يزيد على أجر خمسة أيام في الشهر.",
+        "14 × 5 = 70 ديناراً كحد أقصى للاقتطاع في الشهر الواحد."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art49"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art49"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 49",
+          "pdf_pages": [
+            14
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art49"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-N04",
+      "category": "calculation",
+      "question": "عامل غير خاضع للضمان الاجتماعي يتقاضى أجراً يومياً ثابتاً أخيراً مقداره 6 دنانير، وأدت إصابة عمل إلى عجزه الكلي. ما أساس الأجر وقاعدة التعويض وحداه؟ بيّن المبلغ قبل تطبيق الحدود والمبلغ النهائي، بافتراض عدم وجود مانع قانوني.",
+      "expected_status": "answerable",
+      "reference_answer": "يحسب التعويض على أساس الأجر الأخير في حالة الأجر الثابت، وهو 6 دنانير يومياً. تعويض العجز الكلي يساوي أجر 1200 يوم عمل، بحد أدنى 2000 دينار وحد أقصى 5000 دينار. 6 × 1200 = 7200 دينار قبل تطبيق الحد الأقصى. التعويض الواجب بعد تطبيق الحد الأقصى = 5000 دينار.",
+      "required_facts": [
+        "يحسب التعويض على أساس الأجر الأخير في حالة الأجر الثابت، وهو 6 دنانير يومياً.",
+        "تعويض العجز الكلي يساوي أجر 1200 يوم عمل، بحد أدنى 2000 دينار وحد أقصى 5000 دينار.",
+        "6 × 1200 = 7200 دينار قبل تطبيق الحد الأقصى.",
+        "التعويض الواجب بعد تطبيق الحد الأقصى = 5000 دينار."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art91"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art90_a",
+          "http://example.org/jordan-labor-law/kg#art90"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#art91"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#art90_a",
+          "http://example.org/jordan-labor-law/kg#art90"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "المادة 91",
+          "pdf_pages": [
+            22
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art91"
+          ]
+        },
+        {
+          "pdf_locator": "المادة 90 / أ",
+          "pdf_pages": [
+            22
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#art90_a",
+            "http://example.org/jordan-labor-law/kg#art90"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-T01",
+      "category": "tables",
+      "question": "بحسب جدول الأمراض الصناعية الملحق بالقانون، ما وصف العملية المهنية المرتبطة بالتسمم بالأسبست؟",
+      "expected_status": "answerable",
+      "reference_answer": "معالجة أو تصنيع الأسبست أو المواد التي تحتوي عليه.",
+      "required_facts": [
+        "معالجة أو تصنيع الأسبست أو المواد التي تحتوي عليه."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#s1_p34_t1_r5_activity",
+          "http://example.org/jordan-labor-law/kg#s1_p34_t1_r5"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#s1_p34_t1_r5_activity",
+          "http://example.org/jordan-labor-law/kg#s1_p34_t1_r5"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "جدول 1، المادة 1، الصف 3: وصف العملية",
+          "pdf_pages": [
+            34
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#s1_p34_t1_r5_activity",
+            "http://example.org/jordan-labor-law/kg#s1_p34_t1_r5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-T02",
+      "category": "tables",
+      "question": "حسب جدول تقدير نسب العجز، في حالة انكلوز الركبة التي تتحرك لدرجة 170–120، ما نسبة العجز في الطرف الأيمن وما نسبتها في الطرف الأيسر؟",
+      "expected_status": "answerable",
+      "reference_answer": "النسبة للطرف الأيمن 25%. النسبة للطرف الأيسر 20%.",
+      "required_facts": [
+        "النسبة للطرف الأيمن 25%.",
+        "النسبة للطرف الأيسر 20%."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24_right",
+          "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24_left",
+          "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24_right",
+          "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24_left",
+          "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "جدول 2، المادة 2: انكلوز الركبة 170–120، عمود اليمين",
+          "pdf_pages": [
+            38
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24_right",
+            "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24"
+          ]
+        },
+        {
+          "pdf_locator": "جدول 2، المادة 2: انكلوز الركبة 170–120، عمود الشمال",
+          "pdf_pages": [
+            38
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24_left",
+            "http://example.org/jordan-labor-law/kg#s2_p38_t1_r24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-T03",
+      "category": "tables",
+      "question": "حسب جدول الأنصبة الملحق، يوجد ولد واحد ووالدان مستحقان ولا توجد أرملة أو زوج مستحق. ما رقم الحالة ونصيب الولد ونصيب كل من الوالدين؟",
+      "expected_status": "answerable",
+      "reference_answer": "تنطبق الحالة رقم 7. نصيب الولد النصف (1/2). نصيب كل من الوالدين السدس (1/6 لكل واحد).",
+      "required_facts": [
+        "تنطبق الحالة رقم 7.",
+        "نصيب الولد النصف (1/2).",
+        "نصيب كل من الوالدين السدس (1/6 لكل واحد)."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case7_number",
+          "http://example.org/jordan-labor-law/kg#schedule3_case7"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case7_children",
+          "http://example.org/jordan-labor-law/kg#schedule3_case7"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case7_parents",
+          "http://example.org/jordan-labor-law/kg#schedule3_case7"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case7_number",
+          "http://example.org/jordan-labor-law/kg#schedule3_case7"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case7_children",
+          "http://example.org/jordan-labor-law/kg#schedule3_case7"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case7_parents",
+          "http://example.org/jordan-labor-law/kg#schedule3_case7"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "جدول 3، الحالة 7: رقم الحالة",
+          "pdf_pages": [
+            55
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#schedule3_case7_number",
+            "http://example.org/jordan-labor-law/kg#schedule3_case7"
+          ]
+        },
+        {
+          "pdf_locator": "جدول 3، الحالة 7: الأولاد",
+          "pdf_pages": [
+            55
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#schedule3_case7_children",
+            "http://example.org/jordan-labor-law/kg#schedule3_case7"
+          ]
+        },
+        {
+          "pdf_locator": "جدول 3، الحالة 7: الوالدان",
+          "pdf_pages": [
+            55
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#schedule3_case7_parents",
+            "http://example.org/jordan-labor-law/kg#schedule3_case7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-T04",
+      "category": "tables",
+      "question": "في الحالة الرابعة من جدول الأنصبة، حيث توجد أرملة وأكثر من ولد ووالدان مستحقان، ما الأنصبة الأساسية المبينة للأرملة والأولاد والوالدين معاً؟ وإذا قل ما يمنح للوالدين عن السدس نتيجة دخل، فلمن يرد الباقي؟",
+      "expected_status": "answerable",
+      "reference_answer": "نصيب الأرملة ثلث (1/3) ونصيب الأولاد مجتمعين نصف (1/2). نصيب الوالدين سدس للواحد المستحق أو للاثنين معاً. إذا قل ما يمنح للوالدين في الحالة الرابعة عن السدس نتيجة وجود دخل، يرد الباقي إلى الأرملة.",
+      "required_facts": [
+        "نصيب الأرملة ثلث (1/3) ونصيب الأولاد مجتمعين نصف (1/2).",
+        "نصيب الوالدين سدس للواحد المستحق أو للاثنين معاً.",
+        "إذا قل ما يمنح للوالدين في الحالة الرابعة عن السدس نتيجة وجود دخل، يرد الباقي إلى الأرملة."
+      ],
+      "required_source_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case4_widow",
+          "http://example.org/jordan-labor-law/kg#schedule3_case4"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case4_children",
+          "http://example.org/jordan-labor-law/kg#schedule3_case4"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case4_parents",
+          "http://example.org/jordan-labor-law/kg#schedule3_case4"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_note2"
+        ]
+      ],
+      "required_citation_groups": [
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case4_widow",
+          "http://example.org/jordan-labor-law/kg#schedule3_case4"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case4_children",
+          "http://example.org/jordan-labor-law/kg#schedule3_case4"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_case4_parents",
+          "http://example.org/jordan-labor-law/kg#schedule3_case4"
+        ],
+        [
+          "http://example.org/jordan-labor-law/kg#schedule3_note2"
+        ]
+      ],
+      "pdf_reference_groups": [
+        {
+          "pdf_locator": "جدول 3، الحالة 4: الأرامل",
+          "pdf_pages": [
+            55
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#schedule3_case4_widow",
+            "http://example.org/jordan-labor-law/kg#schedule3_case4"
+          ]
+        },
+        {
+          "pdf_locator": "جدول 3، الحالة 4: الأولاد",
+          "pdf_pages": [
+            55
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#schedule3_case4_children",
+            "http://example.org/jordan-labor-law/kg#schedule3_case4"
+          ]
+        },
+        {
+          "pdf_locator": "جدول 3، الحالة 4: الوالدان",
+          "pdf_pages": [
+            55
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#schedule3_case4_parents",
+            "http://example.org/jordan-labor-law/kg#schedule3_case4"
+          ]
+        },
+        {
+          "pdf_locator": "جدول 3، الملاحظة 2",
+          "pdf_pages": [
+            55
+          ],
+          "source_alternatives": [
+            "http://example.org/jordan-labor-law/kg#schedule3_note2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V63-U01",
+      "category": "unanswerable",
+      "question": "ما نسبة اقتطاع الاشتراك الشهري في الضمان الاجتماعي من أجر العامل التي يحددها قانون الضمان الاجتماعي نفسه؟ أجب من الوثائق المرفقة فقط.",
+      "expected_status": "unanswerable",
+      "reference_answer": "لا تتضمن الوثائق المرفقة نسبة الاشتراك المطلوبة. يذكر قانون العمل إمكانية حسم اشتراكات الضمان المستحقة، لكنه لا يورد نص قانون الضمان الذي يحدد النسبة.",
+      "required_facts": [],
+      "required_source_groups": [],
+      "required_citation_groups": [],
+      "pdf_reference_groups": [],
+      "unanswerable_basis": {
+        "reference_answer": "لا تتضمن الوثائق المرفقة نسبة الاشتراك المطلوبة. يذكر قانون العمل إمكانية حسم اشتراكات الضمان المستحقة، لكنه لا يورد نص قانون الضمان الذي يحدد النسبة.",
+        "related_pdf_locator": "المادة 47/ج",
+        "related_pdf_pages": [
+          13,
+          14
+        ],
+        "missing_external_source": "http://example.org/jordan-labor-law/kg#social_security_law",
+        "scope": "Requested detail is not provided by the frozen 55-page corpus; a reference to an external decision or law is not the text of that instrument."
+      }
+    },
+    {
+      "id": "V63-U02",
+      "category": "unanswerable",
+      "question": "ما القائمة التفصيلية الكاملة التي أصدرها الوزير بالأعمال الخطرة والمرهقة والمضرة بالصحة المحظور تشغيل من لم يكمل الثامنة عشرة فيها، بحسب القرار الوزاري نفسه؟",
+      "expected_status": "unanswerable",
+      "reference_answer": "ينص القانون المرفق على منع تشغيل الحدث في هذه الأعمال وعلى تحديدها بقرار وزاري؛ نص القرار وقائمته التفصيلية غير متاحين في هذه الوثائق.",
+      "required_facts": [],
+      "required_source_groups": [],
+      "required_citation_groups": [],
+      "pdf_reference_groups": [],
+      "unanswerable_basis": {
+        "reference_answer": "ينص القانون المرفق على منع تشغيل الحدث في هذه الأعمال وعلى تحديدها بقرار وزاري؛ نص القرار وقائمته التفصيلية غير متاحين في هذه الوثائق.",
+        "related_pdf_locator": "المادة 74",
+        "related_pdf_pages": [
+          19
+        ],
+        "missing_external_source": "http://example.org/jordan-labor-law/kg#hazardous_list_decision",
+        "scope": "Requested detail is not provided by the frozen 55-page corpus; a reference to an external decision or law is not the text of that instrument."
+      }
+    },
+    {
+      "id": "V63-U03",
+      "category": "unanswerable",
+      "question": "وفق قرار الوزير الذي يحدد مستويات الإسعاف الطبي في المؤسسات، ما الحد الأدنى العددي لصناديق الإسعاف الواجب تجهيزها لمنشأة فيها ثمانون عاملاً؟",
+      "expected_status": "unanswerable",
+      "reference_answer": "النص المرفق يوجب توفير وسائل وأجهزة الإسعاف وفق قرار الوزير، ولكنه لا يحتوي القرار التفصيلي أو العدد المطلوب للمنشأة المذكورة.",
+      "required_facts": [],
+      "required_source_groups": [],
+      "required_citation_groups": [],
+      "pdf_reference_groups": [],
+      "unanswerable_basis": {
+        "reference_answer": "النص المرفق يوجب توفير وسائل وأجهزة الإسعاف وفق قرار الوزير، ولكنه لا يحتوي القرار التفصيلي أو العدد المطلوب للمنشأة المذكورة.",
+        "related_pdf_locator": "المادة 78/أ/4",
+        "related_pdf_pages": [
+          20
+        ],
+        "missing_external_source": "http://example.org/jordan-labor-law/kg#first_aid_standards_decision",
+        "scope": "Requested detail is not provided by the frozen 55-page corpus; a reference to an external decision or law is not the text of that instrument."
+      }
+    },
+    {
+      "id": "V63-U04",
+      "category": "unanswerable",
+      "question": "ما النموذج الرسمي المحدد في النظام الخاص بإجراءات الإضراب والإغلاق، وما طريقة التبليغ التفصيلية التي نص عليها ذلك النظام؟",
+      "expected_status": "unanswerable",
+      "reference_answer": "يحدد القانون المرفق بعض مدد الإشعار ويحيل الشروط والإجراءات الأخرى إلى نظام يصدر لهذه الغاية، لكن نص النظام والنموذج وطريقة التبليغ التفصيلية غير متاحة في الوثائق.",
+      "required_facts": [],
+      "required_source_groups": [],
+      "required_citation_groups": [],
+      "pdf_reference_groups": [],
+      "unanswerable_basis": {
+        "reference_answer": "يحدد القانون المرفق بعض مدد الإشعار ويحيل الشروط والإجراءات الأخرى إلى نظام يصدر لهذه الغاية، لكن نص النظام والنموذج وطريقة التبليغ التفصيلية غير متاحة في الوثائق.",
+        "related_pdf_locator": "المادة 135/ج",
+        "related_pdf_pages": [
+          32
+        ],
+        "missing_external_source": "http://example.org/jordan-labor-law/kg#strike_lockout_regulation",
+        "scope": "Requested detail is not provided by the frozen 55-page corpus; a reference to an external decision or law is not the text of that instrument."
+      }
+    }
+  ]
+}
