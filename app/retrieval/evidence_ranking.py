@@ -3,6 +3,8 @@ from app.indexing.search import bm25_scores,cosine,rank_scores,ranks_fusion
 from app.indexing.representation import token_count
 from app.knowledge_graph.models import StrictModel
 from app.retrieval.graph_traversal import best_paths
+from app.retrieval.evidence_packing import policy,pack_evidence,packed_cost,packing_hint
+from app.retrieval.coverage_shortlist import coverage_shortlist
 
 class IssueSupport(StrictModel):
     issue_id: str
@@ -68,16 +70,21 @@ def evidence_payload(c,short):
     ev=c.evidence
     return {"evidence_id":short,"text":ev.text,"source_uri":ev.source_uri,"locator":ev.locator,
             "issues":sorted(c.issue_ids),"legal_dependency":c.priority,"legal_roles":sorted(c.legal_roles),"source_metadata":compact_source_metadata(ev.source_metadata)}
-def shortlist(candidates,settings):
+def shortlist(candidates,settings,issues=None):
+    if policy(settings)=="coverage":
+        return coverage_shortlist(candidates,settings,evidence_payload,issues)
     selected=[];used=0
     import json
     for c in candidates:
         if len(selected)>=settings.evidence_candidates:break
         short=f"E{len(selected)+1}"
         payload=evidence_payload(c,short)
-        n=token_count(json.dumps(payload,ensure_ascii=False))+8
-        if used+n>settings.evidence_context_budget:continue
-        selected.append((short,c,payload));used+=n
+        if policy(settings)=="compact":
+            total=packed_cost([p for _,_,p in selected]+[payload],settings)
+        else:
+            total=used+token_count(json.dumps(payload,ensure_ascii=False))+8
+        if total>settings.evidence_context_budget:continue
+        selected.append((short,c,payload));used=total
     return selected,used
 
 def select_evidence(question,issues,shortlisted,llm,settings):
@@ -100,7 +107,7 @@ Select only evidence supporting an issue. Include evidence for every explicitly 
 subpart and for every input, rule and qualification needed to perform a calculation.
 The global selected_evidence_ids must equal the union of the per-issue evidence_ids.
 Never refer to an evidence ID absent from the candidates.
-"""+legal,payload={"question":question,"issues":[{"issue_id":i,**v.model_dump()} for i,v in issues.items()],"candidates":[p for _,_,p in shortlisted]},
+"""+legal+packing_hint(settings),payload={"question":question,"issues":[{"issue_id":i,**v.model_dump()} for i,v in issues.items()],**pack_evidence([p for _,_,p in shortlisted],"candidates",settings)},
     response_model=EvidenceSelection,schema_name="legal_evidence_selection",max_output_tokens=settings.reranker_max_output_tokens)
     selection=EvidenceSelection.model_validate(result.data)
     if not set(selection.selected_evidence_ids)<=ids:raise ValueError("Reranker invented evidence IDs")

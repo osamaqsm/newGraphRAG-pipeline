@@ -1,0 +1,5 @@
+app/retrieval/evidence_packing.py
+app/retrieval/coverage_shortlist.py
+evaluation/compare_evidence.py
+tests/test_evidence_policies.py
+docs/coverage_aware_evidence.md

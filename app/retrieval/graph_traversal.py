@@ -24,6 +24,8 @@ def graph_search(store,vectors,query_vector,seeds,settings):
         return similarities[e.id]
     for _ in range(settings.max_semantic_hops if settings.semantic_traversal_enabled else 0):
         next_paths=[]
+        if hasattr(store,"prefetch"):
+            store.prefetch(p.node_uri for p in beam)
         for path in beam:
             for e in store.semantic_edges[path.node_uri]:
                 target=other(e,path.node_uri)
@@ -34,7 +36,10 @@ def graph_search(store,vectors,query_vector,seeds,settings):
                 r=relevance(e)
                 next_paths.append(advance(path,e,target,path.score*settings.path_decay*r,"semantic",r))
             if truncated:break
-        beam=best_paths(next_paths,settings.beam_width)
+        if hasattr(store,"select_frontier"):
+            beam=store.select_frontier(next_paths,settings.beam_width,seen_nodes={p.node_uri for p in reached})
+        else:
+            beam=best_paths(next_paths,settings.beam_width)
         reached.extend(beam)
         if not beam or truncated:break
     # Keep diverse best paths per reached concept for provenance.

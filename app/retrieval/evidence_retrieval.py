@@ -16,6 +16,8 @@ def discover_evidence(store,vectors,query_vector,paths,issue_id,settings):
         score=(path.score if settings.evidence_ranking_mode=="graph_only"
                else path.score*(.5+.5*local_similarity(path.node_uri)))
         heapq.heappush(heap,(-score,next(serial),path,down,up,ref,can_descend))
+    if hasattr(store,"prefetch"):
+        store.prefetch(p.node_uri for p in paths)
     for p in paths:
         for uri,edge in store.anchors[p.node_uri]:
             if uri not in p.visited:
@@ -30,6 +32,8 @@ def discover_evidence(store,vectors,query_vector,paths,issue_id,settings):
         if len(scores)>=settings.paths_per_evidence and p.score<=min(scores):continue
         scores.append(p.score);scores.sort(reverse=True);del scores[settings.paths_per_evidence:]
         processed+=1
+        if hasattr(store,"prefetch_if_uncached"):
+            store.prefetch_if_uncached(uri,[item[2].node_uri for item in heap[:31]])
         ids=store.evidence_by_source[uri]
         if not ids and not store.children[uri]:missing.add(uri)
         for eid in ids:

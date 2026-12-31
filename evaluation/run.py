@@ -10,6 +10,7 @@ from evaluation.reference_provider import ReferenceProvider
 from evaluation.provenance import validate_paths
 from evaluation.text_baselines import TextBaseline
 from evaluation.historical_metrics import historical_metrics,summarize_historical
+from evaluation.result_format import save_report,details_path,now
 
 def score_sources(gold,actual):
     actual=list(dict.fromkeys(actual));groups=[set(g) for g in gold]
@@ -22,6 +23,8 @@ def score_sources(gold,actual):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--benchmark",type=Path,required=True);ap.add_argument("--output",type=Path,required=True)
     ap.add_argument("--mode",choices=["legal","adaptive","graph_only","graph_only_no_semantic","semantic_text","hybrid_text"],default="legal")
+    ap.add_argument("--traversal",choices=["python","sparql"],help="Graph traversal backend (default: settings)")
+    ap.add_argument("--evidence-policy",choices=["legacy","compact","coverage"],help="Evidence ranking/packing policy")
     ap.add_argument("--scope-rubric",type=Path,help="Frozen optional question-scoped criteria; original gold scored too")
     ap.add_argument("--atomic-rubric",type=Path,help="Use V4 atomic evaluation with frozen question scope")
     ap.add_argument("--reference-rubric",type=Path,help="Use independent reference-grounded evaluation")
@@ -30,7 +33,11 @@ def main():
     ap.add_argument("--paired-semantic-ablation",action="store_true",
                     help="Compare retrieval with and without semantic edges using exactly the same plan and seeds")
     ap.add_argument("--question-id",action="append",help="Run only the specified benchmark ID(s)")
+    ap.add_argument("--results-format",choices=["compact","full"],default="compact",help="Readable results + full audit sidecar, or original full JSON")
     args=ap.parse_args()
+    if args.output.exists() or (args.results_format=="compact" and details_path(args.output).exists()):ap.error("Choose unused result and sidecar names")
+    if args.output.resolve()==args.benchmark.resolve() or (args.results_format=="compact" and details_path(args.output).resolve()==args.benchmark.resolve()):ap.error("Output must not overwrite benchmark")
+    created_at=now()
     if args.paired_semantic_ablation and args.mode!="graph_only":
         ap.error("--paired-semantic-ablation requires --mode graph_only")
     data=json.loads(args.benchmark.read_text(encoding="utf-8"));questions=data["questions"] if isinstance(data,dict) else data
@@ -51,8 +58,13 @@ def main():
     except (ValueError,KeyError,OSError) as exc:ap.error(str(exc))
     if reference_meta and args.judge_provider not in (None,"openai"):ap.error("Reference judge v1 supports OpenAI only")
     if reference_meta and args.output.exists():ap.error("Choose a new output file")
+    if args.evidence_policy=="coverage" and not args.mode.startswith("graph_only"):ap.error("Coverage policy requires graph_only")
     s=Settings(legal_mode=args.mode!="adaptive", evidence_ranking_mode="graph_only" if args.mode.startswith("graph_only") else "hybrid",
-               semantic_traversal_enabled=args.mode!="graph_only_no_semantic",paired_semantic_ablation=args.paired_semantic_ablation)
+               semantic_traversal_enabled=args.mode!="graph_only_no_semantic",paired_semantic_ablation=args.paired_semantic_ablation,
+               **({"traversal_backend":args.traversal} if args.traversal else {}),
+               **({"evidence_policy":args.evidence_policy} if args.evidence_policy else {}))
+    if args.mode.endswith("_text") and s.traversal_backend=="sparql":
+        ap.error("--traversal sparql requires a graph retrieval mode")
     cls=TextBaseline if args.mode.endswith("_text") else LegalGraphRAG
     p=cls.from_settings(s)
     if isinstance(p,TextBaseline):p.mode=args.mode
@@ -79,7 +91,9 @@ def main():
               "judge_model":args.judge_model,
               "article_projection":bool(source_map),
               "evidence_ranking_mode":s.evidence_ranking_mode,
+              "evidence_policy":s.evidence_policy,
               "semantic_traversal_enabled":s.semantic_traversal_enabled,
+              "traversal_backend":s.traversal_backend if not args.mode.endswith("_text") else None,
               "judge_rubric":"historical" if source_map is not None else reference_judge.VERSION if reference_meta else judge_v4.VERSION if atomic_meta else JUDGE_VERSION,
               "reference_rubric":reference_meta,
               "atomic_rubric":atomic_meta,
@@ -88,7 +102,7 @@ def main():
               "scope_rubric":scope_meta,
               "index_backend":s.index_backend,
               "retrieval_config":s.model_dump(include={
-                  "legal_mode","semantic_traversal_enabled","paired_semantic_ablation","answer_repair_enabled","descriptor_char_budget","evidence_window_tokens","evidence_window_overlap",
+                  "legal_mode","traversal_backend","evidence_policy","semantic_traversal_enabled","paired_semantic_ablation","answer_repair_enabled","descriptor_char_budget","evidence_window_tokens","evidence_window_overlap",
                   "vector_candidates","bm25_candidates","rrf_k","graph_seeds_per_issue","beam_width",
                   "max_semantic_hops","dependency_depth","max_reference_depth","max_structural_depth",
                   "path_decay","max_edges_per_issue","max_dependency_nodes","max_source_expansions",
@@ -147,7 +161,7 @@ def main():
             print(f"{len(rows)}/{len(questions)} {q['id']} {rows[-1].get('status','error')}",flush=True)
             # Checkpoint the evaluation; no silent skipping of failed cases.
             args.output.parent.mkdir(parents=True,exist_ok=True)
-            args.output.write_text(json.dumps({**run_meta,"rows":rows},ensure_ascii=False,indent=2),encoding="utf-8")
+            save_report(args.output,{**run_meta,"rows":rows},data,args.benchmark,created_at=created_at,requested=len(questions),complete=False,full=args.results_format=="full")
         ok=[r for r in rows if "error" not in r]
         summary={"total":len(rows),"completed":len(ok),"errors":len(rows)-len(ok),
                  "judge_errors":sum("judge_error" in r for r in ok),
@@ -187,7 +201,7 @@ def main():
             summary.update(judge_summary(rows))
             summary["judge_by_category"]=judge_category_summary(rows)
             summary["status_based_abstention_accuracy"]=summary["abstention_correct"]
-        args.output.write_text(json.dumps({**run_meta,"summary":summary,"rows":rows},ensure_ascii=False,indent=2),encoding="utf-8")
+        save_report(args.output,{**run_meta,"summary":summary,"rows":rows},data,args.benchmark,created_at=created_at,requested=len(questions),complete=True,full=args.results_format=="full")
         print(json.dumps(summary,indent=2))
     finally:
         p.close()

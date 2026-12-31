@@ -4,6 +4,7 @@ import time
 from app.retrieval.query_planner import plan_question
 from app.retrieval.concept_linking import link_concepts
 from app.retrieval.graph_traversal import graph_search
+from app.retrieval.sparql_traversal import SparqlTraversalView
 from app.retrieval.dependency_expansion import expand_dependencies
 from app.retrieval.evidence_retrieval import discover_evidence
 from app.retrieval.evidence_ranking import rank_and_merge,shortlist,select_evidence
@@ -60,26 +61,30 @@ class LegalGraphRAG:
         if len(vecs)!=len(issues):raise ValueError("Query embedding count mismatch")
         query_vectors=dict(zip(issues,vecs))
         per_issue={};debug={};counterfactual={};paired=None
+        traversal_store=(SparqlTraversalView(self.store) if self.settings.traversal_backend=="sparql" else self.store)
         disabled=(self.settings.model_copy(update={"semantic_traversal_enabled":False,"paired_semantic_ablation":False})
                   if self.settings.paired_semantic_ablation else None)
         for i,issue in issues.items():
             v=query_vectors[i]
             seeds,link_debug=link_concepts(self.index,issue,v,self.settings)
-            paths,graph_debug=graph_search(self.store,self.vectors,v,seeds,self.settings)
-            dependencies,dep_debug=expand_dependencies(self.store,paths,self.settings)
-            candidates,source_debug=discover_evidence(self.store,self.vectors,v,[*paths,*dependencies],i,self.settings)
+            before_sparql=traversal_store.diagnostics() if isinstance(traversal_store,SparqlTraversalView) else None
+            paths,graph_debug=graph_search(traversal_store,self.vectors,v,seeds,self.settings)
+            dependencies,dep_debug=expand_dependencies(traversal_store,paths,self.settings)
+            candidates,source_debug=discover_evidence(traversal_store,self.vectors,v,[*paths,*dependencies],i,self.settings)
             per_issue[i]=candidates
             debug[i]={**link_debug,**graph_debug,**dep_debug,**source_debug}
+            if before_sparql is not None:
+                debug[i].update({k:val-before_sparql[k] for k,val in traversal_store.diagnostics().items()})
             if disabled is not None:
                 # Same actual plan, query vector and selected seeds; no new LLM or index calls.
-                direct_paths,_=graph_search(self.store,self.vectors,v,seeds,disabled)
-                direct_dependencies,_=expand_dependencies(self.store,direct_paths,disabled)
-                counterfactual[i],_=discover_evidence(self.store,self.vectors,v,[*direct_paths,*direct_dependencies],i,disabled)
+                direct_paths,_=graph_search(traversal_store,self.vectors,v,seeds,disabled)
+                direct_dependencies,_=expand_dependencies(traversal_store,direct_paths,disabled)
+                counterfactual[i],_=discover_evidence(traversal_store,self.vectors,v,[*direct_paths,*direct_dependencies],i,disabled)
         ranked=rank_and_merge(per_issue,issues,query_vectors,self.vectors,self.settings)
-        limited,used=shortlist(ranked,self.settings)
+        limited,used=shortlist(ranked,self.settings,issues)
         if disabled is not None:
             direct_ranked=rank_and_merge(counterfactual,issues,query_vectors,self.vectors,disabled)
-            direct_limited,_=shortlist(direct_ranked,disabled)
+            direct_limited,_=shortlist(direct_ranked,disabled,issues)
             paired={"same_plan_and_seeds":True,
                     "with_semantic":{"ranked_evidence_ids":[c.evidence.id for c in ranked],
                                      "shortlist_source_uris":[c.evidence.source_uri for _,c,_ in limited]},
@@ -100,6 +105,10 @@ class LegalGraphRAG:
              "selected":[{"alias":alias,**candidate_debug(c)} for alias,c,_ in limited if alias in allowed],
              "diagnostics":{"issues":debug,"llm_calls":list(llm.calls),"embedding_input_tokens":self.embedder.request_tokens.get() if hasattr(self.embedder,"request_tokens") else None,"latency_seconds":round(time.perf_counter()-t,4)}}
         out["semantic_traversal_enabled"]=self.settings.semantic_traversal_enabled
+        out["traversal_backend"]=self.settings.traversal_backend
+        out["evidence_policy"]=self.settings.evidence_policy
+        if self.settings.traversal_backend=="sparql":
+            out["traversal_method"]=SparqlTraversalView.version
         if paired is not None:out["diagnostics"]["paired_semantic_ablation"]=paired
         if include_debug:out["candidate_pool"]=[{"alias":alias,**candidate_debug(c)} for alias,c,_ in limited]
         return out

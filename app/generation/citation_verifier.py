@@ -3,6 +3,7 @@ from pydantic import Field
 from app.knowledge_graph.models import StrictModel
 from app.generation.quote_matching import match_original_quote
 from app.generation.answer_status import IssueAssessment
+from app.retrieval.evidence_packing import pack_evidence,packing_hint
 class ClaimVerdict(StrictModel):
     claim_id: str
     supported: bool
@@ -72,8 +73,8 @@ consolidate semantically overlapping observations into one concise message. Do n
 nonblocking caveat or broad search warning into an incomplete answer. Use the question language.
 If an issue has no supported answer, mark it unsupported. A complete assessment must have
 no blocking missing items.
-"""+legal,payload={"question":question,"claims":[x.model_dump() for x in valid],
-        "evidence":selected,"draft_applicability":draft.applicability,
+"""+legal+packing_hint(settings),payload={"question":question,"claims":[x.model_dump() for x in valid],
+        **pack_evidence(selected,"evidence",settings),"draft_applicability":draft.applicability,
         "issues":[{"issue_id":i,**v.model_dump()} for i,v in issues.items()],
         "selection_observations":selection.model_dump(),"draft_observations":draft.limitations},response_model=Verification,
         schema_name="legal_claim_verification",max_output_tokens=settings.verifier_max_output_tokens)

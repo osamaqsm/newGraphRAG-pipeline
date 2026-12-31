@@ -71,12 +71,17 @@ class Settings(BaseSettings):
     legal_mode: bool = True
     # Graph-only ablation disables source-text similarity, not concept linking.
     evidence_ranking_mode: Literal["hybrid","graph_only"] = "hybrid"
+    # Backend selection is independent of evidence-ranking mode.
+    traversal_backend: Literal["python", "sparql"] = "python"
+    evidence_policy: Literal["legacy","compact","coverage"] = "legacy"
     semantic_traversal_enabled: bool = True
     paired_semantic_ablation: bool = False
     answer_repair_enabled: bool = True
 
     @model_validator(mode="after")
     def validate_budget(self):
+        if self.evidence_policy=="coverage" and self.evidence_ranking_mode!="graph_only":
+            raise ValueError("Coverage evidence policy requires graph_only ranking")
         if self.paired_semantic_ablation and (not self.semantic_traversal_enabled or self.evidence_ranking_mode != "graph_only"):
             raise ValueError("Paired semantic ablation requires graph_only with semantic traversal enabled")
         if self.evidence_window_overlap >= self.evidence_window_tokens:

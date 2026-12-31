@@ -1,0 +1,3 @@
+app/retrieval/sparql_traversal.py
+tests/test_sparql_traversal.py
+docs/sparql_traversal.md
