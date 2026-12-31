@@ -5,6 +5,7 @@ from app.knowledge_graph.models import StrictModel
 from app.retrieval.graph_traversal import best_paths
 from app.retrieval.evidence_packing import policy,pack_evidence,packed_cost,packing_hint
 from app.retrieval.coverage_shortlist import coverage_shortlist
+from app.retrieval.path_coverage_shortlist import path_coverage_shortlist
 
 class IssueSupport(StrictModel):
     issue_id: str
@@ -71,6 +72,10 @@ def evidence_payload(c,short):
     return {"evidence_id":short,"text":ev.text,"source_uri":ev.source_uri,"locator":ev.locator,
             "issues":sorted(c.issue_ids),"legal_dependency":c.priority,"legal_roles":sorted(c.legal_roles),"source_metadata":compact_source_metadata(ev.source_metadata)}
 def shortlist(candidates,settings,issues=None):
+    if policy(settings)=="path_coverage":
+        candidates=list(candidates)
+        baseline,used=shortlist(candidates,settings.model_copy(update={"evidence_policy":"compact"}),issues)
+        return path_coverage_shortlist(candidates,baseline,used,settings,evidence_payload)
     if policy(settings)=="coverage":
         return coverage_shortlist(candidates,settings,evidence_payload,issues)
     selected=[];used=0

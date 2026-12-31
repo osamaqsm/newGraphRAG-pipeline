@@ -309,7 +309,7 @@ def main():
     if args.limit:
         questions = questions[:args.limit]
 
-    settings = Settings(legal_mode=True, evidence_ranking_mode="graph_only",
+    settings = Settings(legal_mode=True, evidence_ranking_mode="graph_only", evidence_ordering="original",
                         semantic_traversal_enabled=True, paired_semantic_ablation=False)
     store, report, root = prepare_graph(settings)
     if not report["usable"]:

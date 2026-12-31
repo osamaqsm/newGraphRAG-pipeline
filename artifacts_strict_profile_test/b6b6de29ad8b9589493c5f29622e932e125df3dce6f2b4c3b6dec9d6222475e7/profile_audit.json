@@ -1,0 +1,228 @@
+{
+  "policy_version": "strict-profile.v1",
+  "classes_delegated_to_llm": 76,
+  "properties_determined_programmatically": [
+    "http://example.org/jordan-labor-law#amendedBy",
+    "http://example.org/jordan-labor-law#committedBy",
+    "http://example.org/jordan-labor-law#definedIn",
+    "http://example.org/jordan-labor-law#eventDate",
+    "http://example.org/jordan-labor-law#exceptionTo",
+    "http://example.org/jordan-labor-law#fractionDenominator",
+    "http://example.org/jordan-labor-law#fractionNumerator",
+    "http://example.org/jordan-labor-law#hasEmployer",
+    "http://example.org/jordan-labor-law#hasWorker",
+    "http://example.org/jordan-labor-law#isPartyTo",
+    "http://example.org/jordan-labor-law#maxInclusive",
+    "http://example.org/jordan-labor-law#maxValue",
+    "http://example.org/jordan-labor-law#minInclusive",
+    "http://example.org/jordan-labor-law#minValue",
+    "http://example.org/jordan-labor-law#numericValue",
+    "http://example.org/jordan-labor-law#regulatedBy",
+    "http://example.org/jordan-labor-law#sufferedBy",
+    "http://example.org/jordan-labor-law#supportedByArticle",
+    "http://example.org/jordan-labor-law#takesPrecedenceOver",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
+    "http://www.w3.org/2000/01/rdf-schema#comment",
+    "http://www.w3.org/2000/01/rdf-schema#label",
+    "http://www.w3.org/2002/07/owl#versionIRI",
+    "http://www.w3.org/2004/02/skos/core#altLabel"
+  ],
+  "properties_delegated_to_llm": [
+    "http://example.org/jordan-labor-law#addressedTo",
+    "http://example.org/jordan-labor-law#affectsConcept",
+    "http://example.org/jordan-labor-law#basedOnEvent",
+    "http://example.org/jordan-labor-law#benefitsActor",
+    "http://example.org/jordan-labor-law#breachesObligation",
+    "http://example.org/jordan-labor-law#calculationComponent",
+    "http://example.org/jordan-labor-law#calculationExpression",
+    "http://example.org/jordan-labor-law#calculationOperator",
+    "http://example.org/jordan-labor-law#conditionCriterion",
+    "http://example.org/jordan-labor-law#conditionKind",
+    "http://example.org/jordan-labor-law#conditionOperator",
+    "http://example.org/jordan-labor-law#conditionSubject",
+    "http://example.org/jordan-labor-law#defines",
+    "http://example.org/jordan-labor-law#definitionComponent",
+    "http://example.org/jordan-labor-law#dependsOn",
+    "http://example.org/jordan-labor-law#documentIssuer",
+    "http://example.org/jordan-labor-law#effectKind",
+    "http://example.org/jordan-labor-law#effectOperator",
+    "http://example.org/jordan-labor-law#establishesRight",
+    "http://example.org/jordan-labor-law#governsConcept",
+    "http://example.org/jordan-labor-law#hasArticle",
+    "http://example.org/jordan-labor-law#hasCalculation",
+    "http://example.org/jordan-labor-law#hasCalculationBasis",
+    "http://example.org/jordan-labor-law#hasCondition",
+    "http://example.org/jordan-labor-law#hasCounterparty",
+    "http://example.org/jordan-labor-law#hasDefinition",
+    "http://example.org/jordan-labor-law#hasException",
+    "http://example.org/jordan-labor-law#hasMemberCondition",
+    "http://example.org/jordan-labor-law#hasObligation",
+    "http://example.org/jordan-labor-law#hasParagraph",
+    "http://example.org/jordan-labor-law#hasQuantity",
+    "http://example.org/jordan-labor-law#hasRight",
+    "http://example.org/jordan-labor-law#hasSchedule",
+    "http://example.org/jordan-labor-law#hasScheduleEntry",
+    "http://example.org/jordan-labor-law#hasScheduleNote",
+    "http://example.org/jordan-labor-law#hasScheduleSection",
+    "http://example.org/jordan-labor-law#hasSourcePart",
+    "http://example.org/jordan-labor-law#hasSubEntry",
+    "http://example.org/jordan-labor-law#imposesObligation",
+    "http://example.org/jordan-labor-law#quantityAppliesPer",
+    "http://example.org/jordan-labor-law#quantityRole",
+    "http://example.org/jordan-labor-law#quantityText",
+    "http://example.org/jordan-labor-law#quantityUnit",
+    "http://example.org/jordan-labor-law#referencesCalculation",
+    "http://example.org/jordan-labor-law#referencesSource",
+    "http://example.org/jordan-labor-law#regulates",
+    "http://example.org/jordan-labor-law#requiresDocument",
+    "http://example.org/jordan-labor-law#resultingConcept",
+    "http://example.org/jordan-labor-law#resultsIn",
+    "http://example.org/jordan-labor-law#ruleKind",
+    "http://example.org/jordan-labor-law#scopedToSource",
+    "http://example.org/jordan-labor-law#sourceCellStatus",
+    "http://example.org/jordan-labor-law#sourceColumnPath",
+    "http://example.org/jordan-labor-law#sourceIdentifier",
+    "http://example.org/jordan-labor-law#sourceKind",
+    "http://example.org/jordan-labor-law#sourceOrder",
+    "http://example.org/jordan-labor-law#sourcePage",
+    "http://example.org/jordan-labor-law#sourceStatus",
+    "http://example.org/jordan-labor-law#sourceText",
+    "http://example.org/jordan-labor-law#sourceVersion",
+    "http://example.org/jordan-labor-law#supplementsRule",
+    "http://example.org/jordan-labor-law#supportedBySource",
+    "http://example.org/jordan-labor-law#targetSource",
+    "http://example.org/jordan-labor-law#temporalRelation",
+    "http://example.org/jordan-labor-law#transitionFrom",
+    "http://example.org/jordan-labor-law#transitionTo",
+    "http://example.org/jordan-labor-law#violatesRight"
+  ],
+  "model_calls": {
+    "class_calls": 8,
+    "property_calls": 7
+  },
+  "deterministic_corrections": [
+    {
+      "uri": "http://example.org/jordan-labor-law#conditionOperator",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#defines",
+      "field": "direction",
+      "before": "forward",
+      "after": "reverse",
+      "reason": "actual semantic/source endpoint orientation"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#defines",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#definitionComponent",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "reverse",
+      "reason": "unique qualifying endpoint direction for declared dependency"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#effectKind",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#effectOperator",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#referencesSource",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#regulates",
+      "field": "direction",
+      "before": "forward",
+      "after": "reverse",
+      "reason": "actual semantic/source endpoint orientation"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#regulates",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#scopedToSource",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#targetSource",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#temporalRelation",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "none",
+      "reason": "only semantic relations may have legal dependency traversal"
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#violatesRight",
+      "field": "dependency_direction",
+      "before": "forward",
+      "after": "reverse",
+      "reason": "unique qualifying endpoint direction for declared dependency"
+    }
+  ],
+  "projection": {
+    "eligible_evidence_edges": 4893,
+    "admitted_evidence_edges": 4893,
+    "blocked_evidence_edges": 0,
+    "reference_anchor_edges": 26,
+    "all_cross_layer_edges": 4919,
+    "cross_layer_edges_without_anchor": 0,
+    "concepts_with_evidence_anchor": 4081,
+    "by_cross_layer_property": {
+      "http://example.org/jordan-labor-law#defines": {
+        "cross_layer_assertions": 26,
+        "evidence_anchors": 26
+      },
+      "http://example.org/jordan-labor-law#regulates": {
+        "cross_layer_assertions": 202,
+        "evidence_anchors": 202
+      },
+      "http://example.org/jordan-labor-law#scopedToSource": {
+        "cross_layer_assertions": 15,
+        "evidence_anchors": 15
+      },
+      "http://example.org/jordan-labor-law#supportedBySource": {
+        "cross_layer_assertions": 4650,
+        "evidence_anchors": 4650
+      },
+      "http://example.org/jordan-labor-law#targetSource": {
+        "cross_layer_assertions": 26,
+        "reference_anchors": 26
+      }
+    },
+    "passed": true
+  }
+}

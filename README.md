@@ -106,16 +106,17 @@ ONTOLOGY_PATH=data/new_domain/ontology.ttl
 ABOX_PATH=data/new_domain/knowledge_graph.ttl
 ```
 
-For combined input, instead set `KG_TTL_PATH=data/new_domain/combined.ttl` (takes precedence over split paths). Remove/unset `PROFILE_PATH` when switching to a new package. Run:
+For combined input, instead set `KG_TTL_PATH=data/new_domain/combined.ttl` (takes precedence over split paths). Remove/unset `PROFILE_PATH` when switching to a new package. Automatic preparation is enabled by default. Start Weaviate if configured, then run:
 
 ```bash
-python -m scripts.prepare
 python main.py "Your legal question" --debug
 ```
 
+On first startup the pipeline creates a validated ontology profile, vector cache and concept index if missing. Later startups reuse those artifacts. `python -m scripts.prepare` remains available for explicit preparation, or set `AUTO_PREPARE=false` for strict reuse-only runs. See [automatic ontology profiling](docs/automatic_ontology_profile.md).
+
 **No class/property hardcoding or source-code changes are needed.** The profile builder uses the actual RDF schema, descriptions, observed assertion shapes, and domains/ranges to create typed semantic/source/structural/legal mappings. It validates every returned IRI and caches the mapping. Inspect `artifacts/<fingerprint>/profile.json` and `validation.json`. A future integrated KG Builder can supply the same validated profile as an optional artifact. It is not required to rename resources to the pilot URI pattern.
 
-For non-pilot data, review the generated profile before a research run. To explicitly regenerate, run `python -m scripts.prepare --force-profile` (only when no supplied profile is configured). To reuse a reviewed mapping, set `PROFILE_PATH` to the corresponding JSON file. Profiles are tied to the exact input bytes; regenerate them for changed datasets. CLI path overrides apply only to the invocation; set .env so prepare and ask use the same inputs.
+For research, inspect the automatically generated profile and preserve it and its index identity for reproducible runs. To explicitly regenerate, run `python -m scripts.prepare --force-profile` (only when no supplied profile is configured). To reuse a reviewed mapping, set `PROFILE_PATH` to the corresponding JSON file. Profiles are tied to the exact input bytes; regenerate them for changed datasets. CLI path overrides apply only to the invocation; set .env so prepare and ask use the same inputs.
 
 The combined pilot alternative is already shipped:
 

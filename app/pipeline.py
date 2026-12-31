@@ -8,6 +8,7 @@ from app.retrieval.sparql_traversal import SparqlTraversalView
 from app.retrieval.dependency_expansion import expand_dependencies
 from app.retrieval.evidence_retrieval import discover_evidence
 from app.retrieval.evidence_ranking import rank_and_merge,shortlist,select_evidence
+from app.retrieval.source_ranking import reorder_candidates,ordering_metadata
 from app.generation.answer_generator import generate_draft
 from app.generation.citation_verifier import verify_claims
 from app.generation.answer_repair import repair_if_needed
@@ -40,11 +41,11 @@ class LegalGraphRAG:
     @classmethod
     def from_settings(cls,settings):
         from app.llm.llm_provider import build_pipeline_llm
-        store,report,root=prepare_graph(settings)
+        store,report,root=prepare_graph(settings,allow_profile_build=settings.auto_prepare)
         if not report["usable"]:raise RuntimeError("KG lacks graph-reachable legal evidence; inspect validation report.")
         embedder=OpenAIEmbedder(settings)
         try:
-            index,vectors,_=open_index(settings,store,root,embedder)
+            index,vectors,_=open_index(settings,store,root,embedder,prepare=settings.auto_prepare)
             try:return cls(settings,store,index,vectors,embedder,build_pipeline_llm(settings))
             except Exception:index.close();raise
         except Exception:embedder.close();raise
@@ -81,9 +82,11 @@ class LegalGraphRAG:
                 direct_dependencies,_=expand_dependencies(traversal_store,direct_paths,disabled)
                 counterfactual[i],_=discover_evidence(traversal_store,self.vectors,v,[*direct_paths,*direct_dependencies],i,disabled)
         ranked=rank_and_merge(per_issue,issues,query_vectors,self.vectors,self.settings)
+        ranked=reorder_candidates(ranked,issues,self.settings)
         limited,used=shortlist(ranked,self.settings,issues)
         if disabled is not None:
             direct_ranked=rank_and_merge(counterfactual,issues,query_vectors,self.vectors,disabled)
+            direct_ranked=reorder_candidates(direct_ranked,issues,disabled)
             direct_limited,_=shortlist(direct_ranked,disabled,issues)
             paired={"same_plan_and_seeds":True,
                     "with_semantic":{"ranked_evidence_ids":[c.evidence.id for c in ranked],
@@ -107,6 +110,8 @@ class LegalGraphRAG:
         out["semantic_traversal_enabled"]=self.settings.semantic_traversal_enabled
         out["traversal_backend"]=self.settings.traversal_backend
         out["evidence_policy"]=self.settings.evidence_policy
+        out["evidence_ordering"]=ordering_metadata(self.settings.evidence_ordering)
+        out["source_text_similarity_used"]=(self.settings.evidence_ranking_mode=="hybrid" or self.settings.evidence_ordering=="source_hybrid")
         if self.settings.traversal_backend=="sparql":
             out["traversal_method"]=SparqlTraversalView.version
         if paired is not None:out["diagnostics"]["paired_semantic_ablation"]=paired

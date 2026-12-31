@@ -13,6 +13,7 @@ from app.knowledge_graph.preparation import prepare_graph
 from app.pipeline import candidate_debug
 from app.retrieval.evidence_ranking import shortlist
 from app.retrieval.evidence_packing import pack_evidence
+from app.retrieval.path_coverage_shortlist import shortlist_diagnostics
 from app.retrieval.query_planner import Plan
 from evaluation.compare_traversal import CONFIG_KEYS,sha
 from evaluation.provenance import validate_paths
@@ -96,16 +97,17 @@ def rebuild_candidates(row, store, settings):
     return candidates,issues,trace,checked["candidate_provenance_valid"]
 
 
-def run_one(q,row,store,settings):
+def run_one(q,row,store,settings,policies=POLICIES):
     candidates,issues,trace,valid=rebuild_candidates(row,store,settings)
-    outcomes={};audit={}
+    outcomes={};audit={};shortlists={}
     # Exactly the same candidate objects, order, graph scores and input budget.
     # No ranking policy can access q/gold; evaluation occurs after shortlist.
-    for pol in POLICIES:
+    for pol in policies:
         config=settings.model_copy(update={"evidence_policy":pol})
         start=time.perf_counter()
         limited,used=shortlist(candidates,config,issues)
         elapsed=time.perf_counter()-start
+        shortlists[pol]=limited
         payloads=[p for _,_,p in limited]
         packed=pack_evidence(payloads,"candidates",config)
         actual=list(dict.fromkeys(c.evidence.source_uri for _,c,_ in limited))
@@ -123,6 +125,11 @@ def run_one(q,row,store,settings):
                        "selection_latency_seconds":elapsed}
         audit[pol]={"shortlisted_evidence":[{"alias":a,**candidate_debug(c)} for a,c,_ in limited],
                     "llm_evidence_fragment":packed,"shortlist_tokens":used}
+    if "path_coverage" in shortlists and "compact" in shortlists:
+        diag=shortlist_diagnostics(candidates,shortlists["compact"],shortlists["path_coverage"],settings)
+        a=set(outcomes["compact"]["shortlisted_sources"]);b=set(outcomes["path_coverage"]["shortlisted_sources"])
+        outcomes["path_coverage"]["changes_vs_compact"]={**diag,
+            "added_sources":sorted(b-a),"removed_sources":sorted(a-b)}
     return {"id":q["id"],"category":q.get("category"),"question":q["question"],
             "expected_status":q.get("expected_status","answerable"),
             "required_source_groups":q.get("required_source_groups",[]),
@@ -132,12 +139,12 @@ def run_one(q,row,store,settings):
             "ranked_pool_sha256":trace["ranked_digest"],"methods":audit}
 
 
-def summarize(rows,requested):
+def summarize(rows,requested,policies=POLICIES):
     complete=[r for r in rows if "error" not in r]
     types=defaultdict(list)
     for r in complete:types[r.get("category") or "unspecified"].append(r)
     scores={}
-    for pol in POLICIES:
+    for pol in policies:
         vals=[r["methods"][pol] for r in complete]
         scores[pol]={stage:{k:mean([v[stage][k] for v in vals]) for k in ("recall","precision","mrr","coverage")}
                      for stage in ("reached","candidate_at_5","shortlist")}
@@ -149,7 +156,20 @@ def summarize(rows,requested):
     def delta(a,b):
         x=scores[a]["shortlist"]["recall"];y=scores[b]["shortlist"]["recall"]
         return x-y if x is not None and y is not None else None
-    return {"questions_requested":requested,"questions_processed":len(rows),
+    extra={}
+    if "path_coverage" in policies:
+        pairs=[(r["methods"]["compact"]["shortlist"]["recall"],
+                r["methods"]["path_coverage"]["shortlist"]["recall"]) for r in complete
+               if r["methods"]["compact"]["shortlist"]["recall"] is not None]
+        extra={"path_coverage_vs_compact":{
+            "recall_delta":delta("path_coverage","compact"),
+            "questions_improved":sum(b>a+1e-12 for a,b in pairs),
+            "questions_regressed":sum(b<a-1e-12 for a,b in pairs),
+            "questions_unchanged":sum(abs(b-a)<=1e-12 for a,b in pairs),
+            "protected_retained_all":all(r["methods"]["path_coverage"]["changes_vs_compact"]["protected_retained"] for r in complete) if complete else None,
+            "mean_objective_gain":mean([r["methods"]["path_coverage"]["changes_vs_compact"]["improved_objective"]-
+                 r["methods"]["path_coverage"]["changes_vs_compact"]["baseline_objective"] for r in complete])}}
+    return {**extra,"questions_requested":requested,"questions_processed":len(rows),
             "complete_pairs":len(complete),"failed_pairs":len(rows)-len(complete),
             "answerable_pairs":sum(bool(r["required_source_groups"]) for r in complete),
             "retrieval":scores,
@@ -157,7 +177,7 @@ def summarize(rows,requested):
                                       "coverage_minus_compact":delta("coverage","compact"),
                                       "coverage_minus_legacy":delta("coverage","legacy")},
             "by_test_type":{category:{"count":len(rs),**{p:{"shortlist_recall":mean([r["methods"][p]["shortlist"]["recall"] for r in rs])}
-                            for p in POLICIES}} for category,rs in types.items()}}
+                            for p in policies}} for category,rs in types.items()}}
 
 
 def main():
@@ -166,7 +186,9 @@ def main():
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--limit",type=int)
     parser.add_argument("--question-id",action="append")
+    parser.add_argument("--include-path-coverage",action="store_true",help="Include rank-preserving path-coverage policy in the frozen comparison")
     a=parser.parse_args()
+    policies=(*POLICIES,"path_coverage") if a.include_path_coverage else POLICIES
     if a.limit is not None and a.limit<1:parser.error("Positive --limit required")
     side=details_path(a.output)
     if a.output.exists() or side.exists() or any(p.resolve() in {a.benchmark.resolve(),a.replay.resolve()} for p in (side,a.output)):
@@ -191,7 +213,7 @@ def main():
         if report[q["id"]]["question"]!=q["question"] or report[q["id"]]["frozen_input_sha256"]!=archive[q["id"]]["frozen_input_sha256"]:
             parser.error("Question or frozen input mismatch")
     settings=Settings(legal_mode=True,evidence_ranking_mode="graph_only",semantic_traversal_enabled=True,
-                      paired_semantic_ablation=False,traversal_backend="sparql",evidence_policy="legacy")
+                      paired_semantic_ablation=False,traversal_backend="sparql",evidence_policy="legacy",evidence_ordering="original")
     mismatch=[k for k in CONFIG_KEYS if raw["frozen_comparison_settings"].get(k)!=getattr(settings,k)]
     if mismatch:parser.error("Archived settings differ: "+", ".join(mismatch))
     store,validation,_=prepare_graph(settings)
@@ -211,17 +233,19 @@ def main():
                         "query_embedding_calls":0,"llm_calls":0,"sparql_calls":0},
               "methods":{"legacy":"original order + per-item metadata",
                          "compact":"original order + lossless shared metadata",
-                         "coverage":"graph coverage + lossless shared metadata"}}
+                         "coverage":"graph coverage + lossless shared metadata",
+                         **({"path_coverage":"compact baseline + protected issue/dependency anchors + budgeted graph-path local exchange"}
+                            if a.include_path_coverage else {})}}
     rows=[];audits=[]
     def checkpoint(complete):
         write_json(side,{**metadata,"rows":audits})
         write_json(a.output,display_numbers({**metadata,"execution_integrity":{"status":"complete" if complete else "running",
                   "common_ranked_pool":True,"checkpoint_resume_enabled":False},
-                  "summary":summarize(rows,len(qs)),"results":rows,
+                  "summary":summarize(rows,len(qs),policies),"results":rows,
                   "audit":{"details_file":side.name,"sha256":digest(side)}}))
     for q in qs:
         try:
-            r,audit=run_one(q,archive[q["id"]],store,settings)
+            r,audit=run_one(q,archive[q["id"]],store,settings,policies)
             rows.append(r);audits.append(audit)
         except Exception as exc:
             rows.append({"id":q["id"],"question":q["question"],"category":q.get("category"),
@@ -229,7 +253,7 @@ def main():
         print(f"{len(rows)}/{len(qs)} {q['id']} "+("error" if "error" in rows[-1] else "ok"),flush=True)
         checkpoint(False)
     checkpoint(True)
-    print(json.dumps(display_numbers(summarize(rows,len(qs))),ensure_ascii=False,indent=2))
+    print(json.dumps(display_numbers(summarize(rows,len(qs),policies)),ensure_ascii=False,indent=2))
     if len(audits)!=len(qs):
         raise SystemExit("Some paired cases failed; inspect errors in the report")
 

@@ -1,0 +1,1982 @@
+{
+  "schema_version": "1",
+  "fingerprint": "b6b6de29ad8b9589493c5f29622e932e125df3dce6f2b4c3b6dec9d6222475e7",
+  "domain_context": "Jordanian Labor Law two-layer ontology distinguishing legal sources and semantic legal concepts.\nJordanian Labor Law Two-Layer Ontology mapping for legal sources and semantic legal concepts.\nJordanian Labor Law Two-Layer Ontology mapping of legal sources and semantic legal concepts.\nJordanian Labor Law Two-Layer Ontology mapping semantic concepts and legal roles.\nJordanian Labor Law two-layer ontology distinguishing legal sources and semantic concepts.\nJordanian Labor Law Two-Layer Ontology spanning legal sources and semantic legal concepts.\nJordanian Labor Law two-layer ontology covering legal sources and semantic legal concepts, rules, conditions, acts, violations, and effects.\nJordanian Labor Law Two-Layer Ontology mapping sources and semantic concepts.\nJordanian Labor Law Two-Layer Ontology mapping for legal sources, semantic legal concepts, rules, conditions, actors, calculations, and structural parts.\nJordanian Labor Law Two-Layer Ontology mapping for statutory legal GraphRAG.\nJordanian Labor Law Two-Layer Ontology mapping of structural and semantic properties between legal sources and statutory concepts.\nJordanian Labor Law Two-Layer Ontology managing legal sources and semantic legal concepts, rules, conditions, acts, violations, and effects.\nJordanian Labor Law two-layer ontology distinguishing legal sources and semantic legal concepts, rules, conditions, acts, violations, and effects.\nJordanian Labor Law two-layer ontology mapping for legal sources and semantic legal concepts.\nJordanian Labor Law Two-Layer Ontology mapping sources and semantic legal concepts.",
+  "classes": [
+    {
+      "uri": "http://example.org/jordan-labor-law#Amendment",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "A source unit or instrument representing a legislative amendment."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ArbitraryDismissal",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "exception"
+      ],
+      "rationale": "A type of legal violation representing dismissal qualified as arbitrary."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Article",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "A legislative article in a specific source and edition."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#AssignAgreedWork",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "rationale": "The duty content of assigning the agreed work to the worker."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#AssignmentOfDifferentWork",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "An assignment to work different from the agreed work."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#CalculationBasis",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "The reference quantity or measure used as a calculation basis."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Compensation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "rationale": "A compensatory legal effect in context."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ConditionGroup",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "Explicit AND/OR or unary NOT group of conditions."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ContractFormation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "An event of forming an employment contract."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ContractIsFixedTerm",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "An applicability condition concerning the fixed-term status of an employment contract."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ContractIsIndefiniteTerm",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition",
+        "applicability"
+      ],
+      "rationale": "An applicability condition concerning indefinite-term employment, functioning as a semantic legal condition."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Definition",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [
+        "definition"
+      ],
+      "rationale": "A source unit containing a definition in its legislative position and scope."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#DelayExceedsSevenDays",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "Deprecated legacy condition representing a contextual time threshold condition."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#DisciplinaryAction",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "rationale": "A disciplinary legal consequence or measure linked to rules."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#DisclosureOfEmployerSecrets",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "An event involving disclosure of information characterized as employer secrets."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Dismissal",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "A dismissal event in the employment context."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#DismissalWithoutLawfulGround",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "A condition concerning dismissal without lawful grounds in an applicable rule."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Employer",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "rationale": "A legal-actor category for the employer role in a rule."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EmployerLiability",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "rationale": "A legal consequence of employer liability under applicable conditions."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EmploymentContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "A semantic concept for an employment contract and its categories."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EmploymentRelation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "Represents the conceptual employment relationship between parties in a legal context."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EndOfServiceBenefit",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "rationale": "Represents a legal consequence resulting from the end of service."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#EndOfServiceBenefitRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Represents a substantive legal right to receive an end-of-service benefit under specified conditions."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Establishment",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "rationale": "Represents an establishment or institution as an actor within a legal role."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#FixedTermContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "Denotes a fixed-term category of an employment contract serving as a legal condition or descriptor."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#FollowLawfulInstructions",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "rationale": "Represents a specific legal duty or obligation to follow lawful instructions."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#IndefiniteTermContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "Denotes an indefinite-term category of an employment contract acting as a legal condition or descriptor."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LaborDomainConcept",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "Top-level category for domain-specific semantic concepts such as actors, rights, and duties."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Law",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "rationale": "Represents a statutory legal source document, specifically a legislative law."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LeaveRequest",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "Represents a legal event or action corresponding to requesting a leave."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LeaveRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Represents a legal entitlement to leave within the semantic layer."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalActor",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "rationale": "Represents a category of legal actor or contextual role in the semantic layer."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalCalculation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "rationale": "Represents an evidenced description of a calculation method under statutory concepts."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalClaim",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Represents a legal claim concept in the labor domain."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalConcept",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "Root class of the semantic layer for legal knowledge facts and concepts."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalCondition",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "Represents a contextual legal condition within rules or entitlements."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalConsequence",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "rationale": "Represents a contextual legal effect or consequence."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalDocument",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "Represents a document type or specification in a legal provision."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalEvent",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "Represents a legal event, act, or omission template."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalObligation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "rationale": "Represents the content of a statutory duty or legal obligation."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalQuantity",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "temporal",
+        "unknown"
+      ],
+      "rationale": "Quantitative statutory parameters and numeric fractions."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Contextual legal entitlements and rights."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalRule",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "rationale": "Atomic normative statutory rules."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalSource",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "Root of legal sources and traceable provisions."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LegalViolation",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "exception",
+        "consequence"
+      ],
+      "rationale": "Evidenced types of legal breaches."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#LitigationRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Specific right to seek judicial recourse."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#MedicalExamination",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event",
+        "condition"
+      ],
+      "rationale": "Procedural medical examination steps or events."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#NaturalPerson",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "rationale": "Legal actor category for natural persons."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#NonProvisionOfAgreedWork",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event",
+        "condition"
+      ],
+      "rationale": "Legal event representing non-provision of agreed work."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#OccupationalDisease",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition",
+        "event"
+      ],
+      "rationale": "Statutory concept designating occupational diseases."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#OralContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "An oral employment contract category acting as a legal condition or concept within the domain."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Paragraph",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "A structural source unit within a legal text containing original text."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#PayWages",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "rationale": "Represents the legal duty content of paying wages."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#PerformWork",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "rationale": "Represents the legal duty content of performing work."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#PreserveConfidentiality",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "rationale": "Represents the legal duty content of maintaining confidentiality."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ProvideSafeWorkEnvironment",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "rationale": "Represents the legal obligation to provide a safe work environment."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#SafeWorkEnvironmentRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Represents the legal entitlement to a safe working environment."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Schedule",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "A general schedule category functioning as a legal source container."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ScheduleCell",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "A physical source cell identified by position in a schedule table."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ScheduleEntry",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "An original source row or item in a schedule containing cells."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ScheduleNote",
+      "roles": [
+        "source"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "rationale": "A Schedule Note is a citable source legal text unit containing complete original text and rules or principles."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ScheduleSection",
+      "roles": [
+        "source",
+        "container"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "rationale": "A Schedule Section is a structural component of a legal schedule that organizes nested sources and text."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#SickLeaveRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "A Sick Leave Right is a semantic legal entitlement concept representing a right to sick leave."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#SocialSecurityRelatedRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "A Social Security Related Right is a semantic legal concept representing a right related to social security."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#StatutoryConcept",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "rationale": "A Statutory Concept is a semantic category for legislative rules and parameters."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#TerminationOfContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "Termination of Contract is a semantic legal event representing the ending of an employment contract."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WageDelay",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "Wage Delay is a semantic legal event representing delayed wage payment."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WagePayment",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "Wage Payment is a semantic legal event representing the act of paying wages."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WageRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Wage Right is a semantic legal entitlement concept representing the right to wages."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WeeklyRestRight",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "rationale": "Weekly Rest Right is a semantic legal entitlement concept representing the right to weekly rest."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WorkActivity",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "Contextual type of work process or exposure activity appearing in an applicable provision."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WorkInjury",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "A work-injury event or event type described by a rule."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WorkNegligence",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "rationale": "An event or conduct characterized as work negligence."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#Worker",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "rationale": "A legal-actor category for the worker role in a rule."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WorkerNotCoveredBySocialSecurity",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "An applicability condition that a worker is not covered by social security."
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#WrittenContract",
+      "roles": [
+        "semantic_entity"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "rationale": "An employment-contract category characterized as written."
+    }
+  ],
+  "properties": [
+    {
+      "uri": "http://example.org/jordan-labor-law#addressedTo",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Actor in the role expressly addressed, obliged, protected or empowered by this particular norm.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#affectsConcept",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "The right, obligation, contract, actor or other concept that is modified, lost, restored or otherwise affected by the specific consequence.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#amendedBy",
+      "roles": [
+        "reference"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Links a law to an evidenced amendment source.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#basedOnEvent",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links a legal concept to an evidenced underlying event.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#benefitsActor",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Actor category benefiting from a specific rule, right, or allocation.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#breachesObligation",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links a violation type to the duty identified as breached.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#calculationComponent",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Calculation method whose result is used as an operand or component.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#calculationExpression",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Evidence-grounded ordered formula or description for calculation.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#calculationOperator",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Primary evidenced semantic computation operation for a calculation.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#committedBy",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links a violation to the actor category specified in the rule.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#conditionCriterion",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "reverse",
+      "rationale": "Second concept expressing the criterion, relation target, or qualifying classification in a leaf condition.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#conditionKind",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Role or kind of a leaf condition.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#conditionOperator",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Boolean operator per condition group.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#conditionSubject",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "reverse",
+      "rationale": "Concept to which the atomic condition refers.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#definedIn",
+      "roles": [
+        "semantic",
+        "reference"
+      ],
+      "legal_roles": [
+        "definition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "reverse",
+      "rationale": "Links a concept to its definition source, providing a reference in the reverse dependency direction.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#defines",
+      "roles": [
+        "semantic",
+        "reference"
+      ],
+      "legal_roles": [
+        "definition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Inverse of definedIn; links a definition source to the concept it defines.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#definitionComponent",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "definition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Relates a definition rule to its component concept inclusions or exclusions.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#dependsOn",
+      "roles": [
+        "semantic",
+        "reference"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Indicates that one legal rule depends on another for its applicability, condition, or calculation.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#documentIssuer",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Associates a legal document with its specified issuing legal actor.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#effectKind",
+      "roles": [
+        "metadata",
+        "literal"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Literal property specifying the legal effect kind of a consequence.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#effectOperator",
+      "roles": [
+        "metadata",
+        "literal"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Literal property specifying the composition operator for multiple legal effects.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#establishesRight",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links a legal rule to the legal right it establishes under specific conditions.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#eventDate",
+      "roles": [
+        "metadata",
+        "literal"
+      ],
+      "legal_roles": [
+        "temporal"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Literal property denoting the explicit calendar date of a legal event.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#exceptionTo",
+      "roles": [
+        "semantic",
+        "reference"
+      ],
+      "legal_roles": [
+        "exception"
+      ],
+      "direction": "forward",
+      "dependency_direction": "reverse",
+      "rationale": "Connects an exceptional legal rule to the general rule it qualifies.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#fractionDenominator",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Datatype property providing the exact fraction denominator for a legal quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#fractionNumerator",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Datatype property providing the exact fraction numerator for a legal quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#governsConcept",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Connects a legal rule to the substantive topic or target semantic concept it governs.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasArticle",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment linking a law to its article.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasCalculation",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links a concept or rule to its specific legal calculation method.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasCalculationBasis",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links the calculation method to its legal calculation basis.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasCondition",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "reverse",
+      "rationale": "Connects a contextual rule or parameter to its applicable condition or condition group.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasCounterparty",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Identifies the counterparty or defendant actor in a legal rule context.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasDefinition",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "definition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment of a definition unit within a source text part.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasEmployer",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links an employment contract context to its specified employer role.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasException",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "exception"
+      ],
+      "direction": "forward",
+      "dependency_direction": "reverse",
+      "rationale": "Links a general rule to an exceptional rule; dependency is reverse for proper interpretation of the rule's scope.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasMemberCondition",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "reverse",
+      "rationale": "Connects a condition group to member conditions needed to interpret the group.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasObligation",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Relates an actor role to duty content.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasParagraph",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment of a paragraph within an article or source.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasQuantity",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Attaches a quantity to its semantic owner.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasRight",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "right"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links a legal actor role to a stated right.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasSchedule",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment linking a law to a schedule.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasScheduleEntry",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment linking a schedule or section to an entry.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasScheduleNote",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment of a note within a schedule or section.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasScheduleSection",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment connecting a schedule or section to a subordinate section.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasSourcePart",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment linking parent source to child parts like schedule entries and cells.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasSubEntry",
+      "roles": [
+        "structural"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Direct structural containment linking a schedule entry to its subentry.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#hasWorker",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Links an employment contract concept to its specified worker actor role.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#imposesObligation",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "obligation"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "A legal rule imposes a legal obligation in its legal context.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#isPartyTo",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Links a legal actor role to an employment contract concept.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#maxInclusive",
+      "roles": [
+        "metadata",
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Boolean flag indicating if the upper bound is inclusive for a legal quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#maxValue",
+      "roles": [
+        "metadata",
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Decimal upper bound value for a legal quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#minInclusive",
+      "roles": [
+        "metadata",
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Boolean flag indicating if the lower bound is inclusive for a legal quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#minValue",
+      "roles": [
+        "metadata",
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Decimal lower bound value for a legal quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#numericValue",
+      "roles": [
+        "metadata",
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Exact numeric value for a legal quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#quantityAppliesPer",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Datatype property specifying scope or basis of a repeated quantity or share.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#quantityRole",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Datatype property describing contextual parameter role of a legal quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#quantityText",
+      "roles": [
+        "literal",
+        "source_text"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Datatype property containing unmodified original lexical expression of quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#quantityUnit",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Datatype property specifying the normalized unit of a quantity.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#referencesCalculation",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "consequence",
+        "condition"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Object property linking a calculation basis or quantity to a referenced calculation result acting as a bound or basis.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#referencesSource",
+      "roles": [
+        "reference"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Object property representing explicit reference from one legal source to another.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#regulatedBy",
+      "roles": [
+        "structural",
+        "semantic"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "direction": "reverse",
+      "dependency_direction": "forward",
+      "rationale": "Inverse of regulates, linking a legal concept to the article regulating it.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#regulates",
+      "roles": [
+        "structural",
+        "semantic"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Object property linking a legal source article to the legal concept or actor it regulates.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#requiresDocument",
+      "roles": [
+        "semantic",
+        "evidence"
+      ],
+      "legal_roles": [
+        "condition",
+        "rule"
+      ],
+      "direction": "forward",
+      "dependency_direction": "reverse",
+      "rationale": "Object property prescribing a document requirement or evidence condition on a rule or condition.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#resultingConcept",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Object property identifying the explicit changed legal state or concept produced by an effect.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#resultsIn",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "consequence"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Connects a legal rule or concept to its conditional legal consequence.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#ruleKind",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Provides the primary normative modality or rule kind for an atomic legal rule.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#scopedToSource",
+      "roles": [
+        "reference"
+      ],
+      "legal_roles": [
+        "applicability"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Defines the explicit legislative scope or bounding source of a legal rule.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceCellStatus",
+      "roles": [
+        "metadata"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Indicates the availability status (present, blank, unresolved) of a schedule cell.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceColumnPath",
+      "roles": [
+        "metadata"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Stores the original multi-level column header path for schedule cells.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceIdentifier",
+      "roles": [
+        "identifier"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Captures the local printed locator for source units.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceKind",
+      "roles": [
+        "metadata"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Specifies the controlled textual kind of a legal source.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceOrder",
+      "roles": [
+        "order"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Records the positional order of a source unit within its structural parent.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourcePage",
+      "roles": [
+        "identifier"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Notes the PDF page number where a source unit is located.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceStatus",
+      "roles": [
+        "metadata"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "Indicates whether a source is in the corpus or reference-only.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceText",
+      "roles": [
+        "source_text"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sourceVersion",
+      "roles": [
+        "metadata"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#sufferedBy",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "actor"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#supplementsRule",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#supportedByArticle",
+      "roles": [
+        "evidence"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#supportedBySource",
+      "roles": [
+        "evidence"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "reverse",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#takesPrecedenceOver",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#targetSource",
+      "roles": [
+        "reference"
+      ],
+      "legal_roles": [
+        "rule"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#temporalRelation",
+      "roles": [
+        "literal"
+      ],
+      "legal_roles": [
+        "temporal"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#transitionFrom",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#transitionTo",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "event"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Connects a legal rule to a destination step or event template.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://example.org/jordan-labor-law#violatesRight",
+      "roles": [
+        "semantic"
+      ],
+      "legal_roles": [
+        "exception"
+      ],
+      "direction": "forward",
+      "dependency_direction": "forward",
+      "rationale": "Links a violation instance to the specific right violated.",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest",
+      "roles": [
+        "ignore"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://www.w3.org/2000/01/rdf-schema#comment",
+      "roles": [
+        "description"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://www.w3.org/2000/01/rdf-schema#label",
+      "roles": [
+        "label"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://www.w3.org/2002/07/owl#versionIRI",
+      "roles": [
+        "metadata"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    },
+    {
+      "uri": "http://www.w3.org/2004/02/skos/core#altLabel",
+      "roles": [
+        "label"
+      ],
+      "legal_roles": [
+        "unknown"
+      ],
+      "direction": "forward",
+      "dependency_direction": "none",
+      "rationale": "",
+      "source_text_classes": []
+    }
+  ]
+}

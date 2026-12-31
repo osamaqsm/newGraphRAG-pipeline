@@ -243,7 +243,7 @@ def main():
     if any(q["id"] not in archive or "result" not in archive[q["id"]] for q in qs):
         p.error("Archive does not contain completed results for every requested question")
     s=Settings(legal_mode=True,evidence_ranking_mode="graph_only",semantic_traversal_enabled=True,
-               paired_semantic_ablation=False,traversal_backend="python",evidence_policy="legacy")
+               paired_semantic_ablation=False,traversal_backend="python",evidence_policy="legacy",evidence_ordering="original")
     store,report,root=prepare_graph(s)
     if not report["usable"]:p.error("KG lacks usable graph-reachable evidence")
     if isinstance(b,dict) and b.get("expected_kg_fingerprint") not in (None,store.profile.fingerprint):

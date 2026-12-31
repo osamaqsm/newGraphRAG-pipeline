@@ -22,9 +22,10 @@ def score_sources(gold,actual):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--benchmark",type=Path,required=True);ap.add_argument("--output",type=Path,required=True)
-    ap.add_argument("--mode",choices=["legal","adaptive","graph_only","graph_only_no_semantic","semantic_text","hybrid_text"],default="legal")
+    ap.add_argument("--mode",choices=["legal","adaptive","graph_only","graph_only_no_semantic","graph_constrained_hybrid","semantic_text","hybrid_text"],default="legal")
     ap.add_argument("--traversal",choices=["python","sparql"],help="Graph traversal backend (default: settings)")
-    ap.add_argument("--evidence-policy",choices=["legacy","compact","coverage"],help="Evidence ranking/packing policy")
+    ap.add_argument("--evidence-policy",choices=["legacy","compact","coverage","path_coverage"],help="Evidence ranking/packing policy")
+    ap.add_argument("--evidence-ordering",choices=["original","source_graph","source_hybrid"],help="Ordering of graph-reached evidence; source_hybrid requires graph_constrained_hybrid mode")
     ap.add_argument("--scope-rubric",type=Path,help="Frozen optional question-scoped criteria; original gold scored too")
     ap.add_argument("--atomic-rubric",type=Path,help="Use V4 atomic evaluation with frozen question scope")
     ap.add_argument("--reference-rubric",type=Path,help="Use independent reference-grounded evaluation")
@@ -58,11 +59,21 @@ def main():
     except (ValueError,KeyError,OSError) as exc:ap.error(str(exc))
     if reference_meta and args.judge_provider not in (None,"openai"):ap.error("Reference judge v1 supports OpenAI only")
     if reference_meta and args.output.exists():ap.error("Choose a new output file")
-    if args.evidence_policy=="coverage" and not args.mode.startswith("graph_only"):ap.error("Coverage policy requires graph_only")
-    s=Settings(legal_mode=args.mode!="adaptive", evidence_ranking_mode="graph_only" if args.mode.startswith("graph_only") else "hybrid",
+    if args.evidence_policy in ("coverage","path_coverage") and not args.mode.startswith("graph_only"):ap.error("Coverage policy requires graph_only")
+    if args.evidence_ordering=="source_hybrid" and args.mode!="graph_constrained_hybrid":
+        ap.error("Use --mode graph_constrained_hybrid for source-text ordering")
+    if args.mode=="graph_constrained_hybrid" and args.evidence_ordering not in (None,"source_hybrid"):
+        ap.error("graph_constrained_hybrid requires source_hybrid ordering")
+    if args.evidence_ordering=="source_graph" and not args.mode.startswith("graph_only"):
+        ap.error("source_graph requires a graph_only mode")
+    ordering=args.evidence_ordering or ("source_hybrid" if args.mode=="graph_constrained_hybrid" else "original")
+    packing=args.evidence_policy or ("compact" if ordering!="original" else None)
+    if ordering!="original" and packing!="compact":ap.error("Source ordering requires compact packing")
+    s=Settings(legal_mode=args.mode!="adaptive", evidence_ranking_mode="graph_only" if args.mode.startswith("graph_only") or args.mode=="graph_constrained_hybrid" else "hybrid",
+               evidence_ordering=ordering,
                semantic_traversal_enabled=args.mode!="graph_only_no_semantic",paired_semantic_ablation=args.paired_semantic_ablation,
                **({"traversal_backend":args.traversal} if args.traversal else {}),
-               **({"evidence_policy":args.evidence_policy} if args.evidence_policy else {}))
+               **({"evidence_policy":packing} if packing else {}))
     if args.mode.endswith("_text") and s.traversal_backend=="sparql":
         ap.error("--traversal sparql requires a graph retrieval mode")
     cls=TextBaseline if args.mode.endswith("_text") else LegalGraphRAG
@@ -92,6 +103,8 @@ def main():
               "article_projection":bool(source_map),
               "evidence_ranking_mode":s.evidence_ranking_mode,
               "evidence_policy":s.evidence_policy,
+              "evidence_ordering":s.evidence_ordering,
+              "source_text_similarity_used":s.evidence_ranking_mode=="hybrid" or s.evidence_ordering=="source_hybrid",
               "semantic_traversal_enabled":s.semantic_traversal_enabled,
               "traversal_backend":s.traversal_backend if not args.mode.endswith("_text") else None,
               "judge_rubric":"historical" if source_map is not None else reference_judge.VERSION if reference_meta else judge_v4.VERSION if atomic_meta else JUDGE_VERSION,
@@ -102,7 +115,7 @@ def main():
               "scope_rubric":scope_meta,
               "index_backend":s.index_backend,
               "retrieval_config":s.model_dump(include={
-                  "legal_mode","traversal_backend","evidence_policy","semantic_traversal_enabled","paired_semantic_ablation","answer_repair_enabled","descriptor_char_budget","evidence_window_tokens","evidence_window_overlap",
+                  "legal_mode","traversal_backend","evidence_policy","evidence_ordering","semantic_traversal_enabled","paired_semantic_ablation","answer_repair_enabled","descriptor_char_budget","evidence_window_tokens","evidence_window_overlap",
                   "vector_candidates","bm25_candidates","rrf_k","graph_seeds_per_issue","beam_width",
                   "max_semantic_hops","dependency_depth","max_reference_depth","max_structural_depth",
                   "path_decay","max_edges_per_issue","max_dependency_nodes","max_source_expansions",

@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     abox_path: Path | None = Path("data/pilot/abox.ttl")
     profile_path: Path | None = None
     artifact_dir: Path = Path("artifacts")
+    # Prepare missing dataset artifacts once at startup; disable for frozen replay.
+    auto_prepare: bool = True
     pipeline_llm_provider: Literal["openai","anthropic","google","opencode","cohere","ollama"] = "openai"
     pipeline_llm_model: str = "gpt-6-luna"
     openai_api_key: str = ""
@@ -38,6 +40,7 @@ class Settings(BaseSettings):
     generator_max_output_tokens: int = Field(4000, ge=128)
     verifier_max_output_tokens: int = Field(2500, ge=128)
     profile_batch_size: int = Field(35, ge=1)
+    profile_validation_retries: int = Field(2, ge=0, le=5)
     profile_schema_context_chars: int = Field(18000, ge=2000)
     descriptor_char_budget: int = Field(3000, ge=200)
     evidence_window_tokens: int = Field(700, ge=100)
@@ -73,14 +76,20 @@ class Settings(BaseSettings):
     evidence_ranking_mode: Literal["hybrid","graph_only"] = "hybrid"
     # Backend selection is independent of evidence-ranking mode.
     traversal_backend: Literal["python", "sparql"] = "python"
-    evidence_policy: Literal["legacy","compact","coverage"] = "legacy"
+    evidence_policy: Literal["legacy","compact","coverage","path_coverage"] = "legacy"
+    # Order the reached pool independently of upstream source expansion.
+    evidence_ordering: Literal["original","source_graph","source_hybrid"] = "original"
     semantic_traversal_enabled: bool = True
     paired_semantic_ablation: bool = False
     answer_repair_enabled: bool = True
 
     @model_validator(mode="after")
     def validate_budget(self):
-        if self.evidence_policy=="coverage" and self.evidence_ranking_mode!="graph_only":
+        if self.evidence_ordering != "original" and (self.evidence_ranking_mode != "graph_only" or self.evidence_policy != "compact"):
+            raise ValueError("Source ordering requires graph_only source discovery and compact packing")
+        if self.paired_semantic_ablation and self.evidence_ordering == "source_hybrid":
+            raise ValueError("Strict graph-only semantic ablation cannot use source-text ordering")
+        if self.evidence_policy in ("coverage","path_coverage") and self.evidence_ranking_mode!="graph_only":
             raise ValueError("Coverage evidence policy requires graph_only ranking")
         if self.paired_semantic_ablation and (not self.semantic_traversal_enabled or self.evidence_ranking_mode != "graph_only"):
             raise ValueError("Paired semantic ablation requires graph_only with semantic traversal enabled")
